@@ -1,0 +1,21 @@
+{
+  "schema": "corrected-model-diagnosis-verification/1",
+  "diagnosis_sha256": "bb456b3c3167fe8d3aa7a8c55e8f1a8f670e94d6a1ea466b60ed564b14d928bd",
+  "verifier_sha256": "55cc2f14c10a89fcb55c1fa394ca4df0c985a9a1c385032d614a2fa0f96d8734",
+  "checks": [
+    {
+      "symbol": "EURUSD",
+      "component_observations": 278,
+      "scalar_forecasts": 1228,
+      "verdict": "VERIFIED"
+    },
+    {
+      "symbol": "USDJPY",
+      "component_observations": 132,
+      "scalar_forecasts": 1646,
+      "verdict": "VERIFIED"
+    }
+  ],
+  "trading_enabled": false,
+  "scope": "Independent arithmetic; shared frozen minute extracts and features"
+}
