@@ -1,0 +1,176 @@
+{
+  "schema": "movement-cost-policy/1",
+  "symbol": "EURUSD",
+  "features": [
+    "return_1m",
+    "return_5m",
+    "return_15m",
+    "return_60m",
+    "return_120m",
+    "volatility_15m_to_60m",
+    "range_position_60m",
+    "range_position_120m",
+    "spread_to_volatility",
+    "quote_activity_15m_to_60m",
+    "utc_hour_sin",
+    "utc_hour_cos",
+    "tokyo",
+    "london",
+    "new_york",
+    "log_volatility_pips",
+    "return_15m_tokyo",
+    "return_15m_london",
+    "return_15m_new_york"
+  ],
+  "horizon_minutes": 60,
+  "threshold": 0.0,
+  "model": {
+    "kind": "gross_movement_ridge_alpha_1",
+    "mean": [
+      0.0032818708497366535,
+      -0.0006824579822948874,
+      -0.006906455957797956,
+      -0.045270537519102316,
+      -0.06875298482437418,
+      0.4880537183516891,
+      -0.02058423859992478,
+      -0.039314872367690684,
+      0.049958470741566466,
+      1.0208003248580106,
+      -0.05210325639816143,
+      -0.36513283274670894,
+      0.2911111111111111,
+      0.5722222222222222,
+      0.5144444444444445,
+      1.9956088787994324,
+      0.012997797699858451,
+      -0.00015539476239508822,
+      -0.016049151039220583
+    ],
+    "std": [
+      0.13457178218923269,
+      0.29328851379396204,
+      0.49577330179291645,
+      0.9483574139143695,
+      1.392838190471567,
+      0.1313210575601737,
+      0.6009631251103855,
+      0.592674943834693,
+      0.05247015502214334,
+      0.29107268679899595,
+      0.7370761879124534,
+      0.5662878758507122,
+      0.4542746218960197,
+      0.49475645586215344,
+      0.4997913144750352,
+      0.4329435817460839,
+      0.29291474257140276,
+      0.3737286676599623,
+      0.3461764129539744
+    ],
+    "weights": [
+      -0.05405404666451352,
+      0.04371896145122348,
+      -0.040481440414936384,
+      -0.021190260685059092,
+      0.07783472330864878,
+      -0.008434904732579162,
+      0.04184173288202719,
+      -0.03517526786663176,
+      -0.04853556112700138,
+      0.01692773866657747,
+      -0.06939923487238489,
+      0.05669818987381495,
+      0.08767801559566919,
+      0.06795712999227235,
+      0.0807965671231273,
+      0.020220879827600312,
+      0.05710960225221724,
+      0.014799293674604327,
+      0.043389792410920294,
+      0.028704450991996748
+    ],
+    "fit_samples": 1800
+  },
+  "cost_profile": {
+    "symbol": "EURUSD",
+    "horizon_minutes": 60,
+    "fit_endpoint_count": 1800,
+    "fit_endpoint_max_ms": 1784921424000,
+    "exit_spread_quantile": 0.9,
+    "exit_spread_allowance_pips": 0.4999999999988347,
+    "commission_usd_per_lot_per_side": 4.0,
+    "slippage_usd_per_lot_per_side": 2.0,
+    "basis": "fitting-only empirical allowance; uncalibrated execution scenario"
+  },
+  "selection_metrics": {
+    "selected": 50,
+    "resolved": 49,
+    "unresolved": 1,
+    "mean_net_pips": -4.546938775510471,
+    "sum_net_pips": -222.80000000001303,
+    "mean_stressed_net_pips": -6.026530612245228,
+    "wins": 15,
+    "days_with_eligible_inputs": 15,
+    "direction_counts": {
+      "SHORT": 41,
+      "LONG": 9
+    },
+    "daily_net_pips": {
+      "2026-07-27": -8.40000000000156,
+      "2026-07-28": -9.499999999998863,
+      "2026-07-29": -54.89999999999857,
+      "2026-07-30": -121.00000000000816,
+      "2026-07-31": -42.59999999999978,
+      "2026-08-03": 12.399999999998599,
+      "2026-08-04": -12.100000000000176,
+      "2026-08-05": -7.500000000001125,
+      "2026-08-06": 7.699999999999553,
+      "2026-08-07": -6.200000000000291,
+      "2026-08-10": -8.40000000000156,
+      "2026-08-11": 0.0,
+      "2026-08-12": 18.699999999999545,
+      "2026-08-13": 7.399999999997589,
+      "2026-08-14": 1.6000000000017798
+    },
+    "sessions": {
+      "NEW_YORK": {
+        "n": 26,
+        "mean_net_pips": -4.226923076923179
+      },
+      "LONDON+NEW_YORK": {
+        "n": 14,
+        "mean_net_pips": -6.685714285714698
+      },
+      "TOKYO": {
+        "n": 3,
+        "mean_net_pips": -0.5333333333341468
+      },
+      "TOKYO+LONDON": {
+        "n": 5,
+        "mean_net_pips": -6.440000000000133
+      },
+      "LONDON": {
+        "n": 1,
+        "mean_net_pips": 14.499999999998494
+      }
+    },
+    "passes_predeclared_screen": false,
+    "eligible_decision_boundaries": 608,
+    "invalid_input_waits": 0
+  },
+  "selection_qualified": false,
+  "effective_policy": "WAIT",
+  "authority": "OFFLINE_RESEARCH_ONLY",
+  "execution_enabled": false,
+  "risk_invariants": {
+    "per_trade_fraction": 0.001,
+    "aggregate_fraction": 0.001,
+    "daily_loss_fraction": 0.01,
+    "drawdown_fraction": 0.05,
+    "maximum_positions": 1,
+    "quote_age_seconds": 2
+  },
+  "original_policy_sha256": "cbfe37440b772b35866a0c4368a073ab1a1af3e9c0008bb13287016fdf596251",
+  "revision_plan_sha256": "17b4c999fcc2163065771cecc7e16b997da43473320c5f3f78bb8e075f5ae579"
+}

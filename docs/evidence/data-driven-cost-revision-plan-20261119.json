@@ -1,0 +1,31 @@
+{
+  "schema": "movement-cost-revision/1",
+  "purpose": "One matched repair of the two frozen selected ridge policies; no new model/feature/horizon search",
+  "parent_commit": "4b07c08",
+  "symbols": {"EURUSD": 60, "USDJPY": 30},
+  "movement": "One signed gross forecast, weights equal to half the frozen long-minus-short weights; unchanged scaling, clipping, features and directions",
+  "equivalence_audit": "Independently fit one gross target on identical fitting observations and penalty only to verify numerical equivalence; never select a different model",
+  "threshold_normalized_net": 0.0,
+  "prospective_costs": {
+    "entry": "Half current observed spread",
+    "exit": "Half the 90th percentile observed endpoint spread from complete fitting observations, pooled within the symbol and fixed horizon; linear quantile method",
+    "commission_usd_per_lot_per_side": 4,
+    "slippage_usd_per_lot_per_side": 2,
+    "usdjpy_conversion": "Use current entry mid for prospective pip cost; retain actual endpoint conversion for realised outcome accounting",
+    "invalid_input": "WAIT; never clamp invalid negative/NaN costs into a valid trade",
+    "qualification": "Uncalibrated scenario and empirical exit allowance, not a worst-case bound or guaranteed broker fill"
+  },
+  "wait_gate": "Freeze WAIT if corrected selection has fewer than 30 resolved observations, any unresolved observation, nonpositive mean net, or nonpositive stressed mean net; the unchanged original acceptance criteria apply",
+  "arms": [
+    "Original frozen diagnostic policy, reproduced exactly",
+    "Corrected costs with frozen movement: diagnostic comparison, no global selection permission",
+    "Corrected policy with selection-frozen WAIT permission: effective later research decisions"
+  ],
+  "comparison": "Same original source indexes, minute files, dates, causal features, eligibility, 250ms modeled delay, two-second native quote ceiling, three-pip spread ceiling, holding/exit windows, nonoverlap handling, realised costs and stress definition",
+  "exposure": "Previously exposed development history only. No independent holdout claim, no later-period tuning or retrial.",
+  "risk_invariants": {"per_trade_fraction": 0.001, "aggregate_fraction": 0.001, "daily_loss_fraction": 0.01, "drawdown_fraction": 0.05, "maximum_positions": 1, "quote_age_seconds": 2},
+  "scope": "Offline opportunity screen; no stops, sizing, risk-engine execution, account return, portfolio qualification or product deployment",
+  "configuration_count_per_symbol": 1,
+  "trading_enabled": false,
+  "new_campaign": false
+}

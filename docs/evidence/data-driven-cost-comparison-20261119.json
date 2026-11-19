@@ -1,0 +1,640 @@
+{
+  "schema": "movement-cost-comparison/1",
+  "original_report_sha256": "4bd1bb181fec74c2b2a37f2479bf061ea958a31174f320a78833968da41226d5",
+  "revision_plan_sha256": "17b4c999fcc2163065771cecc7e16b997da43473320c5f3f78bb8e075f5ae579",
+  "program_sha256": "f0ab0aa1b96a2f4717b28822c64042c8a37f60199296b38a7e94bf5ff4b214c6",
+  "trading_enabled": false,
+  "risk_invariants": {
+    "per_trade_fraction": 0.001,
+    "aggregate_fraction": 0.001,
+    "daily_loss_fraction": 0.01,
+    "drawdown_fraction": 0.05,
+    "maximum_positions": 1,
+    "quote_age_seconds": 2
+  },
+  "results": [
+    {
+      "symbol": "EURUSD",
+      "horizon_minutes": 60,
+      "movement_equivalence": {
+        "fit_samples": 1800,
+        "coefficients_max_error": 5.204170427930421e-16,
+        "all_periods_predictions_max_error_pips": 7.105427357601002e-15,
+        "compared_predictions": 3038
+      },
+      "cost_profile": {
+        "symbol": "EURUSD",
+        "horizon_minutes": 60,
+        "fit_endpoint_count": 1800,
+        "fit_endpoint_max_ms": 1784921424000,
+        "exit_spread_quantile": 0.9,
+        "exit_spread_allowance_pips": 0.4999999999988347,
+        "commission_usd_per_lot_per_side": 4.0,
+        "slippage_usd_per_lot_per_side": 2.0,
+        "basis": "fitting-only empirical allowance; uncalibrated execution scenario"
+      },
+      "original_selection": {
+        "selected": 53,
+        "resolved": 53,
+        "unresolved": 0,
+        "mean_net_pips": -3.0981132075474136,
+        "sum_net_pips": -164.2000000000129,
+        "mean_stressed_net_pips": -4.569811320755022,
+        "wins": 17,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {
+          "SHORT": 45,
+          "LONG": 8
+        },
+        "daily_net_pips": {
+          "2026-07-27": -2.8999999999998556,
+          "2026-07-28": -9.499999999998863,
+          "2026-07-29": -39.299999999998505,
+          "2026-07-30": -77.10000000000579,
+          "2026-07-31": -42.59999999999978,
+          "2026-08-03": 7.299999999997113,
+          "2026-08-04": -13.80000000000123,
+          "2026-08-05": -6.600000000000691,
+          "2026-08-06": 2.0999999999995937,
+          "2026-08-07": -2.9000000000030965,
+          "2026-08-10": -8.40000000000156,
+          "2026-08-11": 2.4000000000013797,
+          "2026-08-12": 18.699999999999545,
+          "2026-08-13": 6.799999999997079,
+          "2026-08-14": 1.6000000000017798
+        },
+        "sessions": {
+          "LONDON+NEW_YORK": {
+            "n": 18,
+            "mean_net_pips": -1.6722222222223546
+          },
+          "NEW_YORK": {
+            "n": 25,
+            "mean_net_pips": -3.9520000000001763
+          },
+          "TOKYO": {
+            "n": 3,
+            "mean_net_pips": -3.4666666666674533
+          },
+          "TOKYO+LONDON": {
+            "n": 5,
+            "mean_net_pips": -5.460000000000374
+          },
+          "LONDON": {
+            "n": 2,
+            "mean_net_pips": 1.1999999999990703
+          }
+        },
+        "passes_predeclared_screen": false
+      },
+      "original_later": {
+        "selected": 48,
+        "resolved": 48,
+        "unresolved": 0,
+        "mean_net_pips": -2.0354166666665883,
+        "sum_net_pips": -97.69999999999625,
+        "mean_stressed_net_pips": -3.4843749999998415,
+        "wins": 17,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {
+          "LONG": 7,
+          "SHORT": 41
+        },
+        "daily_net_pips": {
+          "2026-08-17": 5.599999999999298,
+          "2026-08-18": -1.4999999999985447,
+          "2026-08-19": 7.000000000001811,
+          "2026-08-20": 9.200000000000678,
+          "2026-08-21": -1.99999999999942,
+          "2026-08-24": -23.49999999999816,
+          "2026-08-25": -13.999999999998277,
+          "2026-08-26": -16.799999999998676,
+          "2026-08-27": -9.600000000000538,
+          "2026-08-28": 11.699999999999115,
+          "2026-08-31": -10.600000000001451,
+          "2026-09-01": -18.40000000000028,
+          "2026-09-02": -4.0000000000004,
+          "2026-09-03": -14.500000000000353,
+          "2026-09-04": -16.30000000000104
+        },
+        "sessions": {
+          "TOKYO+LONDON": {
+            "n": 5,
+            "mean_net_pips": -1.2399999999998177
+          },
+          "LONDON+NEW_YORK": {
+            "n": 17,
+            "mean_net_pips": -2.5764705882354293
+          },
+          "NEW_YORK": {
+            "n": 24,
+            "mean_net_pips": -1.504166666666439
+          },
+          "TOKYO": {
+            "n": 1,
+            "mean_net_pips": -2.60000000000029
+          },
+          "LONDON": {
+            "n": 1,
+            "mean_net_pips": -9.000000000000028
+          }
+        },
+        "passes_predeclared_screen": false
+      },
+      "corrected_selection": {
+        "selected": 50,
+        "resolved": 49,
+        "unresolved": 1,
+        "mean_net_pips": -4.546938775510471,
+        "sum_net_pips": -222.80000000001303,
+        "mean_stressed_net_pips": -6.026530612245228,
+        "wins": 15,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {
+          "SHORT": 41,
+          "LONG": 9
+        },
+        "daily_net_pips": {
+          "2026-07-27": -8.40000000000156,
+          "2026-07-28": -9.499999999998863,
+          "2026-07-29": -54.89999999999857,
+          "2026-07-30": -121.00000000000816,
+          "2026-07-31": -42.59999999999978,
+          "2026-08-03": 12.399999999998599,
+          "2026-08-04": -12.100000000000176,
+          "2026-08-05": -7.500000000001125,
+          "2026-08-06": 7.699999999999553,
+          "2026-08-07": -6.200000000000291,
+          "2026-08-10": -8.40000000000156,
+          "2026-08-11": 0.0,
+          "2026-08-12": 18.699999999999545,
+          "2026-08-13": 7.399999999997589,
+          "2026-08-14": 1.6000000000017798
+        },
+        "sessions": {
+          "NEW_YORK": {
+            "n": 26,
+            "mean_net_pips": -4.226923076923179
+          },
+          "LONDON+NEW_YORK": {
+            "n": 14,
+            "mean_net_pips": -6.685714285714698
+          },
+          "TOKYO": {
+            "n": 3,
+            "mean_net_pips": -0.5333333333341468
+          },
+          "TOKYO+LONDON": {
+            "n": 5,
+            "mean_net_pips": -6.440000000000133
+          },
+          "LONDON": {
+            "n": 1,
+            "mean_net_pips": 14.499999999998494
+          }
+        },
+        "passes_predeclared_screen": false,
+        "eligible_decision_boundaries": 608,
+        "invalid_input_waits": 0
+      },
+      "corrected_later_diagnostic": {
+        "selected": 44,
+        "resolved": 44,
+        "unresolved": 0,
+        "mean_net_pips": -1.9045454545454275,
+        "sum_net_pips": -83.7999999999988,
+        "mean_stressed_net_pips": -3.3499999999999406,
+        "wins": 16,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {
+          "LONG": 7,
+          "SHORT": 37
+        },
+        "daily_net_pips": {
+          "2026-08-17": 5.599999999999298,
+          "2026-08-18": 0.30000000000094507,
+          "2026-08-19": 5.900000000001266,
+          "2026-08-20": 9.200000000000678,
+          "2026-08-21": -1.99999999999942,
+          "2026-08-24": -23.49999999999816,
+          "2026-08-25": -4.899999999999815,
+          "2026-08-26": -16.799999999998676,
+          "2026-08-27": -9.600000000000538,
+          "2026-08-28": 11.699999999999115,
+          "2026-08-31": -10.600000000001451,
+          "2026-09-01": -18.40000000000028,
+          "2026-09-02": 0.09999999999963483,
+          "2026-09-03": -14.500000000000353,
+          "2026-09-04": -16.30000000000104
+        },
+        "sessions": {
+          "TOKYO+LONDON": {
+            "n": 5,
+            "mean_net_pips": -1.2399999999998177
+          },
+          "LONDON+NEW_YORK": {
+            "n": 13,
+            "mean_net_pips": -2.3000000000003737
+          },
+          "NEW_YORK": {
+            "n": 24,
+            "mean_net_pips": -1.504166666666439
+          },
+          "TOKYO": {
+            "n": 1,
+            "mean_net_pips": -2.60000000000029
+          },
+          "LONDON": {
+            "n": 1,
+            "mean_net_pips": -9.000000000000028
+          }
+        },
+        "passes_predeclared_screen": false,
+        "eligible_decision_boundaries": 620,
+        "invalid_input_waits": 0
+      },
+      "effective_later": {
+        "selected": 0,
+        "resolved": 0,
+        "unresolved": 0,
+        "mean_net_pips": null,
+        "sum_net_pips": 0.0,
+        "mean_stressed_net_pips": null,
+        "wins": 0,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {},
+        "daily_net_pips": {
+          "2026-08-17": 0.0,
+          "2026-08-18": 0.0,
+          "2026-08-19": 0.0,
+          "2026-08-20": 0.0,
+          "2026-08-21": 0.0,
+          "2026-08-24": 0.0,
+          "2026-08-25": 0.0,
+          "2026-08-26": 0.0,
+          "2026-08-27": 0.0,
+          "2026-08-28": 0.0,
+          "2026-08-31": 0.0,
+          "2026-09-01": 0.0,
+          "2026-09-02": 0.0,
+          "2026-09-03": 0.0,
+          "2026-09-04": 0.0
+        },
+        "sessions": {},
+        "passes_predeclared_screen": false,
+        "eligible_decision_boundaries": 620,
+        "invalid_input_waits": 0
+      },
+      "selection_qualified": false,
+      "effective_policy": "WAIT",
+      "verdict": "WAIT_NO_QUALIFIED_CANDIDATE",
+      "frozen_policy_sha256": "ffc942b7e850e7905e9125ec516970807a601c2ed8436a04e0fa0446f2b4fde3",
+      "cost_identity_checks": 620,
+      "data_quality": {
+        "fit:observed_decision_boundaries": 4244,
+        "fit:stale_entry": 1980,
+        "fit:incomplete_or_flat_lookback": 201,
+        "fit:eligible": 1810,
+        "fit:missing_future_outcome": 10,
+        "fit:rollover": 225,
+        "fit:spread": 28,
+        "selection:observed_decision_boundaries": 1416,
+        "selection:incomplete_or_flat_lookback": 53,
+        "selection:stale_entry": 669,
+        "selection:eligible": 608,
+        "selection:missing_future_outcome": 6,
+        "selection:rollover": 75,
+        "selection:spread": 11,
+        "later:observed_decision_boundaries": 1414,
+        "later:stale_entry": 645,
+        "later:incomplete_or_flat_lookback": 66,
+        "later:eligible": 620,
+        "later:missing_future_outcome": 5,
+        "later:rollover": 75,
+        "later:spread": 8
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "horizon_minutes": 30,
+      "movement_equivalence": {
+        "fit_samples": 1821,
+        "coefficients_max_error": 2.8935187579293142e-15,
+        "all_periods_predictions_max_error_pips": 9.325873406851315e-15,
+        "compared_predictions": 3477
+      },
+      "cost_profile": {
+        "symbol": "USDJPY",
+        "horizon_minutes": 30,
+        "fit_endpoint_count": 1821,
+        "fit_endpoint_max_ms": 1784916915000,
+        "exit_spread_quantile": 0.9,
+        "exit_spread_allowance_pips": 0.6000000000000227,
+        "commission_usd_per_lot_per_side": 4.0,
+        "slippage_usd_per_lot_per_side": 2.0,
+        "basis": "fitting-only empirical allowance; uncalibrated execution scenario"
+      },
+      "original_selection": {
+        "selected": 91,
+        "resolved": 91,
+        "unresolved": 0,
+        "mean_net_pips": -3.21149654945051,
+        "sum_net_pips": -292.2461859999965,
+        "mean_stressed_net_pips": -5.609256835164793,
+        "wins": 39,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {
+          "LONG": 46,
+          "SHORT": 45
+        },
+        "daily_net_pips": {
+          "2026-07-27": 0.0,
+          "2026-07-28": -6.563805999999227,
+          "2026-07-29": -9.282765999999182,
+          "2026-07-30": -272.3173819999962,
+          "2026-07-31": 56.30216600000476,
+          "2026-08-03": -75.19764599999993,
+          "2026-08-04": -60.01517200000353,
+          "2026-08-05": 13.945571999998045,
+          "2026-08-06": -30.202553999998155,
+          "2026-08-07": 52.65486999999863,
+          "2026-08-10": -8.206393999998273,
+          "2026-08-11": 8.689497999999453,
+          "2026-08-12": 4.874085999999456,
+          "2026-08-13": 8.888562000000409,
+          "2026-08-14": 24.18477999999727
+        },
+        "sessions": {
+          "NEW_YORK": {
+            "n": 21,
+            "mean_net_pips": 1.1513964761908855
+          },
+          "TOKYO": {
+            "n": 22,
+            "mean_net_pips": -6.978718000000085
+          },
+          "LONDON": {
+            "n": 8,
+            "mean_net_pips": 10.455450999998988
+          },
+          "LONDON+NEW_YORK": {
+            "n": 29,
+            "mean_net_pips": -9.045837034482748
+          },
+          "OFF_SESSION": {
+            "n": 3,
+            "mean_net_pips": 19.569046666667795
+          },
+          "TOKYO+LONDON": {
+            "n": 8,
+            "mean_net_pips": -5.364398749999836
+          }
+        },
+        "passes_predeclared_screen": false
+      },
+      "original_later": {
+        "selected": 55,
+        "resolved": 55,
+        "unresolved": 0,
+        "mean_net_pips": -1.923942472727395,
+        "sum_net_pips": -105.8168360000067,
+        "mean_stressed_net_pips": -4.215157672727488,
+        "wins": 28,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {
+          "LONG": 30,
+          "SHORT": 25
+        },
+        "daily_net_pips": {
+          "2026-08-17": 0.0,
+          "2026-08-18": 0.0,
+          "2026-08-19": -15.002608000000684,
+          "2026-08-20": -13.603598000001318,
+          "2026-08-21": -17.50108200000059,
+          "2026-08-24": -1.3282720000017276,
+          "2026-08-25": 0.0,
+          "2026-08-26": 0.0,
+          "2026-08-27": 0.0,
+          "2026-08-28": 6.561806000001341,
+          "2026-08-31": 2.3829280000006365,
+          "2026-09-01": 0.0,
+          "2026-09-02": -67.86757400000158,
+          "2026-09-03": -9.067336000000878,
+          "2026-09-04": 9.608899999998108
+        },
+        "sessions": {
+          "LONDON+NEW_YORK": {
+            "n": 20,
+            "mean_net_pips": -6.738433100000137
+          },
+          "NEW_YORK": {
+            "n": 9,
+            "mean_net_pips": 2.354092444445131
+          },
+          "TOKYO": {
+            "n": 13,
+            "mean_net_pips": -2.9218287692313543
+          },
+          "LONDON": {
+            "n": 5,
+            "mean_net_pips": 8.31874799999925
+          },
+          "TOKYO+LONDON": {
+            "n": 8,
+            "mean_net_pips": 0.5193785000001498
+          }
+        },
+        "passes_predeclared_screen": false
+      },
+      "corrected_selection": {
+        "selected": 66,
+        "resolved": 66,
+        "unresolved": 0,
+        "mean_net_pips": -4.150987939394019,
+        "sum_net_pips": -273.96520400000514,
+        "mean_stressed_net_pips": -6.620157696969789,
+        "wins": 27,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {
+          "LONG": 37,
+          "SHORT": 29
+        },
+        "daily_net_pips": {
+          "2026-07-27": 0.0,
+          "2026-07-28": -2.164082000000955,
+          "2026-07-29": -9.282765999999182,
+          "2026-07-30": -203.94021200000083,
+          "2026-07-31": -60.79141799999822,
+          "2026-08-03": -3.1386980000000726,
+          "2026-08-04": -25.331080000003777,
+          "2026-08-05": -7.290594000000205,
+          "2026-08-06": -3.3015379999981582,
+          "2026-08-07": 17.437389999999997,
+          "2026-08-10": -10.699479999999387,
+          "2026-08-11": 8.689497999999453,
+          "2026-08-12": -11.21582000000123,
+          "2026-08-13": 12.878816000000159,
+          "2026-08-14": 24.18477999999727
+        },
+        "sessions": {
+          "NEW_YORK": {
+            "n": 14,
+            "mean_net_pips": -1.2166412857141917
+          },
+          "TOKYO": {
+            "n": 17,
+            "mean_net_pips": -8.716495058823456
+          },
+          "LONDON": {
+            "n": 6,
+            "mean_net_pips": -7.861328000000462
+          },
+          "LONDON+NEW_YORK": {
+            "n": 22,
+            "mean_net_pips": -5.8718528181821625
+          },
+          "OFF_SESSION": {
+            "n": 3,
+            "mean_net_pips": 19.569046666667795
+          },
+          "TOKYO+LONDON": {
+            "n": 4,
+            "mean_net_pips": 2.2224449999998006
+          }
+        },
+        "passes_predeclared_screen": false,
+        "eligible_decision_boundaries": 768,
+        "invalid_input_waits": 0
+      },
+      "corrected_later_diagnostic": {
+        "selected": 34,
+        "resolved": 34,
+        "unresolved": 0,
+        "mean_net_pips": -6.408348823529514,
+        "sum_net_pips": -217.88386000000347,
+        "mean_stressed_net_pips": -8.744638823529607,
+        "wins": 16,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {
+          "LONG": 22,
+          "SHORT": 12
+        },
+        "daily_net_pips": {
+          "2026-08-17": 0.0,
+          "2026-08-18": 0.0,
+          "2026-08-19": -14.301652000000729,
+          "2026-08-20": -22.304469999999682,
+          "2026-08-21": -5.80193400000157,
+          "2026-08-24": 7.582524000000432,
+          "2026-08-25": 0.0,
+          "2026-08-26": 0.0,
+          "2026-08-27": 0.0,
+          "2026-08-28": 0.0,
+          "2026-08-31": 2.3829280000006365,
+          "2026-09-01": 0.0,
+          "2026-09-02": -64.13652600000205,
+          "2026-09-03": -93.35203799999863,
+          "2026-09-04": -27.952692000001843
+        },
+        "sessions": {
+          "LONDON+NEW_YORK": {
+            "n": 14,
+            "mean_net_pips": -11.785741428571567
+          },
+          "NEW_YORK": {
+            "n": 6,
+            "mean_net_pips": 4.895525333333511
+          },
+          "TOKYO": {
+            "n": 9,
+            "mean_net_pips": -5.592697777777813
+          },
+          "LONDON": {
+            "n": 3,
+            "mean_net_pips": 3.1461873333327346
+          },
+          "TOKYO+LONDON": {
+            "n": 2,
+            "mean_net_pips": -20.68045700000024
+          }
+        },
+        "passes_predeclared_screen": false,
+        "eligible_decision_boundaries": 878,
+        "invalid_input_waits": 0
+      },
+      "effective_later": {
+        "selected": 0,
+        "resolved": 0,
+        "unresolved": 0,
+        "mean_net_pips": null,
+        "sum_net_pips": 0.0,
+        "mean_stressed_net_pips": null,
+        "wins": 0,
+        "days_with_eligible_inputs": 15,
+        "direction_counts": {},
+        "daily_net_pips": {
+          "2026-08-17": 0.0,
+          "2026-08-18": 0.0,
+          "2026-08-19": 0.0,
+          "2026-08-20": 0.0,
+          "2026-08-21": 0.0,
+          "2026-08-24": 0.0,
+          "2026-08-25": 0.0,
+          "2026-08-26": 0.0,
+          "2026-08-27": 0.0,
+          "2026-08-28": 0.0,
+          "2026-08-31": 0.0,
+          "2026-09-01": 0.0,
+          "2026-09-02": 0.0,
+          "2026-09-03": 0.0,
+          "2026-09-04": 0.0
+        },
+        "sessions": {},
+        "passes_predeclared_screen": false,
+        "eligible_decision_boundaries": 878,
+        "invalid_input_waits": 0
+      },
+      "selection_qualified": false,
+      "effective_policy": "WAIT",
+      "verdict": "WAIT_NO_QUALIFIED_CANDIDATE",
+      "frozen_policy_sha256": "d617dd098fabfeeea1218a66782802d99d5ec72c62d7822e2d2fa907de1767c0",
+      "cost_identity_checks": 878,
+      "data_quality": {
+        "fit:observed_decision_boundaries": 4218,
+        "fit:incomplete_or_flat_lookback": 237,
+        "fit:stale_entry": 1972,
+        "fit:eligible": 1831,
+        "fit:missing_future_outcome": 10,
+        "fit:rollover": 132,
+        "fit:spread": 46,
+        "selection:observed_decision_boundaries": 1416,
+        "selection:incomplete_or_flat_lookback": 74,
+        "selection:stale_entry": 521,
+        "selection:eligible": 768,
+        "selection:missing_future_outcome": 5,
+        "selection:rollover": 44,
+        "selection:spread": 9,
+        "later:observed_decision_boundaries": 1417,
+        "later:incomplete_or_flat_lookback": 57,
+        "later:stale_entry": 424,
+        "later:eligible": 878,
+        "later:missing_future_outcome": 4,
+        "later:rollover": 45,
+        "later:spread": 13
+      }
+    }
+  ],
+  "original_files_verified_unchanged": 11,
+  "limitations": [
+    "Already-exposed training: chronological development evaluation, not untouched holdout.",
+    "Opportunity returns only: no protective-stop simulation, equity curve or risk-engine replay.",
+    "Two symbols evaluated separately, not joint portfolio validation.",
+    "Source quote timestamps and modeled 250ms delay do not qualify real execution latency.",
+    "Calendar/news labels unavailable; costs are uncalibrated; policy has no trading authority.",
+    "75 weekdays per pair, not millions of independent observations; 12 configurations each.",
+    "No automated parameter retries or adaptation after later outcomes.",
+    "One frozen policy per pair revised; original 24-configuration search is not repeated.",
+    "WAIT/no opportunities is not profitable strategy evidence or qualification.",
+    "Exit-spread allowance is fitting-only, empirical and not a guaranteed upper bound."
+  ]
+}

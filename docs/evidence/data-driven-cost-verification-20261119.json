@@ -1,0 +1,31 @@
+{
+  "schema": "movement-cost-verification/1",
+  "comparison_sha256": "3a5119f25daf3e9f06ee9045213a68a3d84671ab808c4fb907580305ef982d96",
+  "verifier_sha256": "517b9a9b3e4aaaaa3ceb995069aa3ce0f76b3846204db70eb801528b967f9308",
+  "checks": [
+    {
+      "symbol": "EURUSD",
+      "raw_fitting_endpoints": 1800,
+      "exit_spread_allowance_pips": "0.5000",
+      "independent_decisions": 1228,
+      "raw_outcomes_resolved": 93,
+      "raw_outcomes_missing": 1,
+      "effective_policy": "WAIT",
+      "source_unchanged": true,
+      "risk_limits_unchanged": true
+    },
+    {
+      "symbol": "USDJPY",
+      "raw_fitting_endpoints": 1821,
+      "exit_spread_allowance_pips": "0.600000",
+      "independent_decisions": 1646,
+      "raw_outcomes_resolved": 100,
+      "raw_outcomes_missing": 0,
+      "effective_policy": "WAIT",
+      "source_unchanged": true,
+      "risk_limits_unchanged": true
+    }
+  ],
+  "scope": "Raw tick costs/outcomes and scalar admission; shared frozen features",
+  "trading_enabled": false
+}
