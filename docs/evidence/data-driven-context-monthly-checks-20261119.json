@@ -1,0 +1,344 @@
+{
+  "sampling": "First Tuesday at 14:00 UTC per month per symbol",
+  "minute_fields": 10,
+  "path_reference": "Previously raw-verified path_features",
+  "boundaries": [
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202401.zip",
+      "sha256": "9a4ae15d87abff93311cc60adf7fe83de9078664c6baaf2984fcc70f160b3da9",
+      "utc": "2024-01-02T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202402.zip",
+      "sha256": "bf38a79ae8032429adef649c35005100ba60eb88d247ac0432b48590db133517",
+      "utc": "2024-02-06T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202403.zip",
+      "sha256": "b70fcaf5ee82ca6dc847f8a6c0f4354ecb456ae8579faed8563b53ac2ac324df",
+      "utc": "2024-03-05T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202404.zip",
+      "sha256": "cb9b219aa3c557f8f4c3e5bddcdd3fc75a7f5113590329153fc17fce34ad17f2",
+      "utc": "2024-04-02T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202405.zip",
+      "sha256": "c81fd7c2c94829664e523dd18e54e985c07f7b7be6f4fa5998cbe7a15569360c",
+      "utc": "2024-05-07T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202406.zip",
+      "sha256": "162e85bb8da67b35852b2950f1aa2e6d2eff7f2fef738849bc1327e4f5392d12",
+      "utc": "2024-06-04T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202407.zip",
+      "sha256": "d46ff671cd5fd65c605d7c03496217dcbca3ed39086dc3afe202f193f518442c",
+      "utc": "2024-07-02T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202408.zip",
+      "sha256": "89d4922aab8b3e83f10d8c9635f4e247652e8c0c1f7dcda306cbf83fc4b2751a",
+      "utc": "2024-08-06T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202409.zip",
+      "sha256": "00ab61749d1d70081c18f9dfe4a175e160c54de29edb779a713432fcbae10059",
+      "utc": "2024-09-03T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202410.zip",
+      "sha256": "5041948a91b7c3ab6036c08c5adfbe2438c7c3d21ff7ccdaafbc8d61f18d039d",
+      "utc": "2024-10-01T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202411.zip",
+      "sha256": "2ca378fffe3fcaee698ef2486e6407d72afd8f292002983463c338f329838f17",
+      "utc": "2024-11-05T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202412.zip",
+      "sha256": "a4dd430ed823a7671dd012faff1eda56f46a7cc54dd7bdb5cd5dc19db3eda3c5",
+      "utc": "2024-12-03T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202501.zip",
+      "sha256": "159f906f8055f6ee835d95806cf7fdf4023b6e3ef098aa308d2ab6ce53ac964a",
+      "utc": "2025-01-07T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202502.zip",
+      "sha256": "63c3b2717c024f7aada8642b38e7a944646dbe2440303632918e5c594db2313e",
+      "utc": "2025-02-04T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202503.zip",
+      "sha256": "0746c04af3a4aba26a559d0bbd665bbeda8e237c624b51625e63bf10066cc096",
+      "utc": "2025-03-04T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202504.zip",
+      "sha256": "613aa42d654e66853ec35d233a372adf66d818614a2ebe9f92be4add59f7970e",
+      "utc": "2025-04-01T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202505.zip",
+      "sha256": "3ce49d7b44e8b17c942ad2d5e77e317c023a5884f090c086806b888dae633f77",
+      "utc": "2025-05-06T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202506.zip",
+      "sha256": "a36a057d0afcb38e11cab1bec01c4e6de83f053530e0ea99c88acf99145af77c",
+      "utc": "2025-06-03T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202507.zip",
+      "sha256": "c671c79da3955d7f97dcbe4386165ac059878d29019e7ca6453b286bad2a2a74",
+      "utc": "2025-07-01T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202508.zip",
+      "sha256": "c9b4869da23f24082614b8666159ce4a1f83573f5e687879634d7640f507a229",
+      "utc": "2025-08-05T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "EURUSD",
+      "archive": "EURUSD-202509.zip",
+      "sha256": "d3a6310bd8427b6d9ea2d68c0edf5da2c469511a61b957b0a0d41c45dc9d9310",
+      "utc": "2025-09-02T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202401.zip",
+      "sha256": "2266c00451e5c8089dfa46bb35b31bea98578ebfca9697bae4817bcc8219b3ef",
+      "utc": "2024-01-02T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202402.zip",
+      "sha256": "d76a7f6d43aa441cf4e42ff15b3383555af8f357c0bc816e1542abca9ca9b7cd",
+      "utc": "2024-02-06T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202403.zip",
+      "sha256": "90074a5c66d4253405e3b907f51935a42218e270b47d3ab3f39bafa373639b60",
+      "utc": "2024-03-05T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202404.zip",
+      "sha256": "c7fa948bd4a12cc49ca48fbbfdf41035dc99be1852cfab76fef8d3aee7407780",
+      "utc": "2024-04-02T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202405.zip",
+      "sha256": "a4b7a0742f7608d1aad384ebfff7c7eb0ec62a474bc4126b498a516b82558c91",
+      "utc": "2024-05-07T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202406.zip",
+      "sha256": "0fef9e38b38a7cfa2171a6bf727d985f6ef4d8ccacc10491a79409b97ebaa71b",
+      "utc": "2024-06-04T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202407.zip",
+      "sha256": "c51099083f5bba55e78f79454044e615a39bc90aadf42c2f46926812ff2f20b7",
+      "utc": "2024-07-02T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202408.zip",
+      "sha256": "5f952ae903d77543ae86a1ab8835a6ccf83e401fbf275fd3fdbfac36568b375b",
+      "utc": "2024-08-06T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202409.zip",
+      "sha256": "f255b8bbdb40121b01a1d098708c287a5af6300e3da06563767bb29e010cd7b3",
+      "utc": "2024-09-03T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202410.zip",
+      "sha256": "bafc83858a9e4294f37930c48279a21c232f9197cde80345e23d528a7e67f7ae",
+      "utc": "2024-10-01T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202411.zip",
+      "sha256": "eba53fbf4eceab7c752d9ee28b3d7a2ac4a9e0237d43d2b3edc40c2694cb935f",
+      "utc": "2024-11-05T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202412.zip",
+      "sha256": "183cf8de616041210f57f0792a7b365c3478b75c54643b1cf6711ddf0d60c526",
+      "utc": "2024-12-03T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202501.zip",
+      "sha256": "72834b8a2d3c553e76018a8a3724af64ac30de4ec7211875378887b73232a896",
+      "utc": "2025-01-07T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202502.zip",
+      "sha256": "88f3e3da7aee1f11a878695b01788a6846d71c01726b5042c6b3bfb4d672f0d3",
+      "utc": "2025-02-04T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202503.zip",
+      "sha256": "81a549eb2be820b9d04ff700581962be24d382a8d034c8cb343238eb2baa9db1",
+      "utc": "2025-03-04T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202504.zip",
+      "sha256": "94aa2330c3df66e137baee22db8e24c6783d53dc809ce3916560352d0f75cec9",
+      "utc": "2025-04-01T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202505.zip",
+      "sha256": "d234352bb97c09d56e5e25a1409e80db504332eda80d1a950ebbc5f0c72971fc",
+      "utc": "2025-05-06T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202506.zip",
+      "sha256": "bca2e8828ff4ef0623b9b6247a0a2edca97a5bcb3e520b979211b69f3b1c90e1",
+      "utc": "2025-06-03T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202507.zip",
+      "sha256": "d2f3eca4d565e702c54809700bcda7a43206f1e869ee1978f6d6cf03ffc60217",
+      "utc": "2025-07-01T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202508.zip",
+      "sha256": "56694d781faa1627520c781be1d37c2bdd881f7dd96be0e011db889ce593266f",
+      "utc": "2025-08-05T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    },
+    {
+      "symbol": "USDJPY",
+      "archive": "USDJPY-202509.zip",
+      "sha256": "d2ea8807ce2054b3aeb3ea8e89775233ac6dcbc0b2a0db8c04f995be00084a59",
+      "utc": "2025-09-02T14:00:00+00:00",
+      "path_state": "valid",
+      "minute_present": true
+    }
+  ],
+  "passed": true
+}

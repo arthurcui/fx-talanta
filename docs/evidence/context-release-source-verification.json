@@ -1,0 +1,17 @@
+{
+  "snapshot_sha256": "7782d2f2f4ef515177369bf2b3082c97136af9707531096c7c959e26f31afbbd",
+  "direct_central_bank_statement_files": 54,
+  "html_source_hashes_validated": 51,
+  "pdf_source_hashes": {
+    "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260428a.pdf": "a884475cc1a90632aee22a528f6ccd5925fbaf1057c883a5f3c890c9627958e0",
+    "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf": "93fe8f756750d1b38be0b42887dddb69f78bfc00b701c8edc77052101cf9a399",
+    "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260731a.pdf": "f862844f0b476f44bcd76044475755f2bae5c22fea72fd3425bc946ce32e6470"
+  },
+  "us_cpi_coverage": "24 individual BLS archived embargo headers and release IDs verified using public browser-rendered text. Raw BLS response bodies are unavailable.",
+  "clock_basis": {
+    "BOJ": "Individual reference-section official release time (minutes), JST. All 18 statement URLs retained.",
+    "ECB": "Published decision date and standard 14:15 Frankfurt local schedule.",
+    "FED": "Individual official release header 14:00 Eastern.",
+    "US_CPI": "Individual archived BLS embargo header 08:30 Eastern."
+  }
+}

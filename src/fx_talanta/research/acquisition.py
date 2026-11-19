@@ -25,12 +25,16 @@ class FixedOrigin(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def download(symbol, month, destination):
+def download(symbol, month, destination, *, max_archive=MAX_ARCHIVE):
+    if type(max_archive) is not int or not 0 < max_archive <= 64 * 1024 * 1024:
+        raise ValueError("invalid historical archive byte bound")
     if symbol not in {"EURUSD", "USDJPY"} or not re.fullmatch(r"20\d{2}(0[1-9]|1[0-2])", month):
         raise ValueError("unsupported historical request")
     destination = Path(destination)
     receipt = destination.with_suffix(".json")
     if destination.exists():
+        if destination.stat().st_size > max_archive:
+            raise ValueError("cached archive exceeds byte bound")
         saved = json.loads(receipt.read_text(encoding="utf8"))
         if (saved["symbol"], saved["month"]) != (symbol, month) or saved["sha256"] != file_hash(
             destination
@@ -66,7 +70,7 @@ def download(symbol, month, destination):
     with opener.open(request, timeout=30) as response, partial.open("wb") as target:
         while chunk := response.read(65536):
             count += len(chunk)
-            if count > MAX_ARCHIVE:
+            if count > max_archive:
                 raise ValueError("archive exceeds byte bound")
             target.write(chunk)
     with partial.open("rb") as stream:

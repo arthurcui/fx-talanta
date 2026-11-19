@@ -1,0 +1,26 @@
+{
+  "result_sha256": "f6c3d68d77434c6d5e3e518bb05c3c4177ba13f95f76a3d3ff22c33b9fb58f6d",
+  "checked": [
+    {
+      "symbol": "EURUSD",
+      "policies": 332,
+      "sampled_folds": [
+        1,
+        42,
+        83
+      ],
+      "scalar_predictions": 2684
+    },
+    {
+      "symbol": "USDJPY",
+      "policies": 332,
+      "sampled_folds": [
+        1,
+        42,
+        83
+      ],
+      "scalar_predictions": 3464
+    }
+  ],
+  "passed": true
+}

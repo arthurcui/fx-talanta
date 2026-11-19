@@ -1,0 +1,102 @@
+{
+  "series": "US CPI-U all items, 12-month change, percent as published",
+  "usage": "Provenance only. Join to release clock by exact archive URL. The bounded comparison uses release presence.",
+  "rows": [
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_01112024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3.4
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_01152025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.9
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_02122025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_02132024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3.1
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_03122024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3.2
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_03122025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.8
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_04102024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3.5
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_04102025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.4
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_05132025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.3
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_05152024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3.4
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_06102026.htm",
+      "initial_cpi_u_all_items_yoy_percent": 4.2
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_06112025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.4
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_06122024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3.3
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_07142026.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3.5
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_07152025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.7
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_08122025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.7
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_08122026.htm",
+      "initial_cpi_u_all_items_yoy_percent": 3.4
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_08142024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.9
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_09112024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.5
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_09112025.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.9
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_10102024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.4
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_11132024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.6
+    },
+    {
+      "source": "https://www.bls.gov/news.release/archives/cpi_12112024.htm",
+      "initial_cpi_u_all_items_yoy_percent": 2.7
+    }
+  ]
+}

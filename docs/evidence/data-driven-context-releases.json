@@ -1,0 +1,705 @@
+{
+  "schema": "historical-market-context/1",
+  "coverage_utc": [
+    [
+      "2024-01-01",
+      "2025-10-01"
+    ],
+    [
+      "2026-05-25",
+      "2026-09-05"
+    ]
+  ],
+  "availability_lag_seconds": 60,
+  "quote_decision_lag_ms": 250,
+  "release_window_seconds": 7200,
+  "method": "Post-publication, first releases only. Reconstructed availability uses official release minute plus one minute, not observed feed arrival. ECB uses its standing local publication time. Rates use most recently announced policy decision, including announced decisions before operational effective date. US uses target midpoint, ECB deposit facility, Japan uses pre-March 2024 policy-rate balance, then overnight target midpoint or point. FX source/holding costs independent of these contextual rates.",
+  "scope": [
+    "US CPI and scheduled FOMC interest rate decisions",
+    "ECB monetary policy decisions",
+    "BoJ monetary policy decisions"
+  ],
+  "clocks": {
+    "FED": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+    "ECB": "https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220627~73acedf868.en.html",
+    "BOJ": "https://www.boj.or.jp/en/mopo/mpmdeci/index.htm",
+    "US_CPI": "https://www.bls.gov/bls/news-release/cpi.htm"
+  },
+  "events": [
+    {
+      "family": "FED",
+      "release_utc": "2023-12-13T19:00:00+00:00",
+      "local_timestamp": "2023-12-13T14:00:00-05:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20231213a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 5.375,
+      "source_sha256": "440ac56c2b4d3a364d765af24ba84729136e71955e3f4b11a98f5c7d887bbd86"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2023-12-14T13:15:00+00:00",
+      "local_timestamp": "2023-12-14T14:15:00+01:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.mp231214~9846e62f62.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 4.0,
+      "source_sha256": "b1197cf1aa2b36c6c1482623cd1a98d0742cbc8f0f89adaadbd3bde30c7b73fc"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2023-12-19T02:49:00+00:00",
+      "local_timestamp": "2023-12-19T11:49:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2023/k231219a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": -0.1,
+      "source_sha256": "30adeaa30c0afca42f5d42ce4335cdf243b7047899101fb267852c8153dc31b7"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-01-11T13:30:00+00:00",
+      "local_timestamp": "2024-01-11T08:30:00-05:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_01112024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-0019"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2024-01-23T03:09:00+00:00",
+      "local_timestamp": "2024-01-23T12:09:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240123a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": -0.1,
+      "source_sha256": "6ecd1b547bf99772dfeec055275df4a31f71aabe2eaca738a7184de4470512a1"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2024-01-25T13:15:00+00:00",
+      "local_timestamp": "2024-01-25T14:15:00+01:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240125~f738889bde.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 4.0,
+      "source_sha256": "493c78d2d35b1287e32d2e7ba3be57c59e2488805bef84419e59480754c1d976"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2024-01-31T19:00:00+00:00",
+      "local_timestamp": "2024-01-31T14:00:00-05:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240131a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 5.375,
+      "source_sha256": "2e4697161cae4e7a1722b8b3ef87d6a4765bacb09e88441b9dea9022fdb10546"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-02-13T13:30:00+00:00",
+      "local_timestamp": "2024-02-13T08:30:00-05:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_02132024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-0265"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2024-03-07T13:15:00+00:00",
+      "local_timestamp": "2024-03-07T14:15:00+01:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240307~a5fa52b82b.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 4.0,
+      "source_sha256": "b3fb58404b9ed65548a093a3ffd259d538debb72ebbb60a98557a1de6381c38e"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-03-12T12:30:00+00:00",
+      "local_timestamp": "2024-03-12T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_03122024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-0483"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2024-03-19T03:35:00+00:00",
+      "local_timestamp": "2024-03-19T12:35:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240319a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.05,
+      "source_sha256": "ff08e3d02d80f81bcdd0a206862ba5edcfc5abef10838b337a7d3bccfb7d9ff5"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2024-03-20T18:00:00+00:00",
+      "local_timestamp": "2024-03-20T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240320a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 5.375,
+      "source_sha256": "35788b9f97f77bdabf8aa217147aa60e1575df415257188c8847e5ac78c03ddc"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-04-10T12:30:00+00:00",
+      "local_timestamp": "2024-04-10T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_04102024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-0653"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2024-04-11T12:15:00+00:00",
+      "local_timestamp": "2024-04-11T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240411~1345644915.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 4.0,
+      "source_sha256": "7426e1a3c61c9dc214f8f87e7f4b3ae7b864853d47df0a66b3dea67f46910767"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2024-04-26T03:22:00+00:00",
+      "local_timestamp": "2024-04-26T12:22:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240426a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.05,
+      "source_sha256": "7d79d6b1d0e44fee1e709ec2a1f65fd5141c109d64c3ad52890c01256fcb75bf"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2024-05-01T18:00:00+00:00",
+      "local_timestamp": "2024-05-01T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240501a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 5.375,
+      "source_sha256": "6b04524e941ca4b7f747908c6f133d42a2fb5bf5eab82b01b7125b5c40b754f8"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-05-15T12:30:00+00:00",
+      "local_timestamp": "2024-05-15T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_05152024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-0944"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2024-06-06T12:15:00+00:00",
+      "local_timestamp": "2024-06-06T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240606~2148ecdb3c.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 3.75,
+      "source_sha256": "9845f056330e9f67ed933708ccd628aed6a551e9955e5b8eb2bed7fa3167d375"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-06-12T12:30:00+00:00",
+      "local_timestamp": "2024-06-12T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_06122024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-1123"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2024-06-12T18:00:00+00:00",
+      "local_timestamp": "2024-06-12T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240612a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 5.375,
+      "source_sha256": "0c3f16ac61c1f2108dee58b3a9f704a2ca1aa637ec757343820b3d7efd89b4c2"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2024-06-14T03:23:00+00:00",
+      "local_timestamp": "2024-06-14T12:23:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240614a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.05,
+      "source_sha256": "af0174ad9d0c16c9128292720ddec3fb8e96c601b68c06eadf6f3bea6a77bfff"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-07-11T12:30:00+00:00",
+      "local_timestamp": "2024-07-11T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-1325"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2024-07-18T12:15:00+00:00",
+      "local_timestamp": "2024-07-18T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240718~b9e0ddd9d5.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 3.75,
+      "source_sha256": "4a55007d443daabd208c06dafeb246246dfa5ddbc5c38a0c356444e972c22add"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2024-07-31T03:56:00+00:00",
+      "local_timestamp": "2024-07-31T12:56:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240731a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.25,
+      "source_sha256": "26ea1c361b42399646a1de587b721fe5b91a5ee2daaf0cc254fc047177cb6ba6"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2024-07-31T18:00:00+00:00",
+      "local_timestamp": "2024-07-31T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240731a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 5.375,
+      "source_sha256": "c9f8931f7459ba9115eb98e50123597dd0b98d1897a54d0c8617131860f00480"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-08-14T12:30:00+00:00",
+      "local_timestamp": "2024-08-14T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_08142024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-1662"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-09-11T12:30:00+00:00",
+      "local_timestamp": "2024-09-11T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_09112024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-1864"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2024-09-12T12:15:00+00:00",
+      "local_timestamp": "2024-09-12T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp240912~67cb23badb.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 3.5,
+      "source_sha256": "1f0a240bbe603075aea7b038c37af77e8d5dc7dcd48311fd169ab21b469742a0"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2024-09-18T18:00:00+00:00",
+      "local_timestamp": "2024-09-18T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.875,
+      "source_sha256": "c54deb2c294329ba7e0da39794917d7cd883fb47eca18812217ef264be7c3b10"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2024-09-20T02:52:00+00:00",
+      "local_timestamp": "2024-09-20T11:52:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k240920a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.25,
+      "source_sha256": "a34f93b5d610410e5e822a27e3bc8c61738ff874aa21d1c66022ab19ca745b50"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-10-10T12:30:00+00:00",
+      "local_timestamp": "2024-10-10T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_10102024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-2101"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2024-10-17T12:15:00+00:00",
+      "local_timestamp": "2024-10-17T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241017~aa366eaf20.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 3.25,
+      "source_sha256": "7c6e32ce844978996435a4f35f5c6017855def089863376cdc6fc654c64a4ad7"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2024-10-31T02:48:00+00:00",
+      "local_timestamp": "2024-10-31T11:48:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k241031a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.25,
+      "source_sha256": "41da1e0ff4a19bd2b76d23806cabc5c601c938633389b8dc040d535ab7e2c2ff"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2024-11-07T19:00:00+00:00",
+      "local_timestamp": "2024-11-07T14:00:00-05:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241107a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.625,
+      "source_sha256": "00e75085181063669abf6ee9a041112202acf928285a3619b8adf6abb76c6dda"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-11-13T13:30:00+00:00",
+      "local_timestamp": "2024-11-13T08:30:00-05:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_11132024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-2303"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2024-12-11T13:30:00+00:00",
+      "local_timestamp": "2024-12-11T08:30:00-05:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_12112024.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-24-2516"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2024-12-12T13:15:00+00:00",
+      "local_timestamp": "2024-12-12T14:15:00+01:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2024/html/ecb.mp241212~2acab6e51e.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 3.0,
+      "source_sha256": "bc496594a0462a56d09019fcc1a3f0e3551093003836c3921eb1e2ebac808461"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2024-12-18T19:00:00+00:00",
+      "local_timestamp": "2024-12-18T14:00:00-05:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.375,
+      "source_sha256": "9cb544c11bb49e47289d0c1f7cb660eda87700f67dd658b4a5e65e3346602eb2"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2024-12-19T02:52:00+00:00",
+      "local_timestamp": "2024-12-19T11:52:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2024/k241219a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.25,
+      "source_sha256": "58cb6d743886e6cb68aeb9ed6e902afc0e96ed6ee3dbe1bc2abd5e625d3cc2e5"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-01-15T13:30:00+00:00",
+      "local_timestamp": "2025-01-15T08:30:00-05:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_01152025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-0021"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2025-01-24T03:23:00+00:00",
+      "local_timestamp": "2025-01-24T12:23:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250124a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.5,
+      "source_sha256": "ca9ae15712d28f828c35880f4d86b70d5b2e516405dde7ee3d77d259f7a9939c"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2025-01-29T19:00:00+00:00",
+      "local_timestamp": "2025-01-29T14:00:00-05:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.375,
+      "source_sha256": "1fb0bd9ea3325493f08d9bf417e39902e7f82716b19a663dabf711282d9ee7d9"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2025-01-30T13:15:00+00:00",
+      "local_timestamp": "2025-01-30T14:15:00+01:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250130~530b29e622.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.75,
+      "source_sha256": "4f0b34c8a49116b6f689822702f8b344c1efa2b1e453a99d85e8635ae5b4fe83"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-02-12T13:30:00+00:00",
+      "local_timestamp": "2025-02-12T08:30:00-05:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_02122025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-0174"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2025-03-06T13:15:00+00:00",
+      "local_timestamp": "2025-03-06T14:15:00+01:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250306~d4340800b3.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.5,
+      "source_sha256": "0967dc0451e6bc2b4c7af32f59f273a0aca1fafc2a69615f1826ffef12df4413"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-03-12T12:30:00+00:00",
+      "local_timestamp": "2025-03-12T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_03122025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-0332"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2025-03-19T02:25:00+00:00",
+      "local_timestamp": "2025-03-19T11:25:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250319a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.5,
+      "source_sha256": "e47a44f56fc350098cbd99dd58eaaed83c54172579507ff720deb3b43f363c62"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2025-03-19T18:00:00+00:00",
+      "local_timestamp": "2025-03-19T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.375,
+      "source_sha256": "49e663236f6e6d5d0d8afe1a9e66c6cea166b18a249fcdeca44b461552cea8c9"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-04-10T12:30:00+00:00",
+      "local_timestamp": "2025-04-10T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_04102025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-0459"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2025-04-17T12:15:00+00:00",
+      "local_timestamp": "2025-04-17T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250417~42727d0735.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.25,
+      "source_sha256": "3e54310182a46a3e89a0a707ab6b04c599d2141beb475746a6e8d2cc122bb739"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2025-05-01T03:02:00+00:00",
+      "local_timestamp": "2025-05-01T12:02:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250501a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.5,
+      "source_sha256": "86c843c5e4a7187636d08a04fdde688d9d9dccf9b14ee81b4f6f94b77865f408"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2025-05-07T18:00:00+00:00",
+      "local_timestamp": "2025-05-07T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250507a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.375,
+      "source_sha256": "46e9724741397d9b5a31db4f4cfffb8bfc80c9fbd2079a0e4f98b878d8d5f8c8"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-05-13T12:30:00+00:00",
+      "local_timestamp": "2025-05-13T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_05132025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-0786"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2025-06-05T12:15:00+00:00",
+      "local_timestamp": "2025-06-05T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250605~3b5f67d007.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.0,
+      "source_sha256": "12ce11d3fc3fc018ed4f37bd2ad2999da79fb0ce6f9e8881052c6fe1569b458a"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-06-11T12:30:00+00:00",
+      "local_timestamp": "2025-06-11T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_06112025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-0955"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2025-06-17T03:31:00+00:00",
+      "local_timestamp": "2025-06-17T12:31:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250617a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.5,
+      "source_sha256": "808637ccaddc085c73af7d0978fc08eeac12679edfcf04127054d94893afbb57"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2025-06-18T18:00:00+00:00",
+      "local_timestamp": "2025-06-18T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.375,
+      "source_sha256": "5caefc767efd0e9c29faffe8d23e4dc374d4221c36ad1dbc31f770403b698e25"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-07-15T12:30:00+00:00",
+      "local_timestamp": "2025-07-15T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_07152025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-1148"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2025-07-24T12:15:00+00:00",
+      "local_timestamp": "2025-07-24T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250724~50bc70e13f.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.0,
+      "source_sha256": "c51db57106f0e63a8aea861bd0af17586767b002d6b4bd6defce029fd417ada5"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2025-07-30T18:00:00+00:00",
+      "local_timestamp": "2025-07-30T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250730a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.375,
+      "source_sha256": "f06bc9fb9b515e34232405e4d50ea2756fce712707ea5e72e8b7b25f2cdac1fd"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2025-07-31T02:57:00+00:00",
+      "local_timestamp": "2025-07-31T11:57:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250731a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.5,
+      "source_sha256": "25f45c89cc16b55b49cffbdd62629cb698cfe7a6bed88cc786b0b6ca65493206"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-08-12T12:30:00+00:00",
+      "local_timestamp": "2025-08-12T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_08122025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-1264"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2025-09-11T12:15:00+00:00",
+      "local_timestamp": "2025-09-11T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2025/html/ecb.mp250911~6afb7a9490.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.0,
+      "source_sha256": "1a1d8a1b5e03acba2bb9064782484f0392eff09431d1ba839da5f4a7f97fc6e2"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2025-09-11T12:30:00+00:00",
+      "local_timestamp": "2025-09-11T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_09112025.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-25-1356"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2025-09-17T18:00:00+00:00",
+      "local_timestamp": "2025-09-17T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250917a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 4.125,
+      "source_sha256": "42b144be3a60f062534d8fd2c3ca767d59875680eb982f1536fcabdfd664ad2b"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2025-09-19T03:47:00+00:00",
+      "local_timestamp": "2025-09-19T12:47:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/state_2025/k250919a.htm",
+      "clock_source": "statement reference section, release dates and times",
+      "announced_percent": 0.5,
+      "source_sha256": "ddb42afd42060d0b5a9fbc289be4b3943eebb91a03453533fd6831f45a7f8ef6"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2026-04-28T03:04:00+00:00",
+      "local_timestamp": "2026-04-28T12:04:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260428a.pdf",
+      "clock_source": "official PDF reference section, release dates and times",
+      "announced_percent": 0.75
+    },
+    {
+      "family": "FED",
+      "release_utc": "2026-04-29T18:00:00+00:00",
+      "local_timestamp": "2026-04-29T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260429a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 3.625,
+      "source_sha256": "a7933c73b7dbaea45635ffdb5df752c863abff085d00a82971e6cc205b3ab89b"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2026-04-30T12:15:00+00:00",
+      "local_timestamp": "2026-04-30T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260430~81b7179e6f.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.0,
+      "source_sha256": "364143b316a3d6a3800a3aac3badb61f009a1c60a11a4216858f0161149628f6"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2026-06-10T12:30:00+00:00",
+      "local_timestamp": "2026-06-10T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_06102026.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-26-0824"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2026-06-11T12:15:00+00:00",
+      "local_timestamp": "2026-06-11T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260611~4d41bd5e83.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.25,
+      "source_sha256": "58b13a4e8f53809efce6cf7ffcd45206dd2d542a0488a3c448e648769e7c2e63"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2026-06-16T03:19:00+00:00",
+      "local_timestamp": "2026-06-16T12:19:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+      "clock_source": "official PDF reference section, release dates and times",
+      "announced_percent": 1.0
+    },
+    {
+      "family": "FED",
+      "release_utc": "2026-06-17T18:00:00+00:00",
+      "local_timestamp": "2026-06-17T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 3.625,
+      "source_sha256": "044235896f8d6e6504fb4030d166a7af198c19ae85cf1d2e9e31f5604d6dd7f8"
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2026-07-14T12:30:00+00:00",
+      "local_timestamp": "2026-07-14T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_07142026.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-26-1191"
+    },
+    {
+      "family": "ECB",
+      "release_utc": "2026-07-23T12:15:00+00:00",
+      "local_timestamp": "2026-07-23T14:15:00+02:00",
+      "source": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp260723~29f24d99bc.en.html",
+      "clock_source": "dated statement and standing ECB Frankfurt publication time",
+      "announced_percent": 2.25,
+      "source_sha256": "9199ff80f419b6d2ae8f7e2a25a17f5ad70ccf2b8d0a917c50a84719d95e12b3"
+    },
+    {
+      "family": "FED",
+      "release_utc": "2026-07-29T18:00:00+00:00",
+      "local_timestamp": "2026-07-29T14:00:00-04:00",
+      "source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm",
+      "clock_source": "statement release header",
+      "announced_percent": 3.625,
+      "source_sha256": "63452e0069f6dfdf1d37e57688ff07fe01459952720901513ad3297d25e2c488"
+    },
+    {
+      "family": "BOJ",
+      "release_utc": "2026-07-31T03:11:00+00:00",
+      "local_timestamp": "2026-07-31T12:11:00+09:00",
+      "source": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260731a.pdf",
+      "clock_source": "official PDF reference section, release dates and times",
+      "announced_percent": 1.0
+    },
+    {
+      "family": "US_CPI",
+      "release_utc": "2026-08-12T12:30:00+00:00",
+      "local_timestamp": "2026-08-12T08:30:00-04:00",
+      "source": "https://www.bls.gov/news.release/archives/cpi_08122026.htm",
+      "clock_source": "archived first-release embargo header",
+      "release_id": "USDL-26-1378"
+    }
+  ]
+}

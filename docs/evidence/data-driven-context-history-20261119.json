@@ -1,0 +1,465 @@
+{
+  "schema": "context-histdata-preparation/1",
+  "program_sha256": "04b30d45832532af8b6a3dbbe6f045bad9d7ec50d1af25fba2b8644df60e62a7",
+  "source_clock": "fixed EST (UTC-5)",
+  "prices": "historical top of book",
+  "release_cut_utc": "2025-10-01T00:00:00+00:00",
+  "gap_filled": false,
+  "scope": "Development only, timestamp cut before parsing boundary prices",
+  "sources": {
+    "EURUSD": {
+      "symbol": "EURUSD",
+      "months": [
+        "202401",
+        "202402",
+        "202403",
+        "202404",
+        "202405",
+        "202406",
+        "202407",
+        "202408",
+        "202409",
+        "202410",
+        "202411",
+        "202412",
+        "202501",
+        "202502",
+        "202503",
+        "202504",
+        "202505",
+        "202506",
+        "202507",
+        "202508",
+        "202509"
+      ],
+      "archives": [
+        {
+          "month": "202401",
+          "archive_sha256": "9a4ae15d87abff93311cc60adf7fe83de9078664c6baaf2984fcc70f160b3da9",
+          "bytes": 12963993,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/1",
+          "dev_ticks": 2176113,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202402",
+          "archive_sha256": "bf38a79ae8032429adef649c35005100ba60eb88d247ac0432b48590db133517",
+          "bytes": 10010468,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/2",
+          "dev_ticks": 1702058,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202403",
+          "archive_sha256": "b70fcaf5ee82ca6dc847f8a6c0f4354ecb456ae8579faed8563b53ac2ac324df",
+          "bytes": 8650249,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/3",
+          "dev_ticks": 1476727,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202404",
+          "archive_sha256": "cb9b219aa3c557f8f4c3e5bddcdd3fc75a7f5113590329153fc17fce34ad17f2",
+          "bytes": 9325132,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/4",
+          "dev_ticks": 1560509,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202405",
+          "archive_sha256": "c81fd7c2c94829664e523dd18e54e985c07f7b7be6f4fa5998cbe7a15569360c",
+          "bytes": 7461772,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/5",
+          "dev_ticks": 1240628,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202406",
+          "archive_sha256": "162e85bb8da67b35852b2950f1aa2e6d2eff7f2fef738849bc1327e4f5392d12",
+          "bytes": 7986935,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/6",
+          "dev_ticks": 1344506,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202407",
+          "archive_sha256": "d46ff671cd5fd65c605d7c03496217dcbca3ed39086dc3afe202f193f518442c",
+          "bytes": 8641917,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/7",
+          "dev_ticks": 1463751,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202408",
+          "archive_sha256": "89d4922aab8b3e83f10d8c9635f4e247652e8c0c1f7dcda306cbf83fc4b2751a",
+          "bytes": 10855541,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/8",
+          "dev_ticks": 1840228,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202409",
+          "archive_sha256": "00ab61749d1d70081c18f9dfe4a175e160c54de29edb779a713432fcbae10059",
+          "bytes": 10645505,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/9",
+          "dev_ticks": 1805004,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202410",
+          "archive_sha256": "5041948a91b7c3ab6036c08c5adfbe2438c7c3d21ff7ccdaafbc8d61f18d039d",
+          "bytes": 10424525,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/10",
+          "dev_ticks": 1772075,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202411",
+          "archive_sha256": "2ca378fffe3fcaee698ef2486e6407d72afd8f292002983463c338f329838f17",
+          "bytes": 13936558,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/11",
+          "dev_ticks": 2312773,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202412",
+          "archive_sha256": "a4dd430ed823a7671dd012faff1eda56f46a7cc54dd7bdb5cd5dc19db3eda3c5",
+          "bytes": 11965057,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/12",
+          "dev_ticks": 1979900,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202501",
+          "archive_sha256": "159f906f8055f6ee835d95806cf7fdf4023b6e3ef098aa308d2ab6ce53ac964a",
+          "bytes": 13954937,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/1",
+          "dev_ticks": 2283239,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202502",
+          "archive_sha256": "63c3b2717c024f7aada8642b38e7a944646dbe2440303632918e5c594db2313e",
+          "bytes": 12807066,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/2",
+          "dev_ticks": 2053257,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202503",
+          "archive_sha256": "0746c04af3a4aba26a559d0bbd665bbeda8e237c624b51625e63bf10066cc096",
+          "bytes": 14829874,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/3",
+          "dev_ticks": 2353340,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202504",
+          "archive_sha256": "613aa42d654e66853ec35d233a372adf66d818614a2ebe9f92be4add59f7970e",
+          "bytes": 25044669,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/4",
+          "dev_ticks": 3916978,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202505",
+          "archive_sha256": "3ce49d7b44e8b17c942ad2d5e77e317c023a5884f090c086806b888dae633f77",
+          "bytes": 15469791,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/5",
+          "dev_ticks": 2412228,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202506",
+          "archive_sha256": "a36a057d0afcb38e11cab1bec01c4e6de83f053530e0ea99c88acf99145af77c",
+          "bytes": 13103978,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/6",
+          "dev_ticks": 2044343,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202507",
+          "archive_sha256": "c671c79da3955d7f97dcbe4386165ac059878d29019e7ca6453b286bad2a2a74",
+          "bytes": 10126233,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/7",
+          "dev_ticks": 1555775,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202508",
+          "archive_sha256": "c9b4869da23f24082614b8666159ce4a1f83573f5e687879634d7640f507a229",
+          "bytes": 8714119,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/8",
+          "dev_ticks": 1338471,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202509",
+          "archive_sha256": "d3a6310bd8427b6d9ea2d68c0edf5da2c469511a61b957b0a0d41c45dc9d9310",
+          "bytes": 9636235,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2025/9",
+          "dev_ticks": 1487564,
+          "timestamp_reversals": 0,
+          "cut_rows": 6058
+        }
+      ],
+      "first_ms": 1704146412108,
+      "last_ms": 1759276799597,
+      "ticks": 40119467,
+      "timestamp_reversals_stably_sorted": 0,
+      "boundary_rows_skipped_before_prices": 6058,
+      "minute_rows": 651093,
+      "observed_path_windows": 43613,
+      "valid_paths": 39716,
+      "minute_sha256": "e99ce5a6978576dcd8e3899970d335764ecb80f877a68c74043ddb52c9d5e8b3",
+      "path_sha256": "e900861f76bdab0ed41ed1f7a4c2df73bb23103da038f7732a0d64658a993f71"
+    },
+    "USDJPY": {
+      "symbol": "USDJPY",
+      "months": [
+        "202401",
+        "202402",
+        "202403",
+        "202404",
+        "202405",
+        "202406",
+        "202407",
+        "202408",
+        "202409",
+        "202410",
+        "202411",
+        "202412",
+        "202501",
+        "202502",
+        "202503",
+        "202504",
+        "202505",
+        "202506",
+        "202507",
+        "202508",
+        "202509"
+      ],
+      "archives": [
+        {
+          "month": "202401",
+          "archive_sha256": "2266c00451e5c8089dfa46bb35b31bea98578ebfca9697bae4817bcc8219b3ef",
+          "bytes": 23328472,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/1",
+          "dev_ticks": 3758424,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202402",
+          "archive_sha256": "d76a7f6d43aa441cf4e42ff15b3383555af8f357c0bc816e1542abca9ca9b7cd",
+          "bytes": 18770943,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/2",
+          "dev_ticks": 3129182,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202403",
+          "archive_sha256": "90074a5c66d4253405e3b907f51935a42218e270b47d3ab3f39bafa373639b60",
+          "bytes": 16675379,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/3",
+          "dev_ticks": 2721622,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202404",
+          "archive_sha256": "c7fa948bd4a12cc49ca48fbbfdf41035dc99be1852cfab76fef8d3aee7407780",
+          "bytes": 14631374,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/4",
+          "dev_ticks": 2371006,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202405",
+          "archive_sha256": "a4b7a0742f7608d1aad384ebfff7c7eb0ec62a474bc4126b498a516b82558c91",
+          "bytes": 13856507,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/5",
+          "dev_ticks": 2199453,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202406",
+          "archive_sha256": "0fef9e38b38a7cfa2171a6bf727d985f6ef4d8ccacc10491a79409b97ebaa71b",
+          "bytes": 13939964,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/6",
+          "dev_ticks": 2232517,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202407",
+          "archive_sha256": "c51099083f5bba55e78f79454044e615a39bc90aadf42c2f46926812ff2f20b7",
+          "bytes": 22024803,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/7",
+          "dev_ticks": 3457023,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202408",
+          "archive_sha256": "5f952ae903d77543ae86a1ab8835a6ccf83e401fbf275fd3fdbfac36568b375b",
+          "bytes": 32039537,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/8",
+          "dev_ticks": 4990001,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202409",
+          "archive_sha256": "f255b8bbdb40121b01a1d098708c287a5af6300e3da06563767bb29e010cd7b3",
+          "bytes": 28974164,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/9",
+          "dev_ticks": 4580404,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202410",
+          "archive_sha256": "bafc83858a9e4294f37930c48279a21c232f9197cde80345e23d528a7e67f7ae",
+          "bytes": 21985998,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/10",
+          "dev_ticks": 3511977,
+          "timestamp_reversals": 1,
+          "cut_rows": 0
+        },
+        {
+          "month": "202411",
+          "archive_sha256": "eba53fbf4eceab7c752d9ee28b3d7a2ac4a9e0237d43d2b3edc40c2694cb935f",
+          "bytes": 27102888,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/11",
+          "dev_ticks": 4379881,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202412",
+          "archive_sha256": "183cf8de616041210f57f0792a7b365c3478b75c54643b1cf6711ddf0d60c526",
+          "bytes": 21788811,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2024/12",
+          "dev_ticks": 3519331,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202501",
+          "archive_sha256": "72834b8a2d3c553e76018a8a3724af64ac30de4ec7211875378887b73232a896",
+          "bytes": 21773637,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/1",
+          "dev_ticks": 3467097,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202502",
+          "archive_sha256": "88f3e3da7aee1f11a878695b01788a6846d71c01726b5042c6b3bfb4d672f0d3",
+          "bytes": 20431163,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/2",
+          "dev_ticks": 3260155,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202503",
+          "archive_sha256": "81a549eb2be820b9d04ff700581962be24d382a8d034c8cb343238eb2baa9db1",
+          "bytes": 24630362,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/3",
+          "dev_ticks": 3915365,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202504",
+          "archive_sha256": "94aa2330c3df66e137baee22db8e24c6783d53dc809ce3916560352d0f75cec9",
+          "bytes": 35365681,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/4",
+          "dev_ticks": 5539888,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202505",
+          "archive_sha256": "d234352bb97c09d56e5e25a1409e80db504332eda80d1a950ebbc5f0c72971fc",
+          "bytes": 20189965,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/5",
+          "dev_ticks": 3132356,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202506",
+          "archive_sha256": "bca2e8828ff4ef0623b9b6247a0a2edca97a5bcb3e520b979211b69f3b1c90e1",
+          "bytes": 15877065,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/6",
+          "dev_ticks": 2433957,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202507",
+          "archive_sha256": "d2f3eca4d565e702c54809700bcda7a43206f1e869ee1978f6d6cf03ffc60217",
+          "bytes": 14338030,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/7",
+          "dev_ticks": 2171870,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202508",
+          "archive_sha256": "56694d781faa1627520c781be1d37c2bdd881f7dd96be0e011db889ce593266f",
+          "bytes": 11900679,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/8",
+          "dev_ticks": 1801595,
+          "timestamp_reversals": 0,
+          "cut_rows": 0
+        },
+        {
+          "month": "202509",
+          "archive_sha256": "d2ea8807ce2054b3aeb3ea8e89775233ac6dcbc0b2a0db8c04f995be00084a59",
+          "bytes": 13099773,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2025/9",
+          "dev_ticks": 2017249,
+          "timestamp_reversals": 0,
+          "cut_rows": 14830
+        }
+      ],
+      "first_ms": 1704146420059,
+      "last_ms": 1759276799227,
+      "ticks": 68590353,
+      "timestamp_reversals_stably_sorted": 1,
+      "boundary_rows_skipped_before_prices": 14830,
+      "minute_rows": 650114,
+      "observed_path_windows": 43541,
+      "valid_paths": 41203,
+      "minute_sha256": "e4bc34f0a9d163b9196428045e0a98ed9bc8f064ae3006d3a1e50e915e7d3920",
+      "path_sha256": "fb47a26d07961df978e5743014bedaab7b12f01bc20e9b3fb02a0f0cb96d2aa4"
+    }
+  }
+}
