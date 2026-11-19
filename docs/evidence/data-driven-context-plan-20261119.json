@@ -1,0 +1,82 @@
+{
+  "schema": "conditional-return-comparison/1",
+  "parent_commit": "265f44b",
+  "segments": {
+    "expanded": {
+      "start": "2024-01-01T00:00:00Z",
+      "end": "2025-10-01T00:00:00Z"
+    },
+    "exposed": {
+      "start": "2026-05-25T00:00:00Z",
+      "end": "2026-09-05T00:00:00Z"
+    }
+  },
+  "historical_holdout": {
+    "start": "2025-10-01T00:00:00Z",
+    "end": "2026-01-01T00:00:00Z",
+    "status": "RESERVED_UNOPENED",
+    "scope": "Historical lockbox after expanded development. Prior project work examined subsequent 2026 prices. Do not train on subsequent dates to evaluate this lockbox."
+  },
+  "holdout": {
+    "start": "2026-11-23T00:00:00Z",
+    "end": "2027-02-22T00:00:00Z",
+    "status": "RESERVED_PROSPECTIVE",
+    "scope": "Project-wide chronological holdout after latest known historical exposure. Reservation only. No collection campaign or evaluation in this task."
+  },
+  "time_semantics": "UTC half-open. No decision feature or label may access either holdout. Retain at least horizon plus 60 seconds purge. Ban holdout records at ingestion.",
+  "feature_arms": [
+    "current_19",
+    "current_19_plus_path_2",
+    "current_21_plus_return15_x_centered_reversal",
+    "previous_plus_context_levels_and_return15_interactions"
+  ],
+  "context_fields": [
+    "us_release_last_2h",
+    "local_release_last_2h",
+    "open_center_holiday",
+    "us_minus_local_policy_rate_pp"
+  ],
+  "context_scope": "Use a declared, revision-aware official release-family inventory per currency, DST-aware sessions and local holiday dates, and historically announced policy-rate series. Unknown time/state yields missing context. Document source coverage and timing. No hindsight calendar-veto, surprise substitution or threshold tuning.",
+  "interaction": "return_15m * (reversal_frequency_15m - 0.5); match prior 19/21 columns, then add fixed context levels and return_15m times each level",
+  "horizons_minutes": {
+    "EURUSD": 60,
+    "USDJPY": 30
+  },
+  "risk_invariants": {
+    "per_trade_fraction": 0.001,
+    "aggregate_fraction": 0.001,
+    "daily_loss_fraction": 0.01,
+    "drawdown_fraction": 0.05,
+    "maximum_positions": 1,
+    "quote_age_seconds": 2
+  },
+  "native_quote_ceiling_ms": 2000,
+  "availability_delay_ms": 250,
+  "source_spread_ceiling_pips": 3,
+  "fit_weekdays": 30,
+  "selection_weekdays": 10,
+  "forward_weekdays": 5,
+  "step_weekdays": 5,
+  "ridge_mean_loss_penalties": [
+    0.01,
+    0.1,
+    1
+  ],
+  "fixed_penalty_sensitivity": 1,
+  "minimum_fit_complete": 500,
+  "cadence_minutes": 15,
+  "minimum_selection_resolved": 30,
+  "selection_missing_allowed": 0,
+  "selection_gate": "Use original selection net and stress positive, zero unresolved, minimum count and gross MSE below zero. Retain WAIT on failure.",
+  "costs": "Original fit-only exit half-spread allowance plus entry half-spread and original commission/slippage, unchanged stressed scenario and overnight exclusion",
+  "availability": "Evaluate complete available source-month spans in chronological order with at least 45 nominal weekdays and sufficient fitting data. Record missing archive months, dates, exclusions and unresolved exits. All arms share the same decision and target population per fold.",
+  "assessment": "Report qualified-policy outcomes and separate diagnostic economics, gross MSE versus zero, pair-specific deltas and covered weeks. No tuning after outcome review or retrospective exclusions. Reserve both holdouts even if a development arm qualifies.",
+  "exposure_register": [
+    "January 2025 includes prior pilots; all expanded observations in this study are development.",
+    "2026-05-25 through 2026-09-04 is repeatedly exposed development. Prior acquisition manifest extends to 2026-11-17. Treat separately from newly prepared development.",
+    "Q4 2025 is reserved by date. No Q4 FX outcome was requested in this campaign. Future holdout is untouched by construction as of reservation."
+  ],
+  "ancestor_plan": "docs/evidence/data-driven-path-plan-20261119.json",
+  "trading_enabled": false,
+  "new_campaign": false
+}
