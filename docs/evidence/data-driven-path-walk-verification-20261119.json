@@ -1,0 +1,27 @@
+{
+  "schema": "quote-path-walk-verification/1",
+  "report_sha256": "51b570bbbbc98c25449cdcee67fea7b2d3bb4886f1312c5bda1aee48013cd681",
+  "verifier_sha256": "48151f1ad2289b812bdd76a5a251d95ad80d8fb52a5ee9fc880c4e87a60c06b8",
+  "checks": [
+    {
+      "symbol": "EURUSD",
+      "folds": 7,
+      "forward_decisions": 2804,
+      "calibration_decisions": 5658,
+      "diagnostic_outcomes_resolved": 112,
+      "diagnostic_outcomes_missing": 0,
+      "status": "VERIFIED"
+    },
+    {
+      "symbol": "USDJPY",
+      "folds": 7,
+      "forward_decisions": 3706,
+      "calibration_decisions": 7176,
+      "diagnostic_outcomes_resolved": 106,
+      "diagnostic_outcomes_missing": 2,
+      "status": "VERIFIED"
+    }
+  ],
+  "trading_enabled": false,
+  "scope": "Independent scalar arithmetic; original feature construction shared"
+}

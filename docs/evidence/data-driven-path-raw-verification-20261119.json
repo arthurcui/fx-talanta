@@ -1,0 +1,24 @@
+{
+  "schema": "raw-quote-path-verification/1",
+  "verifier_sha256": "bfa0c14ac5b41da592b8a42d69ae10a8a28e67ccb4da9bc27b97b85afcb72d2b",
+  "extraction_sha256": "b6a2eb2677f8abd26707efe286952196d28762480d79203ad346d133ef8b6843",
+  "trading_enabled": false,
+  "checks": [
+    {
+      "symbol": "EURUSD",
+      "source_rows": 4352449,
+      "windows_checked": 9888,
+      "valid_windows": 6497,
+      "rejected_windows": 3391,
+      "source_unchanged": true
+    },
+    {
+      "symbol": "USDJPY",
+      "source_rows": 6403768,
+      "windows_checked": 9888,
+      "valid_windows": 6585,
+      "rejected_windows": 3303,
+      "source_unchanged": true
+    }
+  ]
+}

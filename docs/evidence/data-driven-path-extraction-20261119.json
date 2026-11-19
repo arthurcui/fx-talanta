@@ -1,0 +1,33 @@
+{
+  "plan_sha256": "53a0c0c64dcda11e78d149d65745e89906297dac510963ea0a4362cadda80878",
+  "program_sha256": "266a254fdc3ab3ddbbf74db688a4c4c5a8b043e064955c1ad2235a5bf64dd501",
+  "sources": [
+    {
+      "symbol": "EURUSD",
+      "index_sha256": "16bfee856c1b2c52c913da3e925422569006c2c95878de2b2bcc5069b0cffd49",
+      "file_sha256": "40ab48dfde287e5ed2a09276bf258f7c6ff9242f9874beff8dd960e00a75faf8",
+      "source_unchanged": true,
+      "counts": {
+        "too_few_quotes": 2695,
+        "source_rows": 4352449,
+        "valid": 6497,
+        "quote_gap": 358,
+        "missing_minute": 338
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "index_sha256": "b7dfdc5a01cd857e2ee138994c1a66e85a82bc18ac8da6240d9903c3922f9056",
+      "file_sha256": "3baa0ebf05fdfcf6174fa8d938f639bd27897bfe10fd8cb5ac3a3e210f622e4c",
+      "source_unchanged": true,
+      "counts": {
+        "too_few_quotes": 2712,
+        "source_rows": 6403768,
+        "valid": 6585,
+        "quote_gap": 314,
+        "missing_minute": 277
+      }
+    }
+  ],
+  "trading_enabled": false
+}
