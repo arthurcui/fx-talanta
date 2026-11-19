@@ -1,0 +1,33 @@
+{
+  "plan_sha256": "81b5071af72939e4b640574a98d3031a48e29ab753c7302d6403c3d9dbebc7fd",
+  "report_sha256": "4bd1bb181fec74c2b2a37f2479bf061ea958a31174f320a78833968da41226d5",
+  "verifier_sha256": "fdc434a7748d592e7c59495c0df8608b6a2b9e7cab4be345d763bf67495cddae",
+  "checks": [
+    {
+      "symbol": "EURUSD",
+      "selected": 48,
+      "directly_recomputed": 48,
+      "wins": 17,
+      "net_pips_exact": "-97.70",
+      "source_unchanged": true,
+      "policy_fingerprint_matches": true,
+      "risk_invariants_unchanged": true,
+      "no_overlapping_selected_intervals": true,
+      "in_exposed_training": true
+    },
+    {
+      "symbol": "USDJPY",
+      "selected": 55,
+      "directly_recomputed": 55,
+      "wins": 28,
+      "net_pips_exact": "-105.816836000",
+      "source_unchanged": true,
+      "policy_fingerprint_matches": true,
+      "risk_invariants_unchanged": true,
+      "no_overlapping_selected_intervals": true,
+      "in_exposed_training": true
+    }
+  ],
+  "scope": "Selected endpoint returns only; not risk-managed replay acceptance",
+  "trading_enabled": false
+}

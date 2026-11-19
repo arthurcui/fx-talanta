@@ -1,0 +1,2 @@
+# Optional offline research tool dependency; not a product or broker dependency.
+numpy==2.5.4

@@ -1,0 +1,47 @@
+{
+  "schema": "data-driven-discovery/1",
+  "scope": "Offline entry-policy discovery; not a risk-engine replay or paper/live qualification",
+  "symbols": {
+    "EURUSD": "16bfee856c1b2c52c913da3e925422569006c2c95878de2b2bcc5069b0cffd49",
+    "USDJPY": "b7dfdc5a01cd857e2ee138994c1a66e85a82bc18ac8da6240d9903c3922f9056"
+  },
+  "start": "2026-05-25T00:00:00+00:00",
+  "fit_end": "2026-07-25T00:00:00+00:00",
+  "select_end": "2026-08-15T00:00:00+00:00",
+  "end": "2026-09-05T00:00:00+00:00",
+  "exposure": "All three periods are inside previously exposed training. Later evaluation is chronological development evidence, not an independent holdout.",
+  "cadence_minutes": 15,
+  "lookback_minutes": 120,
+  "horizons_minutes": [30, 60],
+  "models": ["ridge_alpha_1", "tree_depth_3_min_leaf_100"],
+  "thresholds_volatility_units": [0.0, 0.1, 0.25],
+  "configuration_budget_per_symbol": 12,
+  "features": "Causal lagged mid returns, volatility, range location, spread, quote activity, local sessions and cyclical UTC time; no chart-pattern entry filters or future news labels",
+  "availability_delay_ms": 250,
+  "native_quote_ceiling_ms": 2000,
+  "spread_ceiling_pips": 3,
+  "exit_observation": "First source quote at/after the scheduled horizon, within 60 seconds; modeled availability 250ms later. Missing endpoint remains unresolved. No retrospective stale endpoint selection.",
+  "costs": {
+    "commission_usd_per_lot_per_side": 4,
+    "slippage_usd_per_lot_per_side": 2,
+    "stress": "Double fees/slippage and the observed spread deduction, without choosing again",
+    "financing": "Exclude scheduled holding intervals crossing 17:00 New York, using known time only",
+    "qualification": "Uncalibrated scenario, not broker pricing or a fill guarantee"
+  },
+  "selection": "Fit on first 45 weekdays only; select the highest mean net-pip configuration on the next 15 weekdays, minimum 30 nonoverlapping observations. Freeze it before evaluating the last 15 weekdays; publish every selection configuration, including failures. If no configuration reaches 30, select none.",
+  "screen_gate": "Selected configuration must have positive net mean, positive stressed net mean and at least 30 observations in both selection and later-development periods, with no selected missing endpoint. This only earns a risk-replay candidate, never trading authority.",
+  "missingness": "No filled missing minute bars; require 120 observed minutes. Entry eligibility uses past/current data only. Selected missing future outcomes are retained as unresolved, not silently dropped or treated as flat.",
+  "purge": "Forward target plus 60-second endpoint allowance must end strictly before its partition boundary; the final horizon plus allowance of each partition is ineligible by clock, not outcome",
+  "risk_invariants": {
+    "per_trade_fraction": 0.001,
+    "aggregate_fraction": 0.001,
+    "daily_loss_fraction": 0.01,
+    "drawdown_fraction": 0.05,
+    "maximum_positions": 1,
+    "quote_age_seconds": 2
+  },
+  "portfolio": "Separate symbol screens; no combined portfolio return or independent-tick inference",
+  "calendar_news": "Unavailable point-in-time labels; no invented clear-calendar assumption or qualification",
+  "trading_enabled": false,
+  "new_campaign": false
+}

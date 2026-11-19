@@ -13,3 +13,6 @@ tests/fixtures/demo-closeout/*.txt -text
 tests/fixtures/demo-closeout/required-checks.json -text whitespace=cr-at-eol
 
 tests/fixtures/demo-closeout-clock-loss/* -text whitespace=cr-at-eol
+
+# Preserve the exact bytes used by discovery evidence/model fingerprints.
+docs/evidence/data-driven-*-20261119.json -text whitespace=cr-at-eol
