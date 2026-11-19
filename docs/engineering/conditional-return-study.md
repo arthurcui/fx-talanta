@@ -142,3 +142,7 @@ minute files and the previous path files. Each run writes the selected model
 before evaluating its forward week. The published receipts retain the individual
 model hashes and the full private result hash. Source links and release-clock
 checks are in the [source verification](../evidence/context-release-source-verification.json).
+
+The [follow-up diagnosis](conditional-return-diagnosis.md) traces the added error
+to specific release windows and checks how much movement remained at the first
+eligible decision.

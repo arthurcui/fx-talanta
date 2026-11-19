@@ -1,0 +1,878 @@
+{
+  "schema": "context-release-timing/1",
+  "program_sha256": "7c00364fed1fb351c3e072def1443de3afa2deaff0d7f5bbfc8c3963795fb19e",
+  "release_file_sha256": "7782d2f2f4ef515177369bf2b3082c97136af9707531096c7c959e26f31afbbd",
+  "risk_invariants": {
+    "per_trade_fraction": 0.001,
+    "aggregate_fraction": 0.001,
+    "daily_loss_fraction": 0.01,
+    "drawdown_fraction": 0.05,
+    "maximum_positions": 1,
+    "quote_age_seconds": 2
+  },
+  "trading_enabled": false,
+  "pairs": [
+    {
+      "symbol": "EURUSD",
+      "horizon_minutes": 60,
+      "excluded": {
+        "no_matching_control": 5,
+        "missing_event_reference_quote_or_ineligible_boundary": 16
+      },
+      "releases_in_forward_weeks": 45,
+      "retained": [
+        {
+          "family": "ECB",
+          "release": "2024-03-07T13:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -13.350000000000861,
+            "later": 19.94999999999969
+          },
+          "control": {
+            "initial": 3.9999999999995595,
+            "later": 13.499999999999623
+          }
+        },
+        {
+          "family": "ECB",
+          "release": "2024-06-06T12:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -4.750000000000032,
+            "later": 21.900000000000254
+          },
+          "control": {
+            "initial": 5.00000000000167,
+            "later": -3.549999999999942
+          }
+        },
+        {
+          "family": "ECB",
+          "release": "2024-07-18T12:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -1.6499999999997073,
+            "later": 0.24999999999941747
+          },
+          "control": {
+            "initial": -0.6999999999979245,
+            "later": -2.8500000000009074
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-08-14T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 1.1999999999989797,
+            "later": -4.299999999999304
+          },
+          "control": {
+            "initial": 3.2500000000013074,
+            "later": -8.900000000000574
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-10-10T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -5.299999999999194,
+            "later": 3.900000000001125
+          },
+          "control": {
+            "initial": 3.249999999999087,
+            "later": -12.750000000000261
+          }
+        },
+        {
+          "family": "ECB",
+          "release": "2024-10-17T12:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": -0.6499999999998174,
+            "later": -0.7499999999993624
+          },
+          "control": {
+            "initial": 0.8999999999992347,
+            "later": -3.349999999999742
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-11-13T13:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 5.749999999999922,
+            "later": -16.650000000000276
+          },
+          "control": {
+            "initial": 4.849999999998467,
+            "later": -2.4000000000001798
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-12-11T13:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 18.699999999998163,
+            "later": -29.149999999998897
+          },
+          "control": {
+            "initial": -4.900000000001015,
+            "later": 5.999999999999339
+          }
+        },
+        {
+          "family": "ECB",
+          "release": "2024-12-12T13:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -4.299999999997084,
+            "later": -0.299999999999745
+          },
+          "control": {
+            "initial": 1.2000000000012,
+            "later": 33.900000000000034
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2024-12-18T19:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -73.05000000000116,
+            "later": -51.600000000000534
+          },
+          "control": {
+            "initial": 1.1500000000008725,
+            "later": 8.00000000000134
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-01-15T13:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 25.55000000000085,
+            "later": 4.20000000000087
+          },
+          "control": {
+            "initial": -1.0500000000002174,
+            "later": -1.40000000000029
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2025-01-29T19:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -15.450000000001296,
+            "later": 14.95000000000024
+          },
+          "control": {
+            "initial": 3.9499999999970115,
+            "later": 2.2999999999995246
+          }
+        },
+        {
+          "family": "ECB",
+          "release": "2025-01-30T13:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 9.40000000000163,
+            "later": 18.299999999999983
+          },
+          "control": {
+            "initial": 8.449999999999847,
+            "later": 5.299999999999194
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-02-12T13:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": -40.29999999999978,
+            "later": 17.35000000000042
+          },
+          "control": {
+            "initial": 1.40000000000029,
+            "later": 7.699999999999374
+          }
+        },
+        {
+          "family": "ECB",
+          "release": "2025-03-06T13:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 21.450000000000635,
+            "later": 7.099999999999884
+          },
+          "control": {
+            "initial": 4.0500000000021075,
+            "later": -43.85000000000083
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2025-03-19T18:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 17.650000000002386,
+            "later": 12.900000000000134
+          },
+          "control": {
+            "initial": -1.4999999999987246,
+            "later": -16.99999999999924
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-04-10T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -0.1999999999990898,
+            "later": 37.44999999999998
+          },
+          "control": {
+            "initial": 26.700000000001722,
+            "later": 7.150000000000212
+          }
+        },
+        {
+          "family": "ECB",
+          "release": "2025-04-17T12:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 1.0500000000002174,
+            "later": -21.40000000000142
+          },
+          "control": {
+            "initial": -4.3999999999999595,
+            "later": 26.8999999999997
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-05-13T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -1.3000000000018552,
+            "later": 22.250000000000327
+          },
+          "control": {
+            "initial": 1.849999999998797,
+            "later": 8.250000000000757
+          }
+        },
+        {
+          "family": "ECB",
+          "release": "2025-06-05T12:15:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": -4.249999999998977,
+            "later": 8.749999999999591
+          },
+          "control": {
+            "initial": 7.099999999999884,
+            "later": 1.849999999998797
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-06-11T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": -1.2000000000012,
+            "later": 42.24999999999923
+          },
+          "control": {
+            "initial": 1.849999999998797,
+            "later": -14.299999999999313
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-07-15T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 3,
+          "event": {
+            "initial": -3.5999999999991594,
+            "later": 1.1500000000008725
+          },
+          "control": {
+            "initial": -1.9999999999997797,
+            "later": -0.9500000000006726
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-08-12T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -3.249999999999087,
+            "later": 45.30000000000034
+          },
+          "control": {
+            "initial": -11.200000000000099,
+            "later": 6.449999999998957
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-09-11T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -3.4000000000000696,
+            "later": 23.900000000000034
+          },
+          "control": {
+            "initial": -0.8999999999992347,
+            "later": -8.749999999999591
+          }
+        }
+      ],
+      "event_summary": {
+        "events": 24,
+        "median_initial_absolute_pips": 4.524999999998558,
+        "median_remaining_absolute_pips": 17.000000000000348,
+        "same_direction": 7,
+        "opposite_direction": 17,
+        "zero_legs": 0
+      },
+      "control_summary": {
+        "events": 24,
+        "median_initial_absolute_pips": 3.250000000000197,
+        "median_remaining_absolute_pips": 7.424999999999793,
+        "same_direction": 14,
+        "opposite_direction": 10,
+        "zero_legs": 0
+      },
+      "by_family": {
+        "ECB": {
+          "events": 9,
+          "median_initial_absolute_pips": 4.299999999997084,
+          "median_remaining_absolute_pips": 8.749999999999591,
+          "same_direction": 4,
+          "opposite_direction": 5,
+          "zero_legs": 0
+        },
+        "FED": {
+          "events": 3,
+          "median_initial_absolute_pips": 17.650000000002386,
+          "median_remaining_absolute_pips": 14.95000000000024,
+          "same_direction": 2,
+          "opposite_direction": 1,
+          "zero_legs": 0
+        },
+        "US_CPI": {
+          "events": 12,
+          "median_initial_absolute_pips": 3.4999999999996145,
+          "median_remaining_absolute_pips": 19.800000000000374,
+          "same_direction": 1,
+          "opposite_direction": 11,
+          "zero_legs": 0
+        }
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "horizon_minutes": 30,
+      "excluded": {
+        "no_matching_control": 6,
+        "missing_event_reference_quote_or_ineligible_boundary": 9
+      },
+      "releases_in_forward_weeks": 45,
+      "retained": [
+        {
+          "family": "BOJ",
+          "release": "2024-03-19T03:35:00+00:00",
+          "decision_lag_minutes": 10.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 51.65000000000077,
+            "later": 2.4499999999989086
+          },
+          "control": {
+            "initial": 1.4999999999986358,
+            "later": 2.349999999999852
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2024-04-26T03:22:00+00:00",
+          "decision_lag_minutes": 8.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -1.449999999999818,
+            "later": -3.5499999999984766
+          },
+          "control": {
+            "initial": 13.700000000000045,
+            "later": 8.100000000000307
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-05-15T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 2.400000000000091,
+            "later": -10.699999999999932
+          },
+          "control": {
+            "initial": -2.200000000001978,
+            "later": 11.80000000000092
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-06-12T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 1.999999999998181,
+            "later": -7.449999999998624
+          },
+          "control": {
+            "initial": -0.04999999999881766,
+            "later": -11.599999999999966
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-07-11T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": 0.0,
+            "later": 3.0000000000001137
+          },
+          "control": {
+            "initial": -0.2999999999985903,
+            "later": -4.599999999999227
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2024-07-31T03:56:00+00:00",
+          "decision_lag_minutes": 4.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 13.150000000001683,
+            "later": -8.749999999999147
+          },
+          "control": {
+            "initial": -7.5999999999964984,
+            "later": -11.249999999999716
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2024-07-31T18:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 5.649999999999977,
+            "later": 20.649999999999125
+          },
+          "control": {
+            "initial": 16.900000000003956,
+            "later": 10.349999999999682
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-08-14T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": -5.4500000000018645,
+            "later": 11.700000000000443
+          },
+          "control": {
+            "initial": -13.399999999998613,
+            "later": 6.6999999999993065
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-09-11T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 6.349999999997635,
+            "later": 3.1000000000020123
+          },
+          "control": {
+            "initial": 4.449999999999932,
+            "later": 9.499999999999886
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2024-09-20T02:52:00+00:00",
+          "decision_lag_minutes": 8.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -0.40000000000190994,
+            "later": 4.350000000000875
+          },
+          "control": {
+            "initial": -2.349999999998431,
+            "later": -33.849999999999625
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-10-10T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 4.900000000000659,
+            "later": -11.199999999999477
+          },
+          "control": {
+            "initial": -10.150000000001569,
+            "later": 0.40000000000048885
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-11-13T13:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -40.149999999999864,
+            "later": -18.250000000001876
+          },
+          "control": {
+            "initial": -4.349999999999454,
+            "later": 5.799999999999272
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2024-12-11T13:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -52.600000000001046,
+            "later": 11.400000000000432
+          },
+          "control": {
+            "initial": -4.650000000003729,
+            "later": 10.649999999999693
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2024-12-18T19:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": 80.20000000000209,
+            "later": -0.9999999999990904
+          },
+          "control": {
+            "initial": -15.100000000001046,
+            "later": 7.700000000001239
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2024-12-19T02:52:00+00:00",
+          "decision_lag_minutes": 8.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": 48.05000000000064,
+            "later": 12.250000000000227
+          },
+          "control": {
+            "initial": 7.0499999999981355,
+            "later": -10.200000000000387
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-01-15T13:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -49.40000000000282,
+            "later": -19.849999999999568
+          },
+          "control": {
+            "initial": -4.200000000003001,
+            "later": -3.44999999999942
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2025-01-24T03:23:00+00:00",
+          "decision_lag_minutes": 7.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -7.3000000000035925,
+            "later": -41.0499999999999
+          },
+          "control": {
+            "initial": -1.4999999999986358,
+            "later": 5.949999999999989
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2025-01-29T19:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 17.64999999999759,
+            "later": -7.949999999999591
+          },
+          "control": {
+            "initial": -5.19999999999925,
+            "later": -3.0499999999989313
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-02-12T13:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 80.50000000000068,
+            "later": 6.850000000000023
+          },
+          "control": {
+            "initial": 2.6499999999998636,
+            "later": 13.850000000000762
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2025-03-19T02:25:00+00:00",
+          "decision_lag_minutes": 5.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 13.899999999998158,
+            "later": -4.850000000000421
+          },
+          "control": {
+            "initial": -5.649999999997135,
+            "later": 3.499999999999659
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-04-10T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -12.09999999999809,
+            "later": 13.100000000000023
+          },
+          "control": {
+            "initial": -18.950000000000955,
+            "later": -7.299999999999329
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2025-05-01T03:02:00+00:00",
+          "decision_lag_minutes": 13.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -6.349999999997635,
+            "later": -0.6500000000002615
+          },
+          "control": {
+            "initial": -1.4999999999986358,
+            "later": -2.750000000001762
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2025-05-07T18:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": -1.3499999999993406,
+            "later": 8.450000000000557
+          },
+          "control": {
+            "initial": 0.3999999999962256,
+            "later": 16.29999999999967
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-05-13T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 5.2500000000009095,
+            "later": 9.299999999998931
+          },
+          "control": {
+            "initial": -4.999999999998295,
+            "later": -8.200000000000784
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2025-06-17T03:31:00+00:00",
+          "decision_lag_minutes": 14.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": 2.6499999999998636,
+            "later": -14.799999999999613
+          },
+          "control": {
+            "initial": 12.000000000000455,
+            "later": -10.099999999999909
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2025-06-18T18:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 2.749999999997499,
+            "later": 9.40000000000083
+          },
+          "control": {
+            "initial": -8.199999999999363,
+            "later": 0.8499999999983743
+          }
+        },
+        {
+          "family": "FED",
+          "release": "2025-07-30T18:00:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": -7.2499999999990905,
+            "later": 5.849999999999511
+          },
+          "control": {
+            "initial": -16.29999999999825,
+            "later": -12.300000000000466
+          }
+        },
+        {
+          "family": "BOJ",
+          "release": "2025-07-31T02:57:00+00:00",
+          "decision_lag_minutes": 3.0,
+          "control_weeks_prior": 2,
+          "event": {
+            "initial": -6.499999999999773,
+            "later": -8.29999999999984
+          },
+          "control": {
+            "initial": 3.100000000000591,
+            "later": 4.949999999999477
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-08-12T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": -1.0999999999967258,
+            "later": 1.9500000000007844
+          },
+          "control": {
+            "initial": 1.9499999999993634,
+            "later": 3.44999999999942
+          }
+        },
+        {
+          "family": "US_CPI",
+          "release": "2025-09-11T12:30:00+00:00",
+          "decision_lag_minutes": 15.0,
+          "control_weeks_prior": 1,
+          "event": {
+            "initial": 4.750000000001364,
+            "later": -5.2500000000009095
+          },
+          "control": {
+            "initial": -1.2499999999988631,
+            "later": -5.750000000000455
+          }
+        }
+      ],
+      "event_summary": {
+        "events": 30,
+        "median_initial_absolute_pips": 6.349999999997635,
+        "median_remaining_absolute_pips": 8.375000000000199,
+        "same_direction": 13,
+        "opposite_direction": 16,
+        "zero_legs": 1
+      },
+      "control_summary": {
+        "events": 30,
+        "median_initial_absolute_pips": 4.55000000000183,
+        "median_remaining_absolute_pips": 7.500000000000284,
+        "same_direction": 19,
+        "opposite_direction": 11,
+        "zero_legs": 0
+      },
+      "by_family": {
+        "BOJ": {
+          "events": 10,
+          "median_initial_absolute_pips": 6.900000000001683,
+          "median_remaining_absolute_pips": 6.575000000000131,
+          "same_direction": 6,
+          "opposite_direction": 4,
+          "zero_legs": 0
+        },
+        "FED": {
+          "events": 6,
+          "median_initial_absolute_pips": 6.449999999999534,
+          "median_remaining_absolute_pips": 8.200000000000074,
+          "same_direction": 2,
+          "opposite_direction": 4,
+          "zero_legs": 0
+        },
+        "US_CPI": {
+          "events": 14,
+          "median_initial_absolute_pips": 5.350000000001387,
+          "median_remaining_absolute_pips": 9.999999999999432,
+          "same_direction": 5,
+          "opposite_direction": 8,
+          "zero_legs": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "schema": "context-selected-signals-diagnosis/1",
+  "result_sha256": "f6c3d68d77434c6d5e3e518bb05c3c4177ba13f95f76a3d3ff22c33b9fb58f6d",
+  "scope": "Expanded development, frozen models. Diagnostic signals include WAIT weeks.",
+  "pairs": [
+    {
+      "symbol": "EURUSD",
+      "models": {
+        "current_19": {
+          "effective": {
+            "selected": 47,
+            "resolved": 47,
+            "net_sum": -89.1999999999906,
+            "gross_direction_correct": 24,
+            "mean_predicted_gross": 2.3004780772022744,
+            "mean_actual_gross": -0.2787234042552319,
+            "mean_estimated_cost": 1.7276595744677625,
+            "mean_actual_cost": 1.6191489361701001,
+            "mean_net": -1.8978723404253317
+          },
+          "diagnostic": {
+            "selected": 1292,
+            "resolved": 1287,
+            "net_sum": -2617.49999999996,
+            "gross_direction_correct": 638,
+            "mean_predicted_gross": 2.753508360797033,
+            "mean_actual_gross": -0.41787101787100783,
+            "mean_estimated_cost": 1.6820512820515165,
+            "mean_actual_cost": 1.6159285159284948,
+            "mean_net": -2.0337995337995025
+          }
+        },
+        "current_19_plus_path_2": {
+          "effective": {
+            "selected": 56,
+            "resolved": 56,
+            "net_sum": -66.59999999999606,
+            "gross_direction_correct": 31,
+            "mean_predicted_gross": 2.260426914623245,
+            "mean_actual_gross": 0.43214285714285305,
+            "mean_estimated_cost": 1.7232142857138673,
+            "mean_actual_cost": 1.621428571428497,
+            "mean_net": -1.189285714285644
+          },
+          "diagnostic": {
+            "selected": 1337,
+            "resolved": 1331,
+            "net_sum": -2487.5999999999844,
+            "gross_direction_correct": 668,
+            "mean_predicted_gross": 2.7540844150270813,
+            "mean_actual_gross": -0.2514274981217094,
+            "mean_estimated_cost": 1.6859128474833198,
+            "mean_actual_cost": 1.617543200601044,
+            "mean_net": -1.8689706987227532
+          }
+        },
+        "current_21_plus_return15_x_centered_reversal": {
+          "effective": {
+            "selected": 35,
+            "resolved": 35,
+            "net_sum": -40.69999999999592,
+            "gross_direction_correct": 20,
+            "mean_predicted_gross": 2.3664968564686832,
+            "mean_actual_gross": 0.5428571428571781,
+            "mean_estimated_cost": 1.8214285714278844,
+            "mean_actual_cost": 1.7057142857142042,
+            "mean_net": -1.1628571428570262
+          },
+          "diagnostic": {
+            "selected": 1333,
+            "resolved": 1327,
+            "net_sum": -2352.199999999988,
+            "gross_direction_correct": 675,
+            "mean_predicted_gross": 2.7643001431816336,
+            "mean_actual_gross": -0.1540693293142388,
+            "mean_estimated_cost": 1.6819517709120635,
+            "mean_actual_cost": 1.6185003767897461,
+            "mean_net": -1.772569706103985
+          }
+        },
+        "previous_plus_context_levels_and_return15_interactions": {
+          "effective": {
+            "selected": 61,
+            "resolved": 60,
+            "net_sum": -252.69999999999808,
+            "gross_direction_correct": 28,
+            "mean_predicted_gross": 2.830608417375258,
+            "mean_actual_gross": -2.460833333333375,
+            "mean_estimated_cost": 1.8849999999993805,
+            "mean_actual_cost": 1.75083333333326,
+            "mean_net": -4.211666666666635
+          },
+          "diagnostic": {
+            "selected": 1524,
+            "resolved": 1519,
+            "net_sum": -3064.3999999999824,
+            "gross_direction_correct": 762,
+            "mean_predicted_gross": 2.9593325776812045,
+            "mean_actual_gross": -0.3984529295589213,
+            "mean_estimated_cost": 1.6768268597764104,
+            "mean_actual_cost": 1.6189269256089407,
+            "mean_net": -2.017379855167862
+          }
+        }
+      },
+      "context_signal_changes": {
+        "shared": {
+          "selected": 710,
+          "resolved": 706,
+          "net_sum": -1575.7999999999593,
+          "gross_direction_correct": 346,
+          "mean_predicted_gross": 2.925302746734187,
+          "mean_actual_gross": -0.6289660056656959,
+          "mean_estimated_cost": 1.663031161473393,
+          "mean_actual_cost": 1.6030453257790052,
+          "mean_net": -2.2320113314447014
+        },
+        "added": {
+          "selected": 814,
+          "resolved": 813,
+          "net_sum": -1488.6000000000233,
+          "gross_direction_correct": 416,
+          "mean_predicted_gross": 2.9888836977901763,
+          "mean_actual_gross": -0.19827798277985256,
+          "mean_estimated_cost": 1.6888068880690672,
+          "mean_actual_cost": 1.632718327183276,
+          "mean_net": -1.8309963099631283
+        },
+        "removed": {
+          "selected": 623,
+          "resolved": 621,
+          "net_sum": -776.400000000029,
+          "gross_direction_correct": 329,
+          "mean_predicted_gross": 2.6670188916951427,
+          "mean_actual_gross": 0.38582930756841627,
+          "mean_estimated_cost": 1.7034621578101332,
+          "mean_actual_cost": 1.6360708534621826,
+          "mean_net": -1.2502415458937663
+        }
+      },
+      "added_signals_partition": {
+        "covered_release": {
+          "selected": 57,
+          "resolved": 57,
+          "net_sum": -355.69999999999703,
+          "gross_direction_correct": 20,
+          "mean_predicted_gross": 8.068047961731914,
+          "mean_actual_gross": -4.590350877192942,
+          "mean_estimated_cost": 1.6447368421055004,
+          "mean_actual_cost": 1.6499999999999877,
+          "mean_net": -6.24035087719293
+        },
+        "holiday_only": {
+          "selected": 81,
+          "resolved": 81,
+          "net_sum": -113.20000000000266,
+          "gross_direction_correct": 42,
+          "mean_predicted_gross": 2.951714304260723,
+          "mean_actual_gross": 0.25555555555548903,
+          "mean_estimated_cost": 1.6975308641977611,
+          "mean_actual_cost": 1.6530864197530528,
+          "mean_net": -1.3975308641975637
+        },
+        "neither": {
+          "selected": 676,
+          "resolved": 675,
+          "net_sum": -1019.7000000000237,
+          "gross_direction_correct": 354,
+          "mean_predicted_gross": 2.564436820503075,
+          "mean_actual_gross": 0.11814814814812288,
+          "mean_estimated_cost": 1.6914814814816583,
+          "mean_actual_cost": 1.6288148148148247,
+          "mean_net": -1.5106666666667017
+        }
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "models": {
+        "current_19": {
+          "effective": {
+            "selected": 32,
+            "resolved": 32,
+            "net_sum": -99.28584000000306,
+            "gross_direction_correct": 13,
+            "mean_predicted_gross": 3.3139182462768138,
+            "mean_actual_gross": -0.643749999999832,
+            "mean_estimated_cost": 2.5391360000007333,
+            "mean_actual_cost": 2.4589325000002638,
+            "mean_net": -3.1026825000000957
+          },
+          "diagnostic": {
+            "selected": 883,
+            "resolved": 879,
+            "net_sum": -1660.8333759999457,
+            "gross_direction_correct": 463,
+            "mean_predicted_gross": 4.420558219478297,
+            "mean_actual_gross": 0.6692832764505163,
+            "mean_estimated_cost": 2.6070887281002038,
+            "mean_actual_cost": 2.5587410420932306,
+            "mean_net": -1.889457765642714
+          }
+        },
+        "current_19_plus_path_2": {
+          "effective": {
+            "selected": 43,
+            "resolved": 43,
+            "net_sum": -89.70256799999913,
+            "gross_direction_correct": 23,
+            "mean_predicted_gross": 3.4251000868686523,
+            "mean_actual_gross": 0.26976744186059654,
+            "mean_estimated_cost": 2.5201600930237205,
+            "mean_actual_cost": 2.355873674418716,
+            "mean_net": -2.0861062325581194
+          },
+          "diagnostic": {
+            "selected": 871,
+            "resolved": 867,
+            "net_sum": -2211.359467999951,
+            "gross_direction_correct": 446,
+            "mean_predicted_gross": 4.5124992083782764,
+            "mean_actual_gross": 0.0043829296424415555,
+            "mean_estimated_cost": 2.6147761707036605,
+            "mean_actual_cost": 2.5549705513263525,
+            "mean_net": -2.550587621683911
+          }
+        },
+        "current_21_plus_return15_x_centered_reversal": {
+          "effective": {
+            "selected": 62,
+            "resolved": 62,
+            "net_sum": -37.91122800000299,
+            "gross_direction_correct": 34,
+            "mean_predicted_gross": 3.9156029244214032,
+            "mean_actual_gross": 1.7685483870968757,
+            "mean_estimated_cost": 2.557879387097382,
+            "mean_actual_cost": 2.3800198064517626,
+            "mean_net": -0.611471419354887
+          },
+          "diagnostic": {
+            "selected": 914,
+            "resolved": 909,
+            "net_sum": -2534.639495999952,
+            "gross_direction_correct": 461,
+            "mean_predicted_gross": 4.427364803699407,
+            "mean_actual_gross": -0.2442794279427991,
+            "mean_estimated_cost": 2.6131466732674067,
+            "mean_actual_cost": 2.544102855885531,
+            "mean_net": -2.78838228382833
+          }
+        },
+        "previous_plus_context_levels_and_return15_interactions": {
+          "effective": {
+            "selected": 13,
+            "resolved": 13,
+            "net_sum": 47.02658200000032,
+            "gross_direction_correct": 6,
+            "mean_predicted_gross": 4.050516407806695,
+            "mean_actual_gross": 6.042307692307793,
+            "mean_estimated_cost": 2.5751473846146475,
+            "mean_actual_cost": 2.4248783076923845,
+            "mean_net": 3.617429384615409
+          },
+          "diagnostic": {
+            "selected": 887,
+            "resolved": 881,
+            "net_sum": -2790.168521999995,
+            "gross_direction_correct": 432,
+            "mean_predicted_gross": 5.422275835853606,
+            "mean_actual_gross": -0.6137343927355613,
+            "mean_estimated_cost": 2.6096434619750895,
+            "mean_actual_cost": 2.553312737797918,
+            "mean_net": -3.167047130533479
+          }
+        }
+      },
+      "context_signal_changes": {
+        "shared": {
+          "selected": 593,
+          "resolved": 589,
+          "net_sum": -1357.1686339999885,
+          "gross_direction_correct": 301,
+          "mean_predicted_gross": 5.319306219408571,
+          "mean_actual_gross": 0.2470288624787387,
+          "mean_estimated_cost": 2.602227568760662,
+          "mean_actual_cost": 2.5512200916807566,
+          "mean_net": -2.3041912292020177
+        },
+        "added": {
+          "selected": 294,
+          "resolved": 292,
+          "net_sum": -1432.9998880000064,
+          "gross_direction_correct": 131,
+          "mean_predicted_gross": 5.629978247107459,
+          "mean_actual_gross": -2.3500000000000227,
+          "mean_estimated_cost": 2.6246022328767933,
+          "mean_actual_cost": 2.557533863013698,
+          "mean_net": -4.907533863013721
+        },
+        "removed": {
+          "selected": 321,
+          "resolved": 320,
+          "net_sum": -1177.4708619999637,
+          "gross_direction_correct": 160,
+          "mean_predicted_gross": 3.839909804032736,
+          "mean_actual_gross": -1.1485937499999421,
+          "mean_estimated_cost": 2.633244650000132,
+          "mean_actual_cost": 2.5310026937499446,
+          "mean_net": -3.6795964437498867
+        }
+      },
+      "added_signals_partition": {
+        "covered_release": {
+          "selected": 55,
+          "resolved": 55,
+          "net_sum": -517.4177299999983,
+          "gross_direction_correct": 24,
+          "mean_predicted_gross": 11.100268672130344,
+          "mean_actual_gross": -6.904545454545479,
+          "mean_estimated_cost": 2.615484290909226,
+          "mean_actual_cost": 2.503049636363581,
+          "mean_net": -9.40759509090906
+        },
+        "holiday_only": {
+          "selected": 54,
+          "resolved": 54,
+          "net_sum": 176.31326599999997,
+          "gross_direction_correct": 25,
+          "mean_predicted_gross": 5.0388332247266,
+          "mean_actual_gross": 5.771296296296406,
+          "mean_estimated_cost": 2.6353071851847263,
+          "mean_actual_cost": 2.5062358148149246,
+          "mean_net": 3.265060481481481
+        },
+        "neither": {
+          "selected": 185,
+          "resolved": 183,
+          "net_sum": -1091.8954240000082,
+          "gross_direction_correct": 82,
+          "mean_predicted_gross": 4.16033812597253,
+          "mean_actual_gross": -3.377595628415361,
+          "mean_estimated_cost": 2.624183759563066,
+          "mean_actual_cost": 2.5890460327868694,
+          "mean_net": -5.966641661202231
+        }
+      }
+    }
+  ]
+}
