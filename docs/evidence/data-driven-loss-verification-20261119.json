@@ -1,0 +1,28 @@
+{
+  "diagnosis_sha256": "591989e6b69d4c46fb2ef9fefd787f1db532c29ffa1e8f7524d45e5dd53a4c13",
+  "checks": [
+    {
+      "symbol": "EURUSD",
+      "scalar_predictions_verified": 291,
+      "later_components_verified": 48,
+      "forecast_error_pips": 3.1218140359017212,
+      "directional_error_pips": 2.987850416738279,
+      "cost_error_pips": 0.13396361916344257,
+      "predicted_negative_cost_later": 2,
+      "actual_negative_cost_later": 0
+    },
+    {
+      "symbol": "USDJPY",
+      "scalar_predictions_verified": 205,
+      "later_components_verified": 55,
+      "forecast_error_pips": 6.483473850950036,
+      "directional_error_pips": 2.2047113896720827,
+      "cost_error_pips": 4.278762461277953,
+      "predicted_negative_cost_later": 28,
+      "actual_negative_cost_later": 0
+    }
+  ],
+  "scope": "Scalar prediction and accounting verification; shared feature inputs",
+  "trading_enabled": false,
+  "no_model_refit": true
+}

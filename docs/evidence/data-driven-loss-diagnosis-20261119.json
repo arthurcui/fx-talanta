@@ -1,0 +1,3708 @@
+{
+  "schema": "frozen-policy-diagnosis/1",
+  "program_sha256": "9cbb29340cfecc351a459bc871ef191eb3fa87e47554baa254614329c2764d72",
+  "original_report_sha256": "4bd1bb181fec74c2b2a37f2479bf061ea958a31174f320a78833968da41226d5",
+  "no_fit_or_reselection": true,
+  "trading_enabled": false,
+  "results": [
+    {
+      "symbol": "EURUSD",
+      "horizon_minutes": 60,
+      "partitions": {
+        "fit": {
+          "selected": 190,
+          "resolved": 190,
+          "means": {
+            "gross": 1.3523684210526314,
+            "spread": 0.2760526315789474,
+            "fees": 1.2,
+            "net": -0.12368421052631572,
+            "predicted_net": 0.867772501085566,
+            "predicted_gross": 2.139971239947326,
+            "predicted_cost": 1.27219873886176
+          },
+          "net_sum": -23.49999999999999,
+          "win_count": 88,
+          "mean_win": 7.553409090909091,
+          "mean_loss": -6.747058823529411,
+          "direction_counts": {
+            "LONG": 50,
+            "SHORT": 140
+          },
+          "negative_predicted_cost": 5,
+          "predicted_both_sides_positive": 2,
+          "below_entry_cost_floor": 59,
+          "worst_day": "2026-07-15",
+          "worst_day_net": -46.0,
+          "net_without_worst_day": 22.50000000000001,
+          "mean_without_worst_day": 0.12162162162162166,
+          "weekly": {
+            "2026-W22": {
+              "n": 17,
+              "net_sum": -31.5,
+              "mean_net": -1.8529411764705883
+            },
+            "2026-W23": {
+              "n": 16,
+              "net_sum": 80.6,
+              "mean_net": 5.0375000000000005
+            },
+            "2026-W24": {
+              "n": 31,
+              "net_sum": -10.8,
+              "mean_net": -0.34838709677419355
+            },
+            "2026-W25": {
+              "n": 24,
+              "net_sum": 40.4,
+              "mean_net": 1.683333333333333
+            },
+            "2026-W26": {
+              "n": 27,
+              "net_sum": -53.099999999999994,
+              "mean_net": -1.9666666666666668
+            },
+            "2026-W27": {
+              "n": 22,
+              "net_sum": -18.39999999999999,
+              "mean_net": -0.8363636363636361
+            },
+            "2026-W28": {
+              "n": 19,
+              "net_sum": -48.9,
+              "mean_net": -2.5736842105263156
+            },
+            "2026-W29": {
+              "n": 22,
+              "net_sum": 15.100000000000001,
+              "mean_net": 0.6863636363636363
+            },
+            "2026-W30": {
+              "n": 12,
+              "net_sum": 3.1,
+              "mean_net": 0.25833333333333336
+            }
+          },
+          "forecast_quality_all_eligible": {
+            "n": 1800,
+            "normalized_gross_correlation": 0.11852710756413058,
+            "normalized_gross_mse": 1.5325495398976303,
+            "zero_forecast_mse": 1.5573106927255151,
+            "improvement_over_zero_forecast": 0.0158999440147356,
+            "negative_predicted_cost_all": 20,
+            "feature_mean_shift_sd": {
+              "return_1m": -0.0009636513227076587,
+              "return_5m": -0.00068081575436228,
+              "return_15m": -0.0010872017159515059,
+              "return_60m": -0.004669465418275066,
+              "return_120m": -0.003457499185629404,
+              "volatility_15m_to_60m": -0.0018835976148833193,
+              "range_position_60m": -0.002911724935972109,
+              "range_position_120m": -0.004178989341103498,
+              "spread_to_volatility": 0.007977244053417227,
+              "quote_activity_15m_to_60m": -0.0031777471872160555,
+              "utc_hour_sin": -0.002847752562280695,
+              "utc_hour_cos": 0.010757299697691923,
+              "tokyo": -0.0023242823645304544,
+              "london": -0.006389909023117678,
+              "new_york": -0.005686842522820849,
+              "log_volatility_pips": -0.006104149830056443,
+              "return_15m_tokyo": 0.0008290881246743932,
+              "return_15m_london": 2.297213655651276e-06,
+              "return_15m_new_york": 0.00025613918060303677
+            }
+          },
+          "sessions": {
+            "LONDON": {
+              "selected": 10,
+              "resolved": 10,
+              "means": {
+                "gross": 1.6749999999999996,
+                "spread": 0.275,
+                "fees": 1.1999999999999997,
+                "net": 0.19999999999999996,
+                "predicted_net": 0.2829122951005065,
+                "predicted_gross": 1.810730191792151,
+                "predicted_cost": 1.527817896691645
+              },
+              "net_sum": 1.9999999999999996,
+              "win_count": 6,
+              "mean_win": 2.183333333333333,
+              "mean_loss": -2.775,
+              "direction_counts": {
+                "SHORT": 9,
+                "LONG": 1
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 3,
+              "worst_day": "2026-06-30",
+              "worst_day_net": -5.0,
+              "net_without_worst_day": 7.0,
+              "mean_without_worst_day": 0.7777777777777778,
+              "weekly": {
+                "2026-W22": {
+                  "n": 1,
+                  "net_sum": 1.3,
+                  "mean_net": 1.3
+                },
+                "2026-W23": {
+                  "n": 1,
+                  "net_sum": 0.6,
+                  "mean_net": 0.6
+                },
+                "2026-W24": {
+                  "n": 1,
+                  "net_sum": 3.8,
+                  "mean_net": 3.8
+                },
+                "2026-W25": {
+                  "n": 3,
+                  "net_sum": 2.9,
+                  "mean_net": 0.9666666666666667
+                },
+                "2026-W26": {
+                  "n": 2,
+                  "net_sum": 0.0,
+                  "mean_net": 0.0
+                },
+                "2026-W27": {
+                  "n": 1,
+                  "net_sum": -5.0,
+                  "mean_net": -5.0
+                },
+                "2026-W28": {
+                  "n": 1,
+                  "net_sum": -1.6,
+                  "mean_net": -1.6
+                }
+              }
+            },
+            "LONDON+NEW_YORK": {
+              "selected": 72,
+              "resolved": 72,
+              "means": {
+                "gross": 0.7361111111111109,
+                "spread": 0.2833333333333333,
+                "fees": 1.2,
+                "net": -0.7472222222222222,
+                "predicted_net": 0.8924939691135738,
+                "predicted_gross": 1.9291006222774092,
+                "predicted_cost": 1.0366066531638358
+              },
+              "net_sum": -53.79999999999999,
+              "win_count": 39,
+              "mean_win": 8.225641025641027,
+              "mean_loss": -11.351515151515152,
+              "direction_counts": {
+                "SHORT": 68,
+                "LONG": 4
+              },
+              "negative_predicted_cost": 3,
+              "predicted_both_sides_positive": 2,
+              "below_entry_cost_floor": 35,
+              "worst_day": "2026-07-02",
+              "worst_day_net": -42.9,
+              "net_without_worst_day": -10.899999999999993,
+              "mean_without_worst_day": -0.15797101449275378,
+              "weekly": {
+                "2026-W22": {
+                  "n": 5,
+                  "net_sum": -23.1,
+                  "mean_net": -4.62
+                },
+                "2026-W23": {
+                  "n": 5,
+                  "net_sum": 64.10000000000001,
+                  "mean_net": 12.819999999999999
+                },
+                "2026-W24": {
+                  "n": 12,
+                  "net_sum": -4.3999999999999995,
+                  "mean_net": -0.36666666666666653
+                },
+                "2026-W25": {
+                  "n": 8,
+                  "net_sum": -11.100000000000001,
+                  "mean_net": -1.3875000000000002
+                },
+                "2026-W26": {
+                  "n": 10,
+                  "net_sum": -30.4,
+                  "mean_net": -3.04
+                },
+                "2026-W27": {
+                  "n": 8,
+                  "net_sum": -64.89999999999999,
+                  "mean_net": -8.112499999999999
+                },
+                "2026-W28": {
+                  "n": 10,
+                  "net_sum": -26.6,
+                  "mean_net": -2.66
+                },
+                "2026-W29": {
+                  "n": 9,
+                  "net_sum": 9.700000000000001,
+                  "mean_net": 1.0777777777777775
+                },
+                "2026-W30": {
+                  "n": 5,
+                  "net_sum": 32.9,
+                  "mean_net": 6.58
+                }
+              }
+            },
+            "NEW_YORK": {
+              "selected": 62,
+              "resolved": 62,
+              "means": {
+                "gross": 2.0306451612903227,
+                "spread": 0.25161290322580643,
+                "fees": 1.2000000000000004,
+                "net": 0.5790322580645163,
+                "predicted_net": 1.2770126411506235,
+                "predicted_gross": 2.5685071902771694,
+                "predicted_cost": 1.2914945491265464
+              },
+              "net_sum": 35.9,
+              "win_count": 26,
+              "mean_win": 6.861538461538462,
+              "mean_loss": -3.958333333333334,
+              "direction_counts": {
+                "SHORT": 62
+              },
+              "negative_predicted_cost": 2,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 17,
+              "worst_day": "2026-07-15",
+              "worst_day_net": -18.6,
+              "net_without_worst_day": 54.5,
+              "mean_without_worst_day": 0.9083333333333332,
+              "weekly": {
+                "2026-W22": {
+                  "n": 7,
+                  "net_sum": -13.2,
+                  "mean_net": -1.8857142857142855
+                },
+                "2026-W23": {
+                  "n": 8,
+                  "net_sum": 25.7,
+                  "mean_net": 3.2125
+                },
+                "2026-W24": {
+                  "n": 9,
+                  "net_sum": 0.4999999999999998,
+                  "mean_net": 0.055555555555555705
+                },
+                "2026-W25": {
+                  "n": 7,
+                  "net_sum": 35.9,
+                  "mean_net": 5.128571428571429
+                },
+                "2026-W26": {
+                  "n": 7,
+                  "net_sum": -0.10000000000000059,
+                  "mean_net": -0.014285714285714393
+                },
+                "2026-W27": {
+                  "n": 6,
+                  "net_sum": 20.4,
+                  "mean_net": 3.4
+                },
+                "2026-W28": {
+                  "n": 3,
+                  "net_sum": 10.1,
+                  "mean_net": 3.3666666666666667
+                },
+                "2026-W29": {
+                  "n": 8,
+                  "net_sum": -13.6,
+                  "mean_net": -1.7
+                },
+                "2026-W30": {
+                  "n": 7,
+                  "net_sum": -29.8,
+                  "mean_net": -4.257142857142857
+                }
+              }
+            },
+            "OFF_SESSION": {
+              "selected": 1,
+              "resolved": 1,
+              "means": {
+                "gross": 0.4,
+                "spread": 1.0,
+                "fees": 1.2,
+                "net": -1.8,
+                "predicted_net": 0.14111859528486667,
+                "predicted_gross": 3.0135019328866615,
+                "predicted_cost": 2.872383337601795
+              },
+              "net_sum": -1.8,
+              "win_count": 0,
+              "mean_win": null,
+              "mean_loss": -1.8,
+              "direction_counts": {
+                "LONG": 1
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 0,
+              "worst_day": "2026-06-17",
+              "worst_day_net": -1.8,
+              "net_without_worst_day": 0,
+              "mean_without_worst_day": null,
+              "weekly": {
+                "2026-W25": {
+                  "n": 1,
+                  "net_sum": -1.8,
+                  "mean_net": -1.8
+                }
+              }
+            },
+            "TOKYO": {
+              "selected": 11,
+              "resolved": 11,
+              "means": {
+                "gross": 0.9045454545454544,
+                "spread": 0.3227272727272727,
+                "fees": 1.1999999999999997,
+                "net": -0.6181818181818183,
+                "predicted_net": 0.41998460058937076,
+                "predicted_gross": 2.1543763485939453,
+                "predicted_cost": 1.7343917480045745
+              },
+              "net_sum": -6.8,
+              "win_count": 3,
+              "mean_win": 6.2,
+              "mean_loss": -3.175,
+              "direction_counts": {
+                "LONG": 10,
+                "SHORT": 1
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 1,
+              "worst_day": "2026-07-13",
+              "worst_day_net": -5.199999999999999,
+              "net_without_worst_day": -1.6,
+              "mean_without_worst_day": -0.1777777777777779,
+              "weekly": {
+                "2026-W22": {
+                  "n": 1,
+                  "net_sum": -3.0,
+                  "mean_net": -3.0
+                },
+                "2026-W24": {
+                  "n": 3,
+                  "net_sum": -5.800000000000001,
+                  "mean_net": -1.9333333333333333
+                },
+                "2026-W25": {
+                  "n": 1,
+                  "net_sum": 12.9,
+                  "mean_net": 12.9
+                },
+                "2026-W26": {
+                  "n": 2,
+                  "net_sum": -2.4,
+                  "mean_net": -1.2
+                },
+                "2026-W27": {
+                  "n": 1,
+                  "net_sum": -3.2,
+                  "mean_net": -3.2
+                },
+                "2026-W28": {
+                  "n": 1,
+                  "net_sum": -0.1,
+                  "mean_net": -0.1
+                },
+                "2026-W29": {
+                  "n": 2,
+                  "net_sum": -5.199999999999999,
+                  "mean_net": -2.5999999999999996
+                }
+              }
+            },
+            "TOKYO+LONDON": {
+              "selected": 34,
+              "resolved": 34,
+              "means": {
+                "gross": 1.4985294117647059,
+                "spread": 0.2691176470588235,
+                "fees": 1.2000000000000002,
+                "net": 0.029411764705882477,
+                "predicted_net": 0.4074221625284878,
+                "predicted_gross": 1.8715559206909527,
+                "predicted_cost": 1.4641337581624652
+              },
+              "net_sum": 1.0000000000000022,
+              "win_count": 14,
+              "mean_win": 9.557142857142853,
+              "mean_loss": -6.640000000000001,
+              "direction_counts": {
+                "LONG": 34
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 3,
+              "worst_day": "2026-06-23",
+              "worst_day_net": -20.0,
+              "net_without_worst_day": 21.000000000000004,
+              "mean_without_worst_day": 0.65625,
+              "weekly": {
+                "2026-W22": {
+                  "n": 3,
+                  "net_sum": 6.5,
+                  "mean_net": 2.1666666666666665
+                },
+                "2026-W23": {
+                  "n": 2,
+                  "net_sum": -9.8,
+                  "mean_net": -4.9
+                },
+                "2026-W24": {
+                  "n": 6,
+                  "net_sum": -4.9,
+                  "mean_net": -0.8166666666666668
+                },
+                "2026-W25": {
+                  "n": 4,
+                  "net_sum": 1.6000000000000008,
+                  "mean_net": 0.40000000000000013
+                },
+                "2026-W26": {
+                  "n": 6,
+                  "net_sum": -20.2,
+                  "mean_net": -3.366666666666666
+                },
+                "2026-W27": {
+                  "n": 6,
+                  "net_sum": 34.300000000000004,
+                  "mean_net": 5.716666666666666
+                },
+                "2026-W28": {
+                  "n": 4,
+                  "net_sum": -30.700000000000003,
+                  "mean_net": -7.675000000000001
+                },
+                "2026-W29": {
+                  "n": 3,
+                  "net_sum": 24.2,
+                  "mean_net": 8.066666666666666
+                }
+              }
+            }
+          },
+          "directions": {
+            "LONG": {
+              "selected": 50,
+              "resolved": 50,
+              "means": {
+                "gross": 1.621,
+                "spread": 0.29900000000000004,
+                "fees": 1.2000000000000002,
+                "net": 0.12200000000000012,
+                "predicted_net": 0.6019816373201503,
+                "predicted_gross": 1.9519675647753092,
+                "predicted_cost": 1.3499859274551589
+              },
+              "net_sum": 6.100000000000003,
+              "win_count": 21,
+              "mean_win": 7.9,
+              "mean_loss": -5.510344827586208,
+              "direction_counts": {
+                "LONG": 50
+              },
+              "negative_predicted_cost": 1,
+              "predicted_both_sides_positive": 1,
+              "below_entry_cost_floor": 8,
+              "worst_day": "2026-06-23",
+              "worst_day_net": -20.0,
+              "net_without_worst_day": 26.1,
+              "mean_without_worst_day": 0.5437499999999998,
+              "weekly": {
+                "2026-W22": {
+                  "n": 4,
+                  "net_sum": 3.5,
+                  "mean_net": 0.875
+                },
+                "2026-W23": {
+                  "n": 2,
+                  "net_sum": -9.8,
+                  "mean_net": -4.9
+                },
+                "2026-W24": {
+                  "n": 10,
+                  "net_sum": -3.5000000000000004,
+                  "mean_net": -0.35000000000000026
+                },
+                "2026-W25": {
+                  "n": 6,
+                  "net_sum": 12.700000000000001,
+                  "mean_net": 2.1166666666666667
+                },
+                "2026-W26": {
+                  "n": 9,
+                  "net_sum": -19.599999999999998,
+                  "mean_net": -2.177777777777777
+                },
+                "2026-W27": {
+                  "n": 9,
+                  "net_sum": 34.6,
+                  "mean_net": 3.8444444444444446
+                },
+                "2026-W28": {
+                  "n": 5,
+                  "net_sum": -30.8,
+                  "mean_net": -6.159999999999999
+                },
+                "2026-W29": {
+                  "n": 5,
+                  "net_sum": 19.0,
+                  "mean_net": 3.8
+                }
+              }
+            },
+            "SHORT": {
+              "selected": 140,
+              "resolved": 140,
+              "means": {
+                "gross": 1.2564285714285715,
+                "spread": 0.26785714285714285,
+                "fees": 1.2,
+                "net": -0.2114285714285713,
+                "predicted_net": 0.9626978095732147,
+                "predicted_gross": 2.207115409651618,
+                "predicted_cost": 1.2444176000784033
+              },
+              "net_sum": -29.59999999999999,
+              "win_count": 67,
+              "mean_win": 7.444776119402986,
+              "mean_loss": -7.238356164383561,
+              "direction_counts": {
+                "SHORT": 140
+              },
+              "negative_predicted_cost": 4,
+              "predicted_both_sides_positive": 1,
+              "below_entry_cost_floor": 51,
+              "worst_day": "2026-06-25",
+              "worst_day_net": -49.5,
+              "net_without_worst_day": 19.900000000000006,
+              "mean_without_worst_day": 0.14525547445255468,
+              "weekly": {
+                "2026-W22": {
+                  "n": 13,
+                  "net_sum": -35.0,
+                  "mean_net": -2.6923076923076925
+                },
+                "2026-W23": {
+                  "n": 14,
+                  "net_sum": 90.4,
+                  "mean_net": 6.457142857142857
+                },
+                "2026-W24": {
+                  "n": 21,
+                  "net_sum": -7.3,
+                  "mean_net": -0.34761904761904766
+                },
+                "2026-W25": {
+                  "n": 18,
+                  "net_sum": 27.7,
+                  "mean_net": 1.5388888888888888
+                },
+                "2026-W26": {
+                  "n": 18,
+                  "net_sum": -33.5,
+                  "mean_net": -1.8611111111111107
+                },
+                "2026-W27": {
+                  "n": 13,
+                  "net_sum": -52.99999999999999,
+                  "mean_net": -4.076923076923077
+                },
+                "2026-W28": {
+                  "n": 14,
+                  "net_sum": -18.1,
+                  "mean_net": -1.2928571428571431
+                },
+                "2026-W29": {
+                  "n": 17,
+                  "net_sum": -3.8999999999999986,
+                  "mean_net": -0.22941176470588184
+                },
+                "2026-W30": {
+                  "n": 12,
+                  "net_sum": 3.1,
+                  "mean_net": 0.25833333333333336
+                }
+              }
+            }
+          },
+          "prediction_tertiles_posthoc": [
+            {
+              "selected": 64,
+              "resolved": 64,
+              "means": {
+                "gross": 1.0757812500000001,
+                "spread": 0.27890625,
+                "fees": 1.2,
+                "net": -0.4031249999999999,
+                "predicted_net": 0.12504614903524613,
+                "predicted_gross": 1.6006130801740912,
+                "predicted_cost": 1.4755669311388453
+              },
+              "net_sum": -25.799999999999994,
+              "win_count": 28,
+              "mean_win": 6.014285714285715,
+              "mean_loss": -5.394444444444444,
+              "direction_counts": {
+                "SHORT": 43,
+                "LONG": 21
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 13,
+              "worst_day": "2026-06-23",
+              "worst_day_net": -28.4,
+              "net_without_worst_day": 2.6000000000000045,
+              "mean_without_worst_day": 0.04406779661016944,
+              "weekly": {
+                "2026-W23": {
+                  "n": 8,
+                  "net_sum": 41.1,
+                  "mean_net": 5.137500000000001
+                },
+                "2026-W28": {
+                  "n": 6,
+                  "net_sum": 3.0,
+                  "mean_net": 0.49999999999999983
+                },
+                "2026-W24": {
+                  "n": 12,
+                  "net_sum": -2.399999999999999,
+                  "mean_net": -0.19999999999999973
+                },
+                "2026-W26": {
+                  "n": 9,
+                  "net_sum": -67.2,
+                  "mean_net": -7.466666666666667
+                },
+                "2026-W30": {
+                  "n": 1,
+                  "net_sum": -1.6,
+                  "mean_net": -1.6
+                },
+                "2026-W29": {
+                  "n": 4,
+                  "net_sum": -13.6,
+                  "mean_net": -3.4
+                },
+                "2026-W27": {
+                  "n": 6,
+                  "net_sum": 7.3999999999999995,
+                  "mean_net": 1.2333333333333332
+                },
+                "2026-W25": {
+                  "n": 10,
+                  "net_sum": 9.3,
+                  "mean_net": 0.93
+                },
+                "2026-W22": {
+                  "n": 8,
+                  "net_sum": -1.7999999999999996,
+                  "mean_net": -0.22499999999999992
+                }
+              }
+            },
+            {
+              "selected": 63,
+              "resolved": 63,
+              "means": {
+                "gross": 1.7777777777777775,
+                "spread": 0.2777777777777778,
+                "fees": 1.2000000000000004,
+                "net": 0.3000000000000005,
+                "predicted_net": 0.4583279710193469,
+                "predicted_gross": 1.9144858734432026,
+                "predicted_cost": 1.4561579024238558
+              },
+              "net_sum": 18.900000000000002,
+              "win_count": 34,
+              "mean_win": 6.2823529411764705,
+              "mean_loss": -6.713793103448276,
+              "direction_counts": {
+                "SHORT": 45,
+                "LONG": 18
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 15,
+              "worst_day": "2026-07-02",
+              "worst_day_net": -48.8,
+              "net_without_worst_day": 67.7,
+              "mean_without_worst_day": 1.091935483870968,
+              "weekly": {
+                "2026-W25": {
+                  "n": 7,
+                  "net_sum": 3.099999999999999,
+                  "mean_net": 0.4428571428571428
+                },
+                "2026-W24": {
+                  "n": 12,
+                  "net_sum": -7.9,
+                  "mean_net": -0.6583333333333333
+                },
+                "2026-W26": {
+                  "n": 11,
+                  "net_sum": 42.6,
+                  "mean_net": 3.8727272727272735
+                },
+                "2026-W27": {
+                  "n": 8,
+                  "net_sum": -53.0,
+                  "mean_net": -6.624999999999999
+                },
+                "2026-W22": {
+                  "n": 5,
+                  "net_sum": -7.100000000000001,
+                  "mean_net": -1.4200000000000004
+                },
+                "2026-W29": {
+                  "n": 8,
+                  "net_sum": 19.2,
+                  "mean_net": 2.4
+                },
+                "2026-W28": {
+                  "n": 4,
+                  "net_sum": -9.2,
+                  "mean_net": -2.3
+                },
+                "2026-W30": {
+                  "n": 7,
+                  "net_sum": 29.8,
+                  "mean_net": 4.257142857142857
+                },
+                "2026-W23": {
+                  "n": 1,
+                  "net_sum": 1.4,
+                  "mean_net": 1.4
+                }
+              }
+            },
+            {
+              "selected": 63,
+              "resolved": 63,
+              "means": {
+                "gross": 1.2079365079365079,
+                "spread": 0.27142857142857146,
+                "fees": 1.2000000000000004,
+                "net": -0.2634920634920632,
+                "predicted_net": 2.031732690377507,
+                "predicted_gross": 2.9133760068560055,
+                "predicted_cost": 0.8816433164784981
+              },
+              "net_sum": -16.599999999999998,
+              "win_count": 26,
+              "mean_win": 10.873076923076923,
+              "mean_loss": -8.089189189189188,
+              "direction_counts": {
+                "SHORT": 52,
+                "LONG": 11
+              },
+              "negative_predicted_cost": 5,
+              "predicted_both_sides_positive": 2,
+              "below_entry_cost_floor": 31,
+              "worst_day": "2026-07-15",
+              "worst_day_net": -44.9,
+              "net_without_worst_day": 28.300000000000004,
+              "mean_without_worst_day": 0.471666666666667,
+              "weekly": {
+                "2026-W29": {
+                  "n": 10,
+                  "net_sum": 9.5,
+                  "mean_net": 0.9499999999999996
+                },
+                "2026-W25": {
+                  "n": 7,
+                  "net_sum": 28.0,
+                  "mean_net": 4.0
+                },
+                "2026-W27": {
+                  "n": 8,
+                  "net_sum": 27.200000000000006,
+                  "mean_net": 3.400000000000001
+                },
+                "2026-W22": {
+                  "n": 4,
+                  "net_sum": -22.599999999999998,
+                  "mean_net": -5.65
+                },
+                "2026-W28": {
+                  "n": 9,
+                  "net_sum": -42.7,
+                  "mean_net": -4.7444444444444445
+                },
+                "2026-W24": {
+                  "n": 7,
+                  "net_sum": -0.5000000000000007,
+                  "mean_net": -0.07142857142857155
+                },
+                "2026-W30": {
+                  "n": 4,
+                  "net_sum": -25.1,
+                  "mean_net": -6.2749999999999995
+                },
+                "2026-W26": {
+                  "n": 7,
+                  "net_sum": -28.5,
+                  "mean_net": -4.071428571428571
+                },
+                "2026-W23": {
+                  "n": 7,
+                  "net_sum": 38.1,
+                  "mean_net": 5.442857142857143
+                }
+              }
+            }
+          ]
+        },
+        "selection": {
+          "selected": 53,
+          "resolved": 53,
+          "means": {
+            "gross": -1.6264150943396225,
+            "spread": 0.27169811320754716,
+            "fees": 1.2000000000000004,
+            "net": -3.09811320754717,
+            "predicted_net": 1.0362654773135647,
+            "predicted_gross": 2.328205916226721,
+            "predicted_cost": 1.2919404389131557
+          },
+          "net_sum": -164.2,
+          "win_count": 17,
+          "mean_win": 5.53529411764706,
+          "mean_loss": -7.174999999999999,
+          "direction_counts": {
+            "SHORT": 45,
+            "LONG": 8
+          },
+          "negative_predicted_cost": 2,
+          "predicted_both_sides_positive": 0,
+          "below_entry_cost_floor": 13,
+          "worst_day": "2026-07-30",
+          "worst_day_net": -77.1,
+          "net_without_worst_day": -87.1,
+          "mean_without_worst_day": -1.9795454545454547,
+          "weekly": {
+            "2026-W31": {
+              "n": 23,
+              "net_sum": -171.4,
+              "mean_net": -7.452173913043478
+            },
+            "2026-W32": {
+              "n": 19,
+              "net_sum": -13.899999999999999,
+              "mean_net": -0.731578947368421
+            },
+            "2026-W33": {
+              "n": 11,
+              "net_sum": 21.1,
+              "mean_net": 1.9181818181818182
+            }
+          },
+          "forecast_quality_all_eligible": {
+            "n": 602,
+            "normalized_gross_correlation": -0.10889047946851356,
+            "normalized_gross_mse": 1.5009369713129035,
+            "zero_forecast_mse": 1.4250789022710426,
+            "improvement_over_zero_forecast": -0.05323078527158853,
+            "negative_predicted_cost_all": 11,
+            "feature_mean_shift_sd": {
+              "return_1m": 0.001273187511167273,
+              "return_5m": 0.04802289641084613,
+              "return_15m": 0.07279064925979277,
+              "return_60m": 0.11063680375213832,
+              "return_120m": 0.061454851299491554,
+              "volatility_15m_to_60m": 0.04164460035822226,
+              "range_position_60m": 0.06858348474544759,
+              "range_position_120m": 0.05753607766793207,
+              "spread_to_volatility": 0.14640915311041763,
+              "quote_activity_15m_to_60m": 0.08684950113104575,
+              "utc_hour_sin": 0.0335184869614631,
+              "utc_hour_cos": 0.08677880395330095,
+              "tokyo": 0.06880707931924712,
+              "london": -0.06619122928801205,
+              "new_york": -0.06180942319484792,
+              "log_volatility_pips": -0.3085918461787263,
+              "return_15m_tokyo": -0.016333733132975838,
+              "return_15m_london": 0.0474732285853006,
+              "return_15m_new_york": 0.08881377296556348
+            }
+          },
+          "sessions": {
+            "LONDON": {
+              "selected": 2,
+              "resolved": 2,
+              "means": {
+                "gross": 2.75,
+                "spread": 0.35000000000000003,
+                "fees": 1.2,
+                "net": 1.2000000000000002,
+                "predicted_net": 0.36003953051539067,
+                "predicted_gross": 1.8603879491606365,
+                "predicted_cost": 1.5003484186452458
+              },
+              "net_sum": 2.4000000000000004,
+              "win_count": 1,
+              "mean_win": 14.5,
+              "mean_loss": -12.1,
+              "direction_counts": {
+                "SHORT": 2
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 0,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -12.1,
+              "net_without_worst_day": 14.5,
+              "mean_without_worst_day": 14.5,
+              "weekly": {
+                "2026-W31": {
+                  "n": 2,
+                  "net_sum": 2.4000000000000004,
+                  "mean_net": 1.2000000000000002
+                }
+              }
+            },
+            "LONDON+NEW_YORK": {
+              "selected": 18,
+              "resolved": 18,
+              "means": {
+                "gross": -0.2111111111111112,
+                "spread": 0.2611111111111111,
+                "fees": 1.2,
+                "net": -1.6722222222222223,
+                "predicted_net": 1.395417959791997,
+                "predicted_gross": 2.3886357510384366,
+                "predicted_cost": 0.9932177912464396
+              },
+              "net_sum": -30.1,
+              "win_count": 10,
+              "mean_win": 5.08,
+              "mean_loss": -10.1125,
+              "direction_counts": {
+                "SHORT": 17,
+                "LONG": 1
+              },
+              "negative_predicted_cost": 1,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 8,
+              "worst_day": "2026-07-31",
+              "worst_day_net": -27.200000000000003,
+              "net_without_worst_day": -2.9000000000000004,
+              "mean_without_worst_day": -0.18125000000000008,
+              "weekly": {
+                "2026-W31": {
+                  "n": 7,
+                  "net_sum": -51.1,
+                  "mean_net": -7.300000000000002
+                },
+                "2026-W32": {
+                  "n": 7,
+                  "net_sum": 20.0,
+                  "mean_net": 2.8571428571428577
+                },
+                "2026-W33": {
+                  "n": 4,
+                  "net_sum": 0.9999999999999996,
+                  "mean_net": 0.25
+                }
+              }
+            },
+            "NEW_YORK": {
+              "selected": 25,
+              "resolved": 25,
+              "means": {
+                "gross": -2.498,
+                "spread": 0.254,
+                "fees": 1.2,
+                "net": -3.952,
+                "predicted_net": 0.9642459229376849,
+                "predicted_gross": 2.3667555832062432,
+                "predicted_cost": 1.4025096602685585
+              },
+              "net_sum": -98.8,
+              "win_count": 6,
+              "mean_win": 4.8,
+              "mean_loss": -6.715789473684211,
+              "direction_counts": {
+                "SHORT": 25
+              },
+              "negative_predicted_cost": 1,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 4,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -32.0,
+              "net_without_worst_day": -66.8,
+              "mean_without_worst_day": -3.036363636363637,
+              "weekly": {
+                "2026-W31": {
+                  "n": 11,
+                  "net_sum": -105.5,
+                  "mean_net": -9.590909090909092
+                },
+                "2026-W32": {
+                  "n": 8,
+                  "net_sum": -14.0,
+                  "mean_net": -1.7500000000000002
+                },
+                "2026-W33": {
+                  "n": 6,
+                  "net_sum": 20.7,
+                  "mean_net": 3.4500000000000006
+                }
+              }
+            },
+            "TOKYO": {
+              "selected": 3,
+              "resolved": 3,
+              "means": {
+                "gross": -1.916666666666667,
+                "spread": 0.35000000000000003,
+                "fees": 1.2,
+                "net": -3.466666666666667,
+                "predicted_net": 0.9506751062129082,
+                "predicted_gross": 2.6340121682340114,
+                "predicted_cost": 1.683337062021103
+              },
+              "net_sum": -10.4,
+              "win_count": 0,
+              "mean_win": null,
+              "mean_loss": -3.466666666666667,
+              "direction_counts": {
+                "LONG": 2,
+                "SHORT": 1
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 1,
+              "worst_day": "2026-08-03",
+              "worst_day_net": -7.7,
+              "net_without_worst_day": -2.7,
+              "mean_without_worst_day": -1.35,
+              "weekly": {
+                "2026-W31": {
+                  "n": 1,
+                  "net_sum": -2.1,
+                  "mean_net": -2.1
+                },
+                "2026-W32": {
+                  "n": 1,
+                  "net_sum": -7.7,
+                  "mean_net": -7.7
+                },
+                "2026-W33": {
+                  "n": 1,
+                  "net_sum": -0.6,
+                  "mean_net": -0.6
+                }
+              }
+            },
+            "TOKYO+LONDON": {
+              "selected": 5,
+              "resolved": 5,
+              "means": {
+                "gross": -3.94,
+                "spread": 0.31999999999999995,
+                "fees": 1.2,
+                "net": -5.46,
+                "predicted_net": 0.4252589136502688,
+                "predicted_gross": 1.9215536116289833,
+                "predicted_cost": 1.4962946979787142
+              },
+              "net_sum": -27.3,
+              "win_count": 0,
+              "mean_win": null,
+              "mean_loss": -5.46,
+              "direction_counts": {
+                "LONG": 5
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 0,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -10.9,
+              "net_without_worst_day": -16.4,
+              "mean_without_worst_day": -4.1,
+              "weekly": {
+                "2026-W31": {
+                  "n": 2,
+                  "net_sum": -15.100000000000001,
+                  "mean_net": -7.550000000000001
+                },
+                "2026-W32": {
+                  "n": 3,
+                  "net_sum": -12.2,
+                  "mean_net": -4.066666666666666
+                }
+              }
+            }
+          },
+          "directions": {
+            "LONG": {
+              "selected": 8,
+              "resolved": 8,
+              "means": {
+                "gross": -5.88125,
+                "spread": 0.31875,
+                "fees": 1.2,
+                "net": -7.3999999999999995,
+                "predicted_net": 1.0100647316995275,
+                "predicted_gross": 2.5704737112823195,
+                "predicted_cost": 1.560408979582792
+              },
+              "net_sum": -59.2,
+              "win_count": 0,
+              "mean_win": null,
+              "mean_loss": -7.3999999999999995,
+              "direction_counts": {
+                "LONG": 8
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 1,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -35.1,
+              "net_without_worst_day": -24.1,
+              "mean_without_worst_day": -4.819999999999999,
+              "weekly": {
+                "2026-W31": {
+                  "n": 4,
+                  "net_sum": -39.300000000000004,
+                  "mean_net": -9.825000000000001
+                },
+                "2026-W32": {
+                  "n": 4,
+                  "net_sum": -19.9,
+                  "mean_net": -4.975
+                }
+              }
+            },
+            "SHORT": {
+              "selected": 45,
+              "resolved": 45,
+              "means": {
+                "gross": -0.8700000000000003,
+                "spread": 0.2633333333333333,
+                "fees": 1.2000000000000004,
+                "net": -2.3333333333333335,
+                "predicted_net": 1.0409233876449488,
+                "predicted_gross": 2.2851360859946137,
+                "predicted_cost": 1.2442126983496646
+              },
+              "net_sum": -105.0,
+              "win_count": 17,
+              "mean_win": 5.53529411764706,
+              "mean_loss": -7.110714285714287,
+              "direction_counts": {
+                "SHORT": 45
+              },
+              "negative_predicted_cost": 2,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 12,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -42.0,
+              "net_without_worst_day": -63.0,
+              "mean_without_worst_day": -1.6153846153846154,
+              "weekly": {
+                "2026-W31": {
+                  "n": 19,
+                  "net_sum": -132.1,
+                  "mean_net": -6.952631578947367
+                },
+                "2026-W32": {
+                  "n": 15,
+                  "net_sum": 6.000000000000001,
+                  "mean_net": 0.4000000000000001
+                },
+                "2026-W33": {
+                  "n": 11,
+                  "net_sum": 21.1,
+                  "mean_net": 1.9181818181818182
+                }
+              }
+            }
+          },
+          "prediction_tertiles_posthoc": [
+            {
+              "selected": 18,
+              "resolved": 18,
+              "means": {
+                "gross": 0.8111111111111112,
+                "spread": 0.25,
+                "fees": 1.2,
+                "net": -0.6388888888888888,
+                "predicted_net": 0.09159539726061461,
+                "predicted_gross": 1.5687191093378907,
+                "predicted_cost": 1.4771237120772764
+              },
+              "net_sum": -11.499999999999998,
+              "win_count": 7,
+              "mean_win": 5.7,
+              "mean_loss": -4.672727272727273,
+              "direction_counts": {
+                "SHORT": 15,
+                "LONG": 3
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 2,
+              "worst_day": "2026-08-05",
+              "worst_day_net": -8.2,
+              "net_without_worst_day": -3.299999999999999,
+              "mean_without_worst_day": -0.21999999999999983,
+              "weekly": {
+                "2026-W31": {
+                  "n": 5,
+                  "net_sum": -3.0999999999999996,
+                  "mean_net": -0.62
+                },
+                "2026-W33": {
+                  "n": 5,
+                  "net_sum": 3.8,
+                  "mean_net": 0.76
+                },
+                "2026-W32": {
+                  "n": 8,
+                  "net_sum": -12.2,
+                  "mean_net": -1.5249999999999997
+                }
+              }
+            },
+            {
+              "selected": 18,
+              "resolved": 18,
+              "means": {
+                "gross": -1.6777777777777776,
+                "spread": 0.3,
+                "fees": 1.2,
+                "net": -3.177777777777778,
+                "predicted_net": 0.45217704728804226,
+                "predicted_gross": 1.9358690975332076,
+                "predicted_cost": 1.4836920502451654
+              },
+              "net_sum": -57.2,
+              "win_count": 5,
+              "mean_win": 5.2,
+              "mean_loss": -6.4,
+              "direction_counts": {
+                "SHORT": 16,
+                "LONG": 2
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 2,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -35.8,
+              "net_without_worst_day": -21.4,
+              "mean_without_worst_day": -1.4266666666666663,
+              "weekly": {
+                "2026-W33": {
+                  "n": 3,
+                  "net_sum": -3.6,
+                  "mean_net": -1.2
+                },
+                "2026-W31": {
+                  "n": 10,
+                  "net_sum": -60.7,
+                  "mean_net": -6.07
+                },
+                "2026-W32": {
+                  "n": 5,
+                  "net_sum": 7.1000000000000005,
+                  "mean_net": 1.4200000000000002
+                }
+              }
+            },
+            {
+              "selected": 17,
+              "resolved": 17,
+              "means": {
+                "gross": -4.152941176470589,
+                "spread": 0.2647058823529412,
+                "fees": 1.2,
+                "net": -5.617647058823529,
+                "predicted_net": 2.6549509585731226,
+                "predicted_gross": 3.54778387272567,
+                "predicted_cost": 0.8928329141525468
+              },
+              "net_sum": -95.5,
+              "win_count": 5,
+              "mean_win": 5.640000000000001,
+              "mean_loss": -10.308333333333332,
+              "direction_counts": {
+                "SHORT": 14,
+                "LONG": 3
+              },
+              "negative_predicted_cost": 2,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 9,
+              "worst_day": "2026-07-31",
+              "worst_day_net": -44.9,
+              "net_without_worst_day": -50.6,
+              "mean_without_worst_day": -3.6142857142857143,
+              "weekly": {
+                "2026-W31": {
+                  "n": 8,
+                  "net_sum": -107.60000000000001,
+                  "mean_net": -13.45
+                },
+                "2026-W32": {
+                  "n": 6,
+                  "net_sum": -8.8,
+                  "mean_net": -1.4666666666666668
+                },
+                "2026-W33": {
+                  "n": 3,
+                  "net_sum": 20.900000000000002,
+                  "mean_net": 6.966666666666666
+                }
+              }
+            }
+          ]
+        },
+        "later": {
+          "selected": 48,
+          "resolved": 48,
+          "means": {
+            "gross": -0.5864583333333333,
+            "spread": 0.2489583333333333,
+            "fees": 1.2,
+            "net": -2.0354166666666664,
+            "predicted_net": 1.0863973692350548,
+            "predicted_gross": 2.4013920834049456,
+            "predicted_cost": 1.3149947141698908
+          },
+          "net_sum": -97.69999999999999,
+          "win_count": 17,
+          "mean_win": 5.570588235294117,
+          "mean_loss": -6.2064516129032254,
+          "direction_counts": {
+            "LONG": 7,
+            "SHORT": 41
+          },
+          "negative_predicted_cost": 2,
+          "predicted_both_sides_positive": 0,
+          "below_entry_cost_floor": 13,
+          "worst_day": "2026-08-24",
+          "worst_day_net": -23.5,
+          "net_without_worst_day": -74.2,
+          "mean_without_worst_day": -1.6863636363636367,
+          "weekly": {
+            "2026-W34": {
+              "n": 18,
+              "net_sum": 18.3,
+              "mean_net": 1.0166666666666666
+            },
+            "2026-W35": {
+              "n": 14,
+              "net_sum": -52.199999999999996,
+              "mean_net": -3.7285714285714286
+            },
+            "2026-W36": {
+              "n": 16,
+              "net_sum": -63.8,
+              "mean_net": -3.9875
+            }
+          },
+          "forecast_quality_all_eligible": {
+            "n": 615,
+            "normalized_gross_correlation": 0.010316287679347537,
+            "normalized_gross_mse": 1.2534570254916206,
+            "zero_forecast_mse": 1.2309373813787117,
+            "improvement_over_zero_forecast": -0.018294711374908346,
+            "negative_predicted_cost_all": 8,
+            "feature_mean_shift_sd": {
+              "return_1m": -0.005817892020696912,
+              "return_5m": 0.014193160288073915,
+              "return_15m": -0.014712854326352309,
+              "return_60m": 0.06405245214934467,
+              "return_120m": 0.06218769723186541,
+              "volatility_15m_to_60m": 0.05643428020400236,
+              "range_position_60m": -0.0028535085901429855,
+              "range_position_120m": 0.04954212802008326,
+              "spread_to_volatility": 0.12045841076368793,
+              "quote_activity_15m_to_60m": 0.03864102643030882,
+              "utc_hour_sin": -0.05114627573629298,
+              "utc_hour_cos": 0.007138195075467736,
+              "tokyo": -0.03369032466381348,
+              "london": -0.009055539721142156,
+              "new_york": 0.022733502642784092,
+              "log_volatility_pips": -0.3257293426532261,
+              "return_15m_tokyo": -0.04288239676254694,
+              "return_15m_london": -0.007438733048366831,
+              "return_15m_new_york": 0.015571164543846338
+            }
+          },
+          "sessions": {
+            "LONDON": {
+              "selected": 1,
+              "resolved": 1,
+              "means": {
+                "gross": -7.5,
+                "spread": 0.3,
+                "fees": 1.2,
+                "net": -9.0,
+                "predicted_net": 0.0703628358031977,
+                "predicted_gross": 2.0875298276452026,
+                "predicted_cost": 2.0171669918420045
+              },
+              "net_sum": -9.0,
+              "win_count": 0,
+              "mean_win": null,
+              "mean_loss": -9.0,
+              "direction_counts": {
+                "SHORT": 1
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 0,
+              "worst_day": "2026-09-01",
+              "worst_day_net": -9.0,
+              "net_without_worst_day": 0,
+              "mean_without_worst_day": null,
+              "weekly": {
+                "2026-W36": {
+                  "n": 1,
+                  "net_sum": -9.0,
+                  "mean_net": -9.0
+                }
+              }
+            },
+            "LONDON+NEW_YORK": {
+              "selected": 17,
+              "resolved": 17,
+              "means": {
+                "gross": -1.1264705882352941,
+                "spread": 0.25,
+                "fees": 1.2,
+                "net": -2.576470588235294,
+                "predicted_net": 1.8687774838359563,
+                "predicted_gross": 2.746194283996948,
+                "predicted_cost": 0.8774168001609918
+              },
+              "net_sum": -43.8,
+              "win_count": 5,
+              "mean_win": 8.22,
+              "mean_loss": -7.074999999999999,
+              "direction_counts": {
+                "SHORT": 16,
+                "LONG": 1
+              },
+              "negative_predicted_cost": 2,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 9,
+              "worst_day": "2026-09-04",
+              "worst_day_net": -17.2,
+              "net_without_worst_day": -26.599999999999998,
+              "mean_without_worst_day": -1.6625,
+              "weekly": {
+                "2026-W34": {
+                  "n": 6,
+                  "net_sum": 7.8,
+                  "mean_net": 1.2999999999999998
+                },
+                "2026-W35": {
+                  "n": 6,
+                  "net_sum": -25.499999999999996,
+                  "mean_net": -4.249999999999999
+                },
+                "2026-W36": {
+                  "n": 5,
+                  "net_sum": -26.1,
+                  "mean_net": -5.220000000000001
+                }
+              }
+            },
+            "NEW_YORK": {
+              "selected": 24,
+              "resolved": 24,
+              "means": {
+                "gross": -0.05416666666666666,
+                "spread": 0.25,
+                "fees": 1.2,
+                "net": -1.5041666666666667,
+                "predicted_net": 0.7110870767260433,
+                "predicted_gross": 2.262790038090039,
+                "predicted_cost": 1.551702961363996
+              },
+              "net_sum": -36.1,
+              "win_count": 10,
+              "mean_win": 3.7300000000000004,
+              "mean_loss": -5.242857142857142,
+              "direction_counts": {
+                "SHORT": 24
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 3,
+              "worst_day": "2026-09-03",
+              "worst_day_net": -12.7,
+              "net_without_worst_day": -23.4,
+              "mean_without_worst_day": -1.017391304347826,
+              "weekly": {
+                "2026-W34": {
+                  "n": 8,
+                  "net_sum": 1.4000000000000001,
+                  "mean_net": 0.17500000000000002
+                },
+                "2026-W35": {
+                  "n": 7,
+                  "net_sum": -10.299999999999999,
+                  "mean_net": -1.4714285714285715
+                },
+                "2026-W36": {
+                  "n": 9,
+                  "net_sum": -27.2,
+                  "mean_net": -3.0222222222222217
+                }
+              }
+            },
+            "TOKYO": {
+              "selected": 1,
+              "resolved": 1,
+              "means": {
+                "gross": -1.15,
+                "spread": 0.25,
+                "fees": 1.2,
+                "net": -2.6,
+                "predicted_net": 0.3043632897178531,
+                "predicted_gross": 2.0918236489296733,
+                "predicted_cost": 1.78746035921182
+              },
+              "net_sum": -2.6,
+              "win_count": 0,
+              "mean_win": null,
+              "mean_loss": -2.6,
+              "direction_counts": {
+                "LONG": 1
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 0,
+              "worst_day": "2026-08-20",
+              "worst_day_net": -2.6,
+              "net_without_worst_day": 0,
+              "mean_without_worst_day": null,
+              "weekly": {
+                "2026-W34": {
+                  "n": 1,
+                  "net_sum": -2.6,
+                  "mean_net": -2.6
+                }
+              }
+            },
+            "TOKYO+LONDON": {
+              "selected": 5,
+              "resolved": 5,
+              "means": {
+                "gross": 0.19000000000000045,
+                "spread": 0.23000000000000004,
+                "fees": 1.2,
+                "net": -1.2399999999999998,
+                "predicted_net": 0.5874081062250578,
+                "predicted_gross": 2.019040556950692,
+                "predicted_cost": 1.4316324507256346
+              },
+              "net_sum": -6.199999999999998,
+              "win_count": 2,
+              "mean_win": 8.15,
+              "mean_loss": -7.5,
+              "direction_counts": {
+                "LONG": 5
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 1,
+              "worst_day": "2026-08-24",
+              "worst_day_net": -16.4,
+              "net_without_worst_day": 10.2,
+              "mean_without_worst_day": 2.55,
+              "weekly": {
+                "2026-W34": {
+                  "n": 3,
+                  "net_sum": 11.7,
+                  "mean_net": 3.9
+                },
+                "2026-W35": {
+                  "n": 1,
+                  "net_sum": -16.4,
+                  "mean_net": -16.4
+                },
+                "2026-W36": {
+                  "n": 1,
+                  "net_sum": -1.5,
+                  "mean_net": -1.5
+                }
+              }
+            }
+          },
+          "directions": {
+            "LONG": {
+              "selected": 7,
+              "resolved": 7,
+              "means": {
+                "gross": 2.9500000000000006,
+                "spread": 0.2642857142857143,
+                "fees": 1.2,
+                "net": 1.4857142857142855,
+                "predicted_net": 0.46370635482671796,
+                "predicted_gross": 1.8747300871470434,
+                "predicted_cost": 1.4110237323203254
+              },
+              "net_sum": 10.4,
+              "win_count": 3,
+              "mean_win": 11.833333333333334,
+              "mean_loss": -6.2749999999999995,
+              "direction_counts": {
+                "LONG": 7
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 2,
+              "worst_day": "2026-08-24",
+              "worst_day_net": -16.4,
+              "net_without_worst_day": 26.8,
+              "mean_without_worst_day": 4.466666666666666,
+              "weekly": {
+                "2026-W34": {
+                  "n": 5,
+                  "net_sum": 28.3,
+                  "mean_net": 5.659999999999999
+                },
+                "2026-W35": {
+                  "n": 1,
+                  "net_sum": -16.4,
+                  "mean_net": -16.4
+                },
+                "2026-W36": {
+                  "n": 1,
+                  "net_sum": -1.5,
+                  "mean_net": -1.5
+                }
+              }
+            },
+            "SHORT": {
+              "selected": 41,
+              "resolved": 41,
+              "means": {
+                "gross": -1.1902439024390243,
+                "spread": 0.24634146341463414,
+                "fees": 1.2000000000000002,
+                "net": -2.636585365853658,
+                "predicted_net": 1.1927104692559902,
+                "predicted_gross": 2.4913099852050755,
+                "predicted_cost": 1.2985995159490848
+              },
+              "net_sum": -108.1,
+              "win_count": 14,
+              "mean_win": 4.2285714285714295,
+              "mean_loss": -6.196296296296294,
+              "direction_counts": {
+                "SHORT": 41
+              },
+              "negative_predicted_cost": 2,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 11,
+              "worst_day": "2026-09-01",
+              "worst_day_net": -18.4,
+              "net_without_worst_day": -89.7,
+              "mean_without_worst_day": -2.424324324324324,
+              "weekly": {
+                "2026-W34": {
+                  "n": 13,
+                  "net_sum": -10.0,
+                  "mean_net": -0.7692307692307693
+                },
+                "2026-W35": {
+                  "n": 13,
+                  "net_sum": -35.8,
+                  "mean_net": -2.753846153846154
+                },
+                "2026-W36": {
+                  "n": 15,
+                  "net_sum": -62.3,
+                  "mean_net": -4.153333333333332
+                }
+              }
+            }
+          },
+          "prediction_tertiles_posthoc": [
+            {
+              "selected": 16,
+              "resolved": 16,
+              "means": {
+                "gross": 1.975,
+                "spread": 0.25,
+                "fees": 1.2,
+                "net": 0.5249999999999997,
+                "predicted_net": 0.13722705232562815,
+                "predicted_gross": 1.6191994966398497,
+                "predicted_cost": 1.4819724443142213
+              },
+              "net_sum": 8.399999999999999,
+              "win_count": 8,
+              "mean_win": 6.4125,
+              "mean_loss": -5.3625,
+              "direction_counts": {
+                "LONG": 3,
+                "SHORT": 13
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 4,
+              "worst_day": "2026-08-25",
+              "worst_day_net": -9.1,
+              "net_without_worst_day": 17.499999999999996,
+              "mean_without_worst_day": 1.1666666666666665,
+              "weekly": {
+                "2026-W34": {
+                  "n": 6,
+                  "net_sum": 33.699999999999996,
+                  "mean_net": 5.616666666666667
+                },
+                "2026-W36": {
+                  "n": 6,
+                  "net_sum": -8.100000000000001,
+                  "mean_net": -1.3499999999999999
+                },
+                "2026-W35": {
+                  "n": 4,
+                  "net_sum": -17.2,
+                  "mean_net": -4.3
+                }
+              }
+            },
+            {
+              "selected": 16,
+              "resolved": 16,
+              "means": {
+                "gross": -3.5749999999999997,
+                "spread": 0.2625,
+                "fees": 1.2,
+                "net": -5.0375,
+                "predicted_net": 0.4282538288524861,
+                "predicted_gross": 1.9863044459437327,
+                "predicted_cost": 1.5580506170912465
+              },
+              "net_sum": -80.6,
+              "win_count": 2,
+              "mean_win": 7.65,
+              "mean_loss": -6.8500000000000005,
+              "direction_counts": {
+                "SHORT": 13,
+                "LONG": 3
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 1,
+              "worst_day": "2026-08-26",
+              "worst_day_net": -22.4,
+              "net_without_worst_day": -58.199999999999996,
+              "mean_without_worst_day": -4.1571428571428575,
+              "weekly": {
+                "2026-W36": {
+                  "n": 4,
+                  "net_sum": -20.3,
+                  "mean_net": -5.075
+                },
+                "2026-W35": {
+                  "n": 6,
+                  "net_sum": -42.49999999999999,
+                  "mean_net": -7.083333333333333
+                },
+                "2026-W34": {
+                  "n": 6,
+                  "net_sum": -17.8,
+                  "mean_net": -2.966666666666667
+                }
+              }
+            },
+            {
+              "selected": 16,
+              "resolved": 16,
+              "means": {
+                "gross": -0.15937500000000016,
+                "spread": 0.234375,
+                "fees": 1.2,
+                "net": -1.59375,
+                "predicted_net": 2.69371122652705,
+                "predicted_gross": 3.5986723076312552,
+                "predicted_cost": 0.9049610811042047
+              },
+              "net_sum": -25.499999999999996,
+              "win_count": 7,
+              "mean_win": 4.014285714285714,
+              "mean_loss": -5.955555555555555,
+              "direction_counts": {
+                "SHORT": 15,
+                "LONG": 1
+              },
+              "negative_predicted_cost": 2,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 8,
+              "worst_day": "2026-09-04",
+              "worst_day_net": -17.2,
+              "net_without_worst_day": -8.299999999999999,
+              "mean_without_worst_day": -0.5533333333333332,
+              "weekly": {
+                "2026-W36": {
+                  "n": 6,
+                  "net_sum": -35.4,
+                  "mean_net": -5.8999999999999995
+                },
+                "2026-W34": {
+                  "n": 6,
+                  "net_sum": 2.400000000000001,
+                  "mean_net": 0.39999999999999997
+                },
+                "2026-W35": {
+                  "n": 4,
+                  "net_sum": 7.5,
+                  "mean_net": 1.875
+                }
+              }
+            }
+          ]
+        }
+      },
+      "selection_audit": {
+        "configurations": 12,
+        "passing": 0,
+        "all_resolved_means_negative": true,
+        "best_eligible_was_diagnostic_only": true
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "horizon_minutes": 30,
+      "partitions": {
+        "fit": {
+          "selected": 59,
+          "resolved": 59,
+          "means": {
+            "gross": 1.2940677966101697,
+            "spread": 0.43983050847457633,
+            "fees": 1.9373577966101696,
+            "net": -1.0831205084745763,
+            "predicted_net": 3.220137296715442,
+            "predicted_gross": 2.759460031024357,
+            "predicted_cost": -0.4606772656910834
+          },
+          "net_sum": -63.904109999999996,
+          "win_count": 26,
+          "mean_win": 9.838544384615385,
+          "mean_loss": -9.688068606060606,
+          "direction_counts": {
+            "LONG": 27,
+            "SHORT": 32
+          },
+          "negative_predicted_cost": 18,
+          "predicted_both_sides_positive": 11,
+          "below_entry_cost_floor": 53,
+          "worst_day": "2026-07-03",
+          "worst_day_net": -24.193402,
+          "net_without_worst_day": -39.710708,
+          "mean_without_worst_day": -0.7091197857142857,
+          "weekly": {
+            "2026-W22": {
+              "n": 2,
+              "net_sum": -11.721322,
+              "mean_net": -5.860661
+            },
+            "2026-W23": {
+              "n": 4,
+              "net_sum": 8.120785999999999,
+              "mean_net": 2.0301964999999997
+            },
+            "2026-W24": {
+              "n": 3,
+              "net_sum": -13.959808,
+              "mean_net": -4.653269333333333
+            },
+            "2026-W25": {
+              "n": 6,
+              "net_sum": -46.301642,
+              "mean_net": -7.7169403333333335
+            },
+            "2026-W26": {
+              "n": 5,
+              "net_sum": -10.891866,
+              "mean_net": -2.1783732
+            },
+            "2026-W27": {
+              "n": 17,
+              "net_sum": 7.048498000000003,
+              "mean_net": 0.41461752941176505
+            },
+            "2026-W28": {
+              "n": 14,
+              "net_sum": -3.884661999999996,
+              "mean_net": -0.27747585714285694
+            },
+            "2026-W29": {
+              "n": 5,
+              "net_sum": 26.776022,
+              "mean_net": 5.3552044
+            },
+            "2026-W30": {
+              "n": 3,
+              "net_sum": -19.090116000000002,
+              "mean_net": -6.363371999999999
+            }
+          },
+          "forecast_quality_all_eligible": {
+            "n": 1821,
+            "normalized_gross_correlation": 0.12227956105250688,
+            "normalized_gross_mse": 1.4904128179983063,
+            "zero_forecast_mse": 1.5190639146195974,
+            "improvement_over_zero_forecast": 0.01886102114963739,
+            "negative_predicted_cost_all": 41,
+            "feature_mean_shift_sd": {
+              "return_1m": -0.0005805270363113754,
+              "return_5m": -0.00017215565329796237,
+              "return_15m": 0.0004249071017991688,
+              "return_60m": 2.991403011898385e-05,
+              "return_120m": 0.0012995990024104434,
+              "volatility_15m_to_60m": -0.0028200228016233056,
+              "range_position_60m": 0.001584009081580749,
+              "range_position_120m": 0.0008342363187180717,
+              "spread_to_volatility": 0.006134525251682874,
+              "quote_activity_15m_to_60m": -0.003618639339894004,
+              "utc_hour_sin": -0.005180231728657005,
+              "utc_hour_cos": 0.006093471980476687,
+              "tokyo": -0.0037905005816388695,
+              "london": -0.005741594908510546,
+              "new_york": -0.0009337386168568678,
+              "log_volatility_pips": -0.0034494778114480765,
+              "return_15m_tokyo": 0.0001051765207501136,
+              "return_15m_london": -0.0003639718650906877,
+              "return_15m_new_york": 0.000892109901155789
+            }
+          },
+          "sessions": {
+            "LONDON": {
+              "selected": 4,
+              "resolved": 4,
+              "means": {
+                "gross": -0.4375,
+                "spread": 0.3875,
+                "fees": 1.925586,
+                "net": -2.7505859999999993,
+                "predicted_net": 2.2371226839214446,
+                "predicted_gross": 2.450119929635472,
+                "predicted_cost": 0.21299724571402773
+              },
+              "net_sum": -11.002343999999999,
+              "win_count": 2,
+              "mean_win": 6.023898,
+              "mean_loss": -11.52507,
+              "direction_counts": {
+                "SHORT": 3,
+                "LONG": 1
+              },
+              "negative_predicted_cost": 1,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 4,
+              "worst_day": "2026-07-02",
+              "worst_day_net": -13.467029999999998,
+              "net_without_worst_day": 2.4646859999999995,
+              "mean_without_worst_day": 1.2323429999999997,
+              "weekly": {
+                "2026-W23": {
+                  "n": 2,
+                  "net_sum": 2.4646859999999995,
+                  "mean_net": 1.2323429999999997
+                },
+                "2026-W27": {
+                  "n": 2,
+                  "net_sum": -13.467029999999998,
+                  "mean_net": -6.733514999999999
+                }
+              }
+            },
+            "LONDON+NEW_YORK": {
+              "selected": 17,
+              "resolved": 17,
+              "means": {
+                "gross": 1.2294117647058822,
+                "spread": 0.4235294117647059,
+                "fees": 1.9406417647058822,
+                "net": -1.1347594117647055,
+                "predicted_net": 4.904766747385488,
+                "predicted_gross": 2.628347849541802,
+                "predicted_cost": -2.276418897843687
+              },
+              "net_sum": -19.290909999999997,
+              "win_count": 9,
+              "mean_win": 9.105082444444445,
+              "mean_loss": -12.654581499999999,
+              "direction_counts": {
+                "LONG": 14,
+                "SHORT": 3
+              },
+              "negative_predicted_cost": 8,
+              "predicted_both_sides_positive": 8,
+              "below_entry_cost_floor": 16,
+              "worst_day": "2026-06-22",
+              "worst_day_net": -38.535978,
+              "net_without_worst_day": 19.245068000000003,
+              "mean_without_worst_day": 1.2028167500000002,
+              "weekly": {
+                "2026-W22": {
+                  "n": 1,
+                  "net_sum": -7.71082,
+                  "mean_net": -7.71082
+                },
+                "2026-W23": {
+                  "n": 2,
+                  "net_sum": 5.6561,
+                  "mean_net": 2.82805
+                },
+                "2026-W26": {
+                  "n": 2,
+                  "net_sum": -37.777878,
+                  "mean_net": -18.888939
+                },
+                "2026-W27": {
+                  "n": 7,
+                  "net_sum": 10.608830000000001,
+                  "mean_net": 1.515547142857143
+                },
+                "2026-W28": {
+                  "n": 1,
+                  "net_sum": -3.747558,
+                  "mean_net": -3.747558
+                },
+                "2026-W29": {
+                  "n": 2,
+                  "net_sum": 19.013830000000002,
+                  "mean_net": 9.506915000000001
+                },
+                "2026-W30": {
+                  "n": 2,
+                  "net_sum": -5.333413999999999,
+                  "mean_net": -2.6667069999999997
+                }
+              }
+            },
+            "NEW_YORK": {
+              "selected": 13,
+              "resolved": 13,
+              "means": {
+                "gross": -0.6961538461538459,
+                "spread": 0.41153846153846146,
+                "fees": 1.9304718461538461,
+                "net": -3.0381641538461537,
+                "predicted_net": 2.1975162262685433,
+                "predicted_gross": 3.1671392439233443,
+                "predicted_cost": 0.9696230176548017
+              },
+              "net_sum": -39.496134,
+              "win_count": 6,
+              "mean_win": 6.9632890000000005,
+              "mean_loss": -11.610838285714285,
+              "direction_counts": {
+                "LONG": 11,
+                "SHORT": 2
+              },
+              "negative_predicted_cost": 1,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 10,
+              "worst_day": "2026-06-11",
+              "worst_day_net": -13.959808,
+              "net_without_worst_day": -25.536326,
+              "mean_without_worst_day": -2.5536325999999994,
+              "weekly": {
+                "2026-W22": {
+                  "n": 1,
+                  "net_sum": -4.010502,
+                  "mean_net": -4.010502
+                },
+                "2026-W24": {
+                  "n": 3,
+                  "net_sum": -13.959808,
+                  "mean_net": -4.653269333333333
+                },
+                "2026-W25": {
+                  "n": 3,
+                  "net_sum": -22.596936,
+                  "mean_net": -7.532312
+                },
+                "2026-W26": {
+                  "n": 2,
+                  "net_sum": 22.824156000000002,
+                  "mean_net": 11.412078000000001
+                },
+                "2026-W27": {
+                  "n": 2,
+                  "net_sum": -8.279762,
+                  "mean_net": -4.139881
+                },
+                "2026-W28": {
+                  "n": 2,
+                  "net_sum": -13.473282,
+                  "mean_net": -6.736641
+                }
+              }
+            },
+            "OFF_SESSION": {
+              "selected": 1,
+              "resolved": 1,
+              "means": {
+                "gross": -5.35,
+                "spread": 0.65,
+                "fees": 1.93689,
+                "net": -7.93689,
+                "predicted_net": 5.693142099865828,
+                "predicted_gross": 4.632023523635105,
+                "predicted_cost": -1.0611185762307234
+              },
+              "net_sum": -7.93689,
+              "win_count": 0,
+              "mean_win": null,
+              "mean_loss": -7.93689,
+              "direction_counts": {
+                "SHORT": 1
+              },
+              "negative_predicted_cost": 1,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 1,
+              "worst_day": "2026-06-18",
+              "worst_day_net": -7.93689,
+              "net_without_worst_day": 0,
+              "mean_without_worst_day": null,
+              "weekly": {
+                "2026-W25": {
+                  "n": 1,
+                  "net_sum": -7.93689,
+                  "mean_net": -7.93689
+                }
+              }
+            },
+            "TOKYO": {
+              "selected": 9,
+              "resolved": 9,
+              "means": {
+                "gross": 4.272222222222222,
+                "spread": 0.44999999999999996,
+                "fees": 1.9389093333333334,
+                "net": 1.8833128888888904,
+                "predicted_net": 1.9302134235917663,
+                "predicted_gross": 2.5270437158509007,
+                "predicted_cost": 0.5968302922591336
+              },
+              "net_sum": 16.949816000000002,
+              "win_count": 4,
+              "mean_win": 14.258181,
+              "mean_loss": -8.0165816,
+              "direction_counts": {
+                "SHORT": 8,
+                "LONG": 1
+              },
+              "negative_predicted_cost": 3,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 8,
+              "worst_day": "2026-06-19",
+              "worst_day_net": -15.767816,
+              "net_without_worst_day": 32.717632,
+              "mean_without_worst_day": 4.673947428571429,
+              "weekly": {
+                "2026-W25": {
+                  "n": 2,
+                  "net_sum": -15.767816,
+                  "mean_net": -7.883908
+                },
+                "2026-W27": {
+                  "n": 2,
+                  "net_sum": -12.580464,
+                  "mean_net": -6.290232
+                },
+                "2026-W28": {
+                  "n": 5,
+                  "net_sum": 45.298096,
+                  "mean_net": 9.0596192
+                }
+              }
+            },
+            "TOKYO+LONDON": {
+              "selected": 15,
+              "resolved": 15,
+              "means": {
+                "gross": 2.2099999999999995,
+                "spread": 0.4766666666666666,
+                "fees": 1.9418431999999999,
+                "net": -0.20850986666666646,
+                "predicted_net": 3.0683867474192748,
+                "predicted_gross": 2.6518347688258586,
+                "predicted_cost": -0.4165519785934166
+              },
+              "net_sum": -3.1276480000000006,
+              "win_count": 5,
+              "mean_win": 12.5992316,
+              "mean_loss": -6.612380599999999,
+              "direction_counts": {
+                "SHORT": 15
+              },
+              "negative_predicted_cost": 4,
+              "predicted_both_sides_positive": 3,
+              "below_entry_cost_floor": 14,
+              "worst_day": "2026-07-06",
+              "worst_day_net": -19.23899,
+              "net_without_worst_day": 16.111341999999997,
+              "mean_without_worst_day": 1.3426118333333337,
+              "weekly": {
+                "2026-W26": {
+                  "n": 1,
+                  "net_sum": 4.061856,
+                  "mean_net": 4.061856
+                },
+                "2026-W27": {
+                  "n": 4,
+                  "net_sum": 30.766924,
+                  "mean_net": 7.691731
+                },
+                "2026-W28": {
+                  "n": 6,
+                  "net_sum": -31.961918,
+                  "mean_net": -5.326986333333333
+                },
+                "2026-W29": {
+                  "n": 3,
+                  "net_sum": 7.762192,
+                  "mean_net": 2.587397333333333
+                },
+                "2026-W30": {
+                  "n": 1,
+                  "net_sum": -13.756702,
+                  "mean_net": -13.756702
+                }
+              }
+            }
+          },
+          "directions": {
+            "LONG": {
+              "selected": 27,
+              "resolved": 27,
+              "means": {
+                "gross": -0.222222222222222,
+                "spread": 0.4222222222222222,
+                "fees": 1.9343977777777779,
+                "net": -2.5788422222222227,
+                "predicted_net": 4.333945320878257,
+                "predicted_gross": 3.131872186630756,
+                "predicted_cost": -1.2020731342475013
+              },
+              "net_sum": -69.62874,
+              "win_count": 12,
+              "mean_win": 9.762536500000001,
+              "mean_loss": -12.4519452,
+              "direction_counts": {
+                "LONG": 27
+              },
+              "negative_predicted_cost": 10,
+              "predicted_both_sides_positive": 8,
+              "below_entry_cost_floor": 23,
+              "worst_day": "2026-07-10",
+              "worst_day_net": -17.010748,
+              "net_without_worst_day": -52.617991999999994,
+              "mean_without_worst_day": -2.192416333333333,
+              "weekly": {
+                "2026-W22": {
+                  "n": 2,
+                  "net_sum": -11.721322,
+                  "mean_net": -5.860661
+                },
+                "2026-W23": {
+                  "n": 1,
+                  "net_sum": 2.978062,
+                  "mean_net": 2.978062
+                },
+                "2026-W24": {
+                  "n": 3,
+                  "net_sum": -13.959808,
+                  "mean_net": -4.653269333333333
+                },
+                "2026-W25": {
+                  "n": 1,
+                  "net_sum": -12.42423,
+                  "mean_net": -12.42423
+                },
+                "2026-W26": {
+                  "n": 4,
+                  "net_sum": -14.953721999999999,
+                  "mean_net": -3.7384304999999998
+                },
+                "2026-W27": {
+                  "n": 10,
+                  "net_sum": -17.803244,
+                  "mean_net": -1.7803243999999996
+                },
+                "2026-W28": {
+                  "n": 4,
+                  "net_sum": -20.758306,
+                  "mean_net": -5.189576499999999
+                },
+                "2026-W29": {
+                  "n": 2,
+                  "net_sum": 19.013830000000002,
+                  "mean_net": 9.506915000000001
+                }
+              }
+            },
+            "SHORT": {
+              "selected": 32,
+              "resolved": 32,
+              "means": {
+                "gross": 2.5734375,
+                "spread": 0.4546875,
+                "fees": 1.9398553125000002,
+                "net": 0.17889468750000048,
+                "predicted_net": 2.2803617763280646,
+                "predicted_gross": 2.4452372747314586,
+                "predicted_cost": 0.16487549840339405
+              },
+              "net_sum": 5.724630000000001,
+              "win_count": 14,
+              "mean_win": 9.903694,
+              "mean_loss": -7.384838111111112,
+              "direction_counts": {
+                "SHORT": 32
+              },
+              "negative_predicted_cost": 8,
+              "predicted_both_sides_positive": 3,
+              "below_entry_cost_floor": 30,
+              "worst_day": "2026-07-03",
+              "worst_day_net": -24.193402,
+              "net_without_worst_day": 29.918032,
+              "mean_without_worst_day": 1.0316562758620695,
+              "weekly": {
+                "2026-W23": {
+                  "n": 3,
+                  "net_sum": 5.142723999999999,
+                  "mean_net": 1.714241333333333
+                },
+                "2026-W25": {
+                  "n": 5,
+                  "net_sum": -33.877412,
+                  "mean_net": -6.775482400000001
+                },
+                "2026-W26": {
+                  "n": 1,
+                  "net_sum": 4.061856,
+                  "mean_net": 4.061856
+                },
+                "2026-W27": {
+                  "n": 7,
+                  "net_sum": 24.851742,
+                  "mean_net": 3.550248857142857
+                },
+                "2026-W28": {
+                  "n": 10,
+                  "net_sum": 16.873644000000002,
+                  "mean_net": 1.6873644000000012
+                },
+                "2026-W29": {
+                  "n": 3,
+                  "net_sum": 7.762192,
+                  "mean_net": 2.587397333333333
+                },
+                "2026-W30": {
+                  "n": 3,
+                  "net_sum": -19.090116000000002,
+                  "mean_net": -6.363371999999999
+                }
+              }
+            }
+          },
+          "prediction_tertiles_posthoc": [
+            {
+              "selected": 20,
+              "resolved": 20,
+              "means": {
+                "gross": 0.24750000000000022,
+                "spread": 0.4074999999999999,
+                "fees": 1.9413044999999998,
+                "net": -2.1013045000000004,
+                "predicted_net": 0.3488064272712955,
+                "predicted_gross": 1.9230456963668388,
+                "predicted_cost": 1.5742392690955431
+              },
+              "net_sum": -42.026089999999996,
+              "win_count": 9,
+              "mean_win": 4.246244888888889,
+              "mean_loss": -7.294754,
+              "direction_counts": {
+                "LONG": 7,
+                "SHORT": 13
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 17,
+              "worst_day": "2026-06-18",
+              "worst_day_net": -13.836968,
+              "net_without_worst_day": -28.189121999999998,
+              "mean_without_worst_day": -1.483638,
+              "weekly": {
+                "2026-W27": {
+                  "n": 4,
+                  "net_sum": -9.163238,
+                  "mean_net": -2.2908095
+                },
+                "2026-W28": {
+                  "n": 7,
+                  "net_sum": 2.391916000000001,
+                  "mean_net": 0.34170228571428574
+                },
+                "2026-W23": {
+                  "n": 1,
+                  "net_sum": 2.678038,
+                  "mean_net": 2.678038
+                },
+                "2026-W26": {
+                  "n": 2,
+                  "net_sum": 4.8199559999999995,
+                  "mean_net": 2.4099779999999997
+                },
+                "2026-W22": {
+                  "n": 1,
+                  "net_sum": -7.71082,
+                  "mean_net": -7.71082
+                },
+                "2026-W25": {
+                  "n": 2,
+                  "net_sum": -26.261198,
+                  "mean_net": -13.130599
+                },
+                "2026-W29": {
+                  "n": 1,
+                  "net_sum": -3.44733,
+                  "mean_net": -3.44733
+                },
+                "2026-W30": {
+                  "n": 2,
+                  "net_sum": -5.333413999999999,
+                  "mean_net": -2.6667069999999997
+                }
+              }
+            },
+            {
+              "selected": 20,
+              "resolved": 20,
+              "means": {
+                "gross": -0.47000000000000003,
+                "spread": 0.47000000000000003,
+                "fees": 1.9353624,
+                "net": -2.8753624,
+                "predicted_net": 1.488099859505178,
+                "predicted_gross": 2.617708785188208,
+                "predicted_cost": 1.1296089256830302
+              },
+              "net_sum": -57.507248,
+              "win_count": 6,
+              "mean_win": 11.533943666666667,
+              "mean_loss": -9.050779285714286,
+              "direction_counts": {
+                "SHORT": 13,
+                "LONG": 7
+              },
+              "negative_predicted_cost": 2,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 17,
+              "worst_day": "2026-06-19",
+              "worst_day_net": -15.767816,
+              "net_without_worst_day": -41.739432,
+              "mean_without_worst_day": -2.3188573333333333,
+              "weekly": {
+                "2026-W28": {
+                  "n": 6,
+                  "net_sum": -15.239135999999997,
+                  "mean_net": -2.539855999999999
+                },
+                "2026-W23": {
+                  "n": 2,
+                  "net_sum": 2.4646859999999995,
+                  "mean_net": 1.2323429999999997
+                },
+                "2026-W29": {
+                  "n": 2,
+                  "net_sum": 11.209522,
+                  "mean_net": 5.604761
+                },
+                "2026-W27": {
+                  "n": 2,
+                  "net_sum": -20.183410000000002,
+                  "mean_net": -10.091705000000001
+                },
+                "2026-W26": {
+                  "n": 1,
+                  "net_sum": 4.061154,
+                  "mean_net": 4.061154
+                },
+                "2026-W25": {
+                  "n": 3,
+                  "net_sum": -12.103554,
+                  "mean_net": -4.034517999999999
+                },
+                "2026-W30": {
+                  "n": 1,
+                  "net_sum": -13.756702,
+                  "mean_net": -13.756702
+                },
+                "2026-W24": {
+                  "n": 3,
+                  "net_sum": -13.959808,
+                  "mean_net": -4.653269333333334
+                }
+              }
+            },
+            {
+              "selected": 19,
+              "resolved": 19,
+              "means": {
+                "gross": 4.252631578947369,
+                "spread": 0.44210526315789467,
+                "fees": 1.9353037894736842,
+                "net": 1.87522252631579,
+                "predicted_net": 8.065788145825344,
+                "predicted_gross": 3.789108010491377,
+                "predicted_cost": -4.276680135333968
+              },
+              "net_sum": 35.629228000000005,
+              "win_count": 11,
+              "mean_win": 13.489298909090907,
+              "mean_loss": -14.0941325,
+              "direction_counts": {
+                "LONG": 13,
+                "SHORT": 6
+              },
+              "negative_predicted_cost": 16,
+              "predicted_both_sides_positive": 11,
+              "below_entry_cost_floor": 19,
+              "worst_day": "2026-06-22",
+              "worst_day_net": -19.772976,
+              "net_without_worst_day": 55.402204000000005,
+              "mean_without_worst_day": 3.2589531764705884,
+              "weekly": {
+                "2026-W28": {
+                  "n": 1,
+                  "net_sum": 8.962558,
+                  "mean_net": 8.962558
+                },
+                "2026-W22": {
+                  "n": 1,
+                  "net_sum": -4.010502,
+                  "mean_net": -4.010502
+                },
+                "2026-W27": {
+                  "n": 11,
+                  "net_sum": 36.395146000000004,
+                  "mean_net": 3.308649636363637
+                },
+                "2026-W23": {
+                  "n": 1,
+                  "net_sum": 2.978062,
+                  "mean_net": 2.978062
+                },
+                "2026-W25": {
+                  "n": 1,
+                  "net_sum": -7.93689,
+                  "mean_net": -7.93689
+                },
+                "2026-W26": {
+                  "n": 2,
+                  "net_sum": -19.772976,
+                  "mean_net": -9.886488
+                },
+                "2026-W29": {
+                  "n": 2,
+                  "net_sum": 19.013830000000002,
+                  "mean_net": 9.506915000000001
+                }
+              }
+            }
+          ]
+        },
+        "selection": {
+          "selected": 91,
+          "resolved": 91,
+          "means": {
+            "gross": -0.8137362637362651,
+            "spread": 0.4928571428571429,
+            "fees": 1.9049031428571428,
+            "net": -3.21149654945055,
+            "predicted_net": 8.813015478790115,
+            "predicted_gross": 3.838598393273633,
+            "predicted_cost": -4.974417085516483
+          },
+          "net_sum": -292.24618599999997,
+          "win_count": 39,
+          "mean_win": 18.301493076923073,
+          "mean_loss": -19.34623876923077,
+          "direction_counts": {
+            "LONG": 46,
+            "SHORT": 45
+          },
+          "negative_predicted_cost": 40,
+          "predicted_both_sides_positive": 23,
+          "below_entry_cost_floor": 80,
+          "worst_day": "2026-07-30",
+          "worst_day_net": -272.317382,
+          "net_without_worst_day": -19.928803999999996,
+          "mean_without_worst_day": -0.2522633417721519,
+          "weekly": {
+            "2026-W31": {
+              "n": 39,
+              "net_sum": -231.861788,
+              "mean_net": -5.945174051282051
+            },
+            "2026-W32": {
+              "n": 43,
+              "net_sum": -98.81492999999999,
+              "mean_net": -2.2980216279069765
+            },
+            "2026-W33": {
+              "n": 9,
+              "net_sum": 38.430532,
+              "mean_net": 4.270059111111111
+            }
+          },
+          "forecast_quality_all_eligible": {
+            "n": 763,
+            "normalized_gross_correlation": -0.07833906841195128,
+            "normalized_gross_mse": 3.2670874457491847,
+            "zero_forecast_mse": 3.1937832055480726,
+            "improvement_over_zero_forecast": -0.0229521653422724,
+            "negative_predicted_cost_all": 110,
+            "feature_mean_shift_sd": {
+              "return_1m": 0.01008248481562189,
+              "return_5m": -0.03799518804950276,
+              "return_15m": -0.031845581752784666,
+              "return_60m": -0.0023298137346795303,
+              "return_120m": -0.012682632013309672,
+              "volatility_15m_to_60m": -0.04276923857530381,
+              "range_position_60m": 0.0605680414878541,
+              "range_position_120m": 0.006520020023406768,
+              "spread_to_volatility": -0.39957744927367744,
+              "quote_activity_15m_to_60m": -0.03881391072873718,
+              "utc_hour_sin": -0.028359604067790575,
+              "utc_hour_cos": 0.03274877247711904,
+              "tokyo": -0.004652827458575592,
+              "london": -0.05003505675998474,
+              "new_york": 0.00045924864586315326,
+              "log_volatility_pips": 0.9165371037858566,
+              "return_15m_tokyo": 0.042112739349113075,
+              "return_15m_london": -0.0729214145497131,
+              "return_15m_new_york": -0.059571140393195665
+            }
+          },
+          "sessions": {
+            "LONDON": {
+              "selected": 8,
+              "resolved": 8,
+              "means": {
+                "gross": 12.80625,
+                "spread": 0.44375,
+                "fees": 1.9070489999999998,
+                "net": 10.455450999999998,
+                "predicted_net": 10.011908769884155,
+                "predicted_gross": 3.286362156792297,
+                "predicted_cost": -6.725546613091858
+              },
+              "net_sum": 83.643608,
+              "win_count": 4,
+              "mean_win": 39.245031499999996,
+              "mean_loss": -18.334129499999996,
+              "direction_counts": {
+                "LONG": 2,
+                "SHORT": 6
+              },
+              "negative_predicted_cost": 3,
+              "predicted_both_sides_positive": 3,
+              "below_entry_cost_floor": 8,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -27.752826,
+              "net_without_worst_day": 111.396434,
+              "mean_without_worst_day": 15.913776285714288,
+              "weekly": {
+                "2026-W31": {
+                  "n": 4,
+                  "net_sum": 70.20179,
+                  "mean_net": 17.5504475
+                },
+                "2026-W32": {
+                  "n": 3,
+                  "net_sum": 3.651689999999999,
+                  "mean_net": 1.2172299999999996
+                },
+                "2026-W33": {
+                  "n": 1,
+                  "net_sum": 9.790128,
+                  "mean_net": 9.790128
+                }
+              }
+            },
+            "LONDON+NEW_YORK": {
+              "selected": 29,
+              "resolved": 29,
+              "means": {
+                "gross": -6.66896551724138,
+                "spread": 0.4724137931034483,
+                "fees": 1.9044577241379312,
+                "net": -9.045837034482759,
+                "predicted_net": 9.519232142808669,
+                "predicted_gross": 3.5948451350401944,
+                "predicted_cost": -5.924387007768473
+              },
+              "net_sum": -262.329274,
+              "win_count": 14,
+              "mean_win": 13.77749914285714,
+              "mean_loss": -30.347617466666666,
+              "direction_counts": {
+                "LONG": 26,
+                "SHORT": 3
+              },
+              "negative_predicted_cost": 13,
+              "predicted_both_sides_positive": 8,
+              "below_entry_cost_floor": 24,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -238.995082,
+              "net_without_worst_day": -23.334192,
+              "mean_without_worst_day": -0.9722579999999997,
+              "weekly": {
+                "2026-W31": {
+                  "n": 8,
+                  "net_sum": -263.64315999999997,
+                  "mean_net": -32.955394999999996
+                },
+                "2026-W32": {
+                  "n": 14,
+                  "net_sum": -38.025998,
+                  "mean_net": -2.716142714285715
+                },
+                "2026-W33": {
+                  "n": 7,
+                  "net_sum": 39.339884,
+                  "mean_net": 5.6199834285714285
+                }
+              }
+            },
+            "NEW_YORK": {
+              "selected": 21,
+              "resolved": 21,
+              "means": {
+                "gross": 3.4976190476190485,
+                "spread": 0.43571428571428555,
+                "fees": 1.910508285714286,
+                "net": 1.1513964761904762,
+                "predicted_net": 11.559960261308523,
+                "predicted_gross": 3.380574629763739,
+                "predicted_cost": -8.17938563154478
+              },
+              "net_sum": 24.179326,
+              "win_count": 12,
+              "mean_win": 10.618999,
+              "mean_loss": -11.472073555555555,
+              "direction_counts": {
+                "LONG": 16,
+                "SHORT": 5
+              },
+              "negative_predicted_cost": 13,
+              "predicted_both_sides_positive": 9,
+              "below_entry_cost_floor": 20,
+              "worst_day": "2026-07-31",
+              "worst_day_net": -16.452752,
+              "net_without_worst_day": 40.632078,
+              "mean_without_worst_day": 2.7088051999999996,
+              "weekly": {
+                "2026-W31": {
+                  "n": 14,
+                  "net_sum": -13.893644,
+                  "mean_net": -0.9924031428571428
+                },
+                "2026-W32": {
+                  "n": 7,
+                  "net_sum": 38.07297,
+                  "mean_net": 5.438995714285714
+                }
+              }
+            },
+            "OFF_SESSION": {
+              "selected": 3,
+              "resolved": 3,
+              "means": {
+                "gross": 22.83333333333334,
+                "spread": 1.3666666666666665,
+                "fees": 1.8976199999999999,
+                "net": 19.56904666666667,
+                "predicted_net": 7.050755639876371,
+                "predicted_gross": 5.854062119207005,
+                "predicted_cost": -1.1966935206693643
+              },
+              "net_sum": 58.70714,
+              "win_count": 1,
+              "mean_win": 86.108176,
+              "mean_loss": -13.700517999999999,
+              "direction_counts": {
+                "SHORT": 3
+              },
+              "negative_predicted_cost": 1,
+              "predicted_both_sides_positive": 1,
+              "below_entry_cost_floor": 1,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -17.314534,
+              "net_without_worst_day": 76.021674,
+              "mean_without_worst_day": 38.010837,
+              "weekly": {
+                "2026-W31": {
+                  "n": 2,
+                  "net_sum": 68.793642,
+                  "mean_net": 34.396821
+                },
+                "2026-W32": {
+                  "n": 1,
+                  "net_sum": -10.086502,
+                  "mean_net": -10.086502
+                }
+              }
+            },
+            "TOKYO": {
+              "selected": 22,
+              "resolved": 22,
+              "means": {
+                "gross": -4.550000000000001,
+                "spread": 0.5272727272727272,
+                "fees": 1.9014452727272726,
+                "net": -6.978718,
+                "predicted_net": 7.283148037984435,
+                "predicted_gross": 4.861768342968395,
+                "predicted_cost": -2.421379695016039
+              },
+              "net_sum": -153.53179599999999,
+              "win_count": 6,
+              "mean_win": 20.562095666666668,
+              "mean_loss": -17.306523125,
+              "direction_counts": {
+                "LONG": 2,
+                "SHORT": 20
+              },
+              "negative_predicted_cost": 7,
+              "predicted_both_sides_positive": 2,
+              "below_entry_cost_floor": 19,
+              "worst_day": "2026-07-31",
+              "worst_day_net": -72.783992,
+              "net_without_worst_day": -80.74780399999999,
+              "mean_without_worst_day": -5.383186933333332,
+              "weekly": {
+                "2026-W31": {
+                  "n": 8,
+                  "net_sum": -79.444612,
+                  "mean_net": -9.9305765
+                },
+                "2026-W32": {
+                  "n": 13,
+                  "net_sum": -63.38770399999999,
+                  "mean_net": -4.875977230769229
+                },
+                "2026-W33": {
+                  "n": 1,
+                  "net_sum": -10.69948,
+                  "mean_net": -10.69948
+                }
+              }
+            },
+            "TOKYO+LONDON": {
+              "selected": 8,
+              "resolved": 8,
+              "means": {
+                "gross": -3.11875,
+                "spread": 0.34375,
+                "fees": 1.90189875,
+                "net": -5.364398750000001,
+                "predicted_net": 2.711339628326273,
+                "predicted_gross": 2.907236311179034,
+                "predicted_cost": 0.19589668285276074
+              },
+              "net_sum": -42.91519,
+              "win_count": 2,
+              "mean_win": 13.492189,
+              "mean_loss": -11.649927999999997,
+              "direction_counts": {
+                "SHORT": 8
+              },
+              "negative_predicted_cost": 3,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 8,
+              "worst_day": "2026-08-03",
+              "worst_day_net": -34.362288,
+              "net_without_worst_day": -8.552902000000001,
+              "mean_without_worst_day": -1.4254836666666677,
+              "weekly": {
+                "2026-W31": {
+                  "n": 3,
+                  "net_sum": -13.875804000000002,
+                  "mean_net": -4.625268000000002
+                },
+                "2026-W32": {
+                  "n": 5,
+                  "net_sum": -29.039386,
+                  "mean_net": -5.807877200000001
+                }
+              }
+            }
+          },
+          "directions": {
+            "LONG": {
+              "selected": 46,
+              "resolved": 46,
+              "means": {
+                "gross": -2.2836956521739147,
+                "spread": 0.47065217391304354,
+                "fees": 1.9099565217391306,
+                "net": -4.664304347826087,
+                "predicted_net": 10.070885034996152,
+                "predicted_gross": 3.76478161436253,
+                "predicted_cost": -6.306103420633623
+              },
+              "net_sum": -214.558,
+              "win_count": 25,
+              "mean_win": 12.3351132,
+              "mean_loss": -24.901706190476187,
+              "direction_counts": {
+                "LONG": 46
+              },
+              "negative_predicted_cost": 24,
+              "predicted_both_sides_positive": 14,
+              "below_entry_cost_floor": 39,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -244.09629999999999,
+              "net_without_worst_day": 29.538300000000003,
+              "mean_without_worst_day": 0.8205083333333332,
+              "weekly": {
+                "2026-W31": {
+                  "n": 21,
+                  "net_sum": -264.715144,
+                  "mean_net": -12.605483047619048
+                },
+                "2026-W32": {
+                  "n": 17,
+                  "net_sum": 1.0271320000000015,
+                  "mean_net": 0.06041952941176512
+                },
+                "2026-W33": {
+                  "n": 8,
+                  "net_sum": 49.130012,
+                  "mean_net": 6.1412515
+                }
+              }
+            },
+            "SHORT": {
+              "selected": 45,
+              "resolved": 45,
+              "means": {
+                "gross": 0.6888888888888893,
+                "spread": 0.5155555555555555,
+                "fees": 1.8997374666666667,
+                "net": -1.7264041333333324,
+                "predicted_net": 7.527193265779497,
+                "predicted_gross": 3.9140555450494245,
+                "predicted_cost": -3.613137720730071
+              },
+              "net_sum": -77.688186,
+              "win_count": 14,
+              "mean_win": 28.955742857142855,
+              "mean_loss": -15.582857612903224,
+              "direction_counts": {
+                "SHORT": 45
+              },
+              "negative_predicted_cost": 16,
+              "predicted_both_sides_positive": 9,
+              "below_entry_cost_floor": 41,
+              "worst_day": "2026-08-03",
+              "worst_day_net": -83.51633199999999,
+              "net_without_worst_day": 5.828145999999996,
+              "mean_without_worst_day": 0.1942715333333334,
+              "weekly": {
+                "2026-W31": {
+                  "n": 18,
+                  "net_sum": 32.85335599999999,
+                  "mean_net": 1.825186444444444
+                },
+                "2026-W32": {
+                  "n": 26,
+                  "net_sum": -99.84206199999998,
+                  "mean_net": -3.8400793076923065
+                },
+                "2026-W33": {
+                  "n": 1,
+                  "net_sum": -10.69948,
+                  "mean_net": -10.69948
+                }
+              }
+            }
+          },
+          "prediction_tertiles_posthoc": [
+            {
+              "selected": 31,
+              "resolved": 31,
+              "means": {
+                "gross": -8.730645161290324,
+                "spread": 0.43064516129032254,
+                "fees": 1.903003548387097,
+                "net": -11.064293870967742,
+                "predicted_net": 0.41675367127195606,
+                "predicted_gross": 2.2178318374569472,
+                "predicted_cost": 1.801078166184991
+              },
+              "net_sum": -342.99311,
+              "win_count": 13,
+              "mean_win": 10.345363538461537,
+              "mean_loss": -26.526824222222217,
+              "direction_counts": {
+                "SHORT": 18,
+                "LONG": 13
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 22,
+              "worst_day": "2026-07-30",
+              "worst_day_net": -309.3861,
+              "net_without_worst_day": -33.607009999999995,
+              "mean_without_worst_day": -1.2002503571428567,
+              "weekly": {
+                "2026-W32": {
+                  "n": 19,
+                  "net_sum": -28.087781999999997,
+                  "mean_net": -1.478304315789473
+                },
+                "2026-W33": {
+                  "n": 4,
+                  "net_sum": 4.971468,
+                  "mean_net": 1.242867
+                },
+                "2026-W31": {
+                  "n": 8,
+                  "net_sum": -319.87679599999996,
+                  "mean_net": -39.984599499999995
+                }
+              }
+            },
+            {
+              "selected": 30,
+              "resolved": 30,
+              "means": {
+                "gross": 2.930000000000001,
+                "spread": 0.45000000000000007,
+                "fees": 1.9031074,
+                "net": 0.5768926000000003,
+                "predicted_net": 2.649675937071037,
+                "predicted_gross": 2.9310063859600946,
+                "predicted_cost": 0.281330448889057
+              },
+              "net_sum": 17.306777999999994,
+              "win_count": 12,
+              "mean_win": 19.23003583333333,
+              "mean_loss": -11.858536222222224,
+              "direction_counts": {
+                "LONG": 18,
+                "SHORT": 12
+              },
+              "negative_predicted_cost": 12,
+              "predicted_both_sides_positive": 4,
+              "below_entry_cost_floor": 28,
+              "worst_day": "2026-08-04",
+              "worst_day_net": -52.05393,
+              "net_without_worst_day": 69.36070799999999,
+              "mean_without_worst_day": 2.7744283199999984,
+              "weekly": {
+                "2026-W33": {
+                  "n": 5,
+                  "net_sum": 33.459064,
+                  "mean_net": 6.691812799999999
+                },
+                "2026-W31": {
+                  "n": 9,
+                  "net_sum": 36.70959399999999,
+                  "mean_net": 4.078843777777777
+                },
+                "2026-W32": {
+                  "n": 16,
+                  "net_sum": -52.86188,
+                  "mean_net": -3.3038675
+                }
+              }
+            },
+            {
+              "selected": 30,
+              "resolved": 30,
+              "means": {
+                "gross": 3.623333333333334,
+                "spread": 0.5999999999999999,
+                "fees": 1.9086618000000002,
+                "net": 1.1146715333333328,
+                "predicted_net": 23.652492221611286,
+                "predicted_gross": 6.420982508264412,
+                "predicted_cost": -17.231509713346878
+              },
+              "net_sum": 33.440146000000006,
+              "win_count": 14,
+              "mean_win": 24.89343385714286,
+              "mean_loss": -19.6917455,
+              "direction_counts": {
+                "SHORT": 15,
+                "LONG": 15
+              },
+              "negative_predicted_cost": 28,
+              "predicted_both_sides_positive": 19,
+              "below_entry_cost_floor": 30,
+              "worst_day": "2026-08-03",
+              "worst_day_net": -45.985274,
+              "net_without_worst_day": 79.42542,
+              "mean_without_worst_day": 3.3093925,
+              "weekly": {
+                "2026-W32": {
+                  "n": 8,
+                  "net_sum": -17.865267999999993,
+                  "mean_net": -2.2331585
+                },
+                "2026-W31": {
+                  "n": 22,
+                  "net_sum": 51.305414,
+                  "mean_net": 2.3320642727272727
+                }
+              }
+            }
+          ]
+        },
+        "later": {
+          "selected": 55,
+          "resolved": 55,
+          "means": {
+            "gross": 0.3672727272727276,
+            "spread": 0.4036363636363636,
+            "fees": 1.887578836363636,
+            "net": -1.9239424727272736,
+            "predicted_net": 4.559531378222762,
+            "predicted_gross": 2.5719841169448103,
+            "predicted_cost": -1.987547261277953
+          },
+          "net_sum": -105.81683600000001,
+          "win_count": 28,
+          "mean_win": 10.543110142857143,
+          "mean_loss": -14.852737777777778,
+          "direction_counts": {
+            "LONG": 30,
+            "SHORT": 25
+          },
+          "negative_predicted_cost": 28,
+          "predicted_both_sides_positive": 18,
+          "below_entry_cost_floor": 45,
+          "worst_day": "2026-09-02",
+          "worst_day_net": -67.867574,
+          "net_without_worst_day": -37.949262000000004,
+          "mean_without_worst_day": -0.7906096250000001,
+          "weekly": {
+            "2026-W34": {
+              "n": 8,
+              "net_sum": -46.107288000000004,
+              "mean_net": -5.7634110000000005
+            },
+            "2026-W35": {
+              "n": 5,
+              "net_sum": 5.2335340000000015,
+              "mean_net": 1.0467068000000002
+            },
+            "2026-W36": {
+              "n": 42,
+              "net_sum": -64.943082,
+              "mean_net": -1.5462638571428575
+            }
+          },
+          "forecast_quality_all_eligible": {
+            "n": 874,
+            "normalized_gross_correlation": 0.018017575258470326,
+            "normalized_gross_mse": 1.4863917532744986,
+            "zero_forecast_mse": 1.468991791870717,
+            "improvement_over_zero_forecast": -0.0118448322857021,
+            "negative_predicted_cost_all": 77,
+            "feature_mean_shift_sd": {
+              "return_1m": -0.013195959813949625,
+              "return_5m": -0.028023308767589423,
+              "return_15m": -0.04167826902397583,
+              "return_60m": -0.11511183446046479,
+              "return_120m": -0.11825665013146987,
+              "volatility_15m_to_60m": -0.006228235341959755,
+              "range_position_60m": -0.055180259459682,
+              "range_position_120m": -0.13648650374915935,
+              "spread_to_volatility": -0.38118313448879737,
+              "quote_activity_15m_to_60m": -0.060484725812854336,
+              "utc_hour_sin": 0.03367199325230727,
+              "utc_hour_cos": 0.08869512336356052,
+              "tokyo": 0.05973191283896043,
+              "london": -0.07512334988269742,
+              "new_york": -0.04836434865425366,
+              "log_volatility_pips": 0.6180410796193515,
+              "return_15m_tokyo": -0.009433139145022477,
+              "return_15m_london": -0.09342078149966479,
+              "return_15m_new_york": -0.027335624002342452
+            }
+          },
+          "sessions": {
+            "LONDON": {
+              "selected": 5,
+              "resolved": 5,
+              "means": {
+                "gross": 10.67,
+                "spread": 0.4699999999999999,
+                "fees": 1.881252,
+                "net": 8.318748,
+                "predicted_net": 4.036962676573251,
+                "predicted_gross": 1.1827632331716058,
+                "predicted_cost": -2.8541994434016447
+              },
+              "net_sum": 41.59374,
+              "win_count": 3,
+              "mean_win": 25.223347999999998,
+              "mean_loss": -17.038152,
+              "direction_counts": {
+                "LONG": 2,
+                "SHORT": 3
+              },
+              "negative_predicted_cost": 3,
+              "predicted_both_sides_positive": 3,
+              "below_entry_cost_floor": 4,
+              "worst_day": "2026-08-21",
+              "worst_day_net": -17.501082,
+              "net_without_worst_day": 59.094822,
+              "mean_without_worst_day": 14.773705499999998,
+              "weekly": {
+                "2026-W34": {
+                  "n": 1,
+                  "net_sum": -17.501082,
+                  "mean_net": -17.501082
+                },
+                "2026-W36": {
+                  "n": 4,
+                  "net_sum": 59.094822,
+                  "mean_net": 14.773705499999998
+                }
+              }
+            },
+            "LONDON+NEW_YORK": {
+              "selected": 20,
+              "resolved": 20,
+              "means": {
+                "gross": -4.407500000000001,
+                "spread": 0.4425,
+                "fees": 1.8884331000000003,
+                "net": -6.7384331,
+                "predicted_net": 8.31170568757313,
+                "predicted_gross": 3.2518914656557256,
+                "predicted_cost": -5.059814221917406
+              },
+              "net_sum": -134.768662,
+              "win_count": 9,
+              "mean_win": 7.398882222222222,
+              "mean_loss": -18.305327454545456,
+              "direction_counts": {
+                "LONG": 17,
+                "SHORT": 3
+              },
+              "negative_predicted_cost": 13,
+              "predicted_both_sides_positive": 9,
+              "below_entry_cost_floor": 16,
+              "worst_day": "2026-09-03",
+              "worst_day_net": -79.537122,
+              "net_without_worst_day": -55.23154,
+              "mean_without_worst_day": -3.6821026666666676,
+              "weekly": {
+                "2026-W34": {
+                  "n": 3,
+                  "net_sum": -26.899688,
+                  "mean_net": -8.966562666666666
+                },
+                "2026-W35": {
+                  "n": 3,
+                  "net_sum": 5.864066,
+                  "mean_net": 1.9546886666666667
+                },
+                "2026-W36": {
+                  "n": 14,
+                  "net_sum": -113.73304,
+                  "mean_net": -8.123788571428571
+                }
+              }
+            },
+            "NEW_YORK": {
+              "selected": 9,
+              "resolved": 9,
+              "means": {
+                "gross": 4.5,
+                "spread": 0.25555555555555554,
+                "fees": 1.890352,
+                "net": 2.354092444444445,
+                "predicted_net": 2.0525041517388116,
+                "predicted_gross": 2.1599899051184863,
+                "predicted_cost": 0.10748575337967438
+              },
+              "net_sum": 21.186832,
+              "win_count": 6,
+              "mean_win": 7.319617666666669,
+              "mean_loss": -7.576958000000001,
+              "direction_counts": {
+                "LONG": 8,
+                "SHORT": 1
+              },
+              "negative_predicted_cost": 5,
+              "predicted_both_sides_positive": 3,
+              "below_entry_cost_floor": 8,
+              "worst_day": "2026-09-03",
+              "worst_day_net": -13.595138,
+              "net_without_worst_day": 34.78197,
+              "mean_without_worst_day": 5.796995,
+              "weekly": {
+                "2026-W34": {
+                  "n": 2,
+                  "net_sum": 11.89708,
+                  "mean_net": 5.94854
+                },
+                "2026-W35": {
+                  "n": 1,
+                  "net_sum": 8.280264,
+                  "mean_net": 8.280264
+                },
+                "2026-W36": {
+                  "n": 6,
+                  "net_sum": 1.0094879999999993,
+                  "mean_net": 0.16824799999999987
+                }
+              }
+            },
+            "TOKYO": {
+              "selected": 13,
+              "resolved": 13,
+              "means": {
+                "gross": -0.6076923076923075,
+                "spread": 0.43076923076923074,
+                "fees": 1.8833672307692308,
+                "net": -2.9218287692307703,
+                "predicted_net": 1.9494159482749596,
+                "predicted_gross": 2.7367031219556464,
+                "predicted_cost": 0.7872871736806862
+              },
+              "net_sum": -37.983774000000004,
+              "win_count": 6,
+              "mean_win": 8.464758,
+              "mean_loss": -12.681760285714287,
+              "direction_counts": {
+                "SHORT": 11,
+                "LONG": 2
+              },
+              "negative_predicted_cost": 3,
+              "predicted_both_sides_positive": 1,
+              "below_entry_cost_floor": 10,
+              "worst_day": "2026-09-04",
+              "worst_day_net": -30.60298,
+              "net_without_worst_day": -7.380794000000002,
+              "mean_without_worst_day": -1.2301323333333336,
+              "weekly": {
+                "2026-W34": {
+                  "n": 2,
+                  "net_sum": -13.603598000000002,
+                  "mean_net": -6.801799000000001
+                },
+                "2026-W36": {
+                  "n": 11,
+                  "net_sum": -24.380176,
+                  "mean_net": -2.2163796363636368
+                }
+              }
+            },
+            "TOKYO+LONDON": {
+              "selected": 8,
+              "resolved": 8,
+              "means": {
+                "gross": 2.8,
+                "spread": 0.3875,
+                "fees": 1.8931215,
+                "net": 0.5193784999999997,
+                "predicted_net": 2.56754424683741,
+                "predicted_gross": 1.936303902687778,
+                "predicted_cost": -0.6312403441496321
+              },
+              "net_sum": 4.155027999999998,
+              "win_count": 4,
+              "mean_win": 14.5602115,
+              "mean_loss": -13.521454499999999,
+              "direction_counts": {
+                "SHORT": 7,
+                "LONG": 1
+              },
+              "negative_predicted_cost": 4,
+              "predicted_both_sides_positive": 2,
+              "below_entry_cost_floor": 7,
+              "worst_day": "2026-08-24",
+              "worst_day_net": -8.910796,
+              "net_without_worst_day": 13.065823999999997,
+              "mean_without_worst_day": 1.8665462857142856,
+              "weekly": {
+                "2026-W35": {
+                  "n": 1,
+                  "net_sum": -8.910796,
+                  "mean_net": -8.910796
+                },
+                "2026-W36": {
+                  "n": 7,
+                  "net_sum": 13.065823999999997,
+                  "mean_net": 1.8665462857142856
+                }
+              }
+            }
+          },
+          "directions": {
+            "LONG": {
+              "selected": 30,
+              "resolved": 30,
+              "means": {
+                "gross": -4.485000000000001,
+                "spread": 0.3883333333333334,
+                "fees": 1.8907096,
+                "net": -6.764042933333333,
+                "predicted_net": 5.409720958875812,
+                "predicted_gross": 2.9336106133120055,
+                "predicted_cost": -2.4761103455638063
+              },
+              "net_sum": -202.921288,
+              "win_count": 12,
+              "mean_win": 6.443753666666667,
+              "mean_loss": -15.569240666666664,
+              "direction_counts": {
+                "LONG": 30
+              },
+              "negative_predicted_cost": 16,
+              "predicted_both_sides_positive": 10,
+              "below_entry_cost_floor": 24,
+              "worst_day": "2026-09-03",
+              "worst_day_net": -127.49133400000001,
+              "net_without_worst_day": -75.42995400000001,
+              "mean_without_worst_day": -3.969997578947369,
+              "weekly": {
+                "2026-W34": {
+                  "n": 6,
+                  "net_sum": -32.50369,
+                  "mean_net": -5.417281666666667
+                },
+                "2026-W35": {
+                  "n": 3,
+                  "net_sum": 15.862788,
+                  "mean_net": 5.287596000000001
+                },
+                "2026-W36": {
+                  "n": 21,
+                  "net_sum": -186.280386,
+                  "mean_net": -8.870494571428571
+                }
+              }
+            },
+            "SHORT": {
+              "selected": 25,
+              "resolved": 25,
+              "means": {
+                "gross": 6.19,
+                "spread": 0.42200000000000004,
+                "fees": 1.88382192,
+                "net": 3.8841780800000003,
+                "predicted_net": 3.539303881439104,
+                "predicted_gross": 2.1380323213041748,
+                "predicted_cost": -1.4012715601349286
+              },
+              "net_sum": 97.104452,
+              "win_count": 16,
+              "mean_win": 13.617627500000001,
+              "mean_loss": -13.419732,
+              "direction_counts": {
+                "SHORT": 25
+              },
+              "negative_predicted_cost": 12,
+              "predicted_both_sides_positive": 8,
+              "below_entry_cost_floor": 21,
+              "worst_day": "2026-08-20",
+              "worst_day_net": -13.603598000000002,
+              "net_without_worst_day": 110.70805,
+              "mean_without_worst_day": 4.813393478260869,
+              "weekly": {
+                "2026-W34": {
+                  "n": 2,
+                  "net_sum": -13.603598000000002,
+                  "mean_net": -6.801799000000001
+                },
+                "2026-W35": {
+                  "n": 2,
+                  "net_sum": -10.629254,
+                  "mean_net": -5.314627
+                },
+                "2026-W36": {
+                  "n": 21,
+                  "net_sum": 121.337304,
+                  "mean_net": 5.777966857142856
+                }
+              }
+            }
+          },
+          "prediction_tertiles_posthoc": [
+            {
+              "selected": 19,
+              "resolved": 19,
+              "means": {
+                "gross": -2.936842105263158,
+                "spread": 0.39999999999999997,
+                "fees": 1.8955951578947365,
+                "net": -5.2324372631578955,
+                "predicted_net": 0.3422433112841724,
+                "predicted_gross": 1.9837496126582366,
+                "predicted_cost": 1.6415063013740638
+              },
+              "net_sum": -99.416308,
+              "win_count": 8,
+              "mean_win": 7.966074000000001,
+              "mean_loss": -14.831354545454547,
+              "direction_counts": {
+                "LONG": 10,
+                "SHORT": 9
+              },
+              "negative_predicted_cost": 0,
+              "predicted_both_sides_positive": 0,
+              "below_entry_cost_floor": 10,
+              "worst_day": "2026-09-02",
+              "worst_day_net": -78.721844,
+              "net_without_worst_day": -20.694464,
+              "mean_without_worst_day": -1.217321411764706,
+              "weekly": {
+                "2026-W34": {
+                  "n": 4,
+                  "net_sum": -31.805636000000003,
+                  "mean_net": -7.951409000000001
+                },
+                "2026-W36": {
+                  "n": 12,
+                  "net_sum": -66.28240000000001,
+                  "mean_net": -5.523533333333333
+                },
+                "2026-W35": {
+                  "n": 3,
+                  "net_sum": -1.3282719999999992,
+                  "mean_net": -0.44275733333333306
+                }
+              }
+            },
+            {
+              "selected": 18,
+              "resolved": 18,
+              "means": {
+                "gross": 4.752777777777777,
+                "spread": 0.39722222222222225,
+                "fees": 1.883904,
+                "net": 2.4716515555555554,
+                "predicted_net": 1.9304909576294318,
+                "predicted_gross": 1.6678164237572846,
+                "predicted_cost": -0.26267453387214695
+              },
+              "net_sum": 44.489728,
+              "win_count": 10,
+              "mean_win": 14.192799000000003,
+              "mean_loss": -12.179782750000001,
+              "direction_counts": {
+                "LONG": 9,
+                "SHORT": 9
+              },
+              "negative_predicted_cost": 12,
+              "predicted_both_sides_positive": 8,
+              "below_entry_cost_floor": 17,
+              "worst_day": "2026-09-02",
+              "worst_day_net": -3.7310479999999995,
+              "net_without_worst_day": 48.220775999999994,
+              "mean_without_worst_day": 3.0137985,
+              "weekly": {
+                "2026-W36": {
+                  "n": 15,
+                  "net_sum": 25.329885999999995,
+                  "mean_net": 1.6886590666666643
+                },
+                "2026-W35": {
+                  "n": 2,
+                  "net_sum": 6.561806000000001,
+                  "mean_net": 3.2809030000000003
+                },
+                "2026-W34": {
+                  "n": 1,
+                  "net_sum": 12.598036,
+                  "mean_net": 12.598036
+                }
+              }
+            },
+            {
+              "selected": 18,
+              "resolved": 18,
+              "means": {
+                "gross": -0.5305555555555548,
+                "spread": 0.4138888888888889,
+                "fees": 1.882792,
+                "net": -2.827236444444444,
+                "predicted_net": 11.640153647251273,
+                "predicted_gross": 4.097066009101495,
+                "predicted_cost": -7.543087638149776
+              },
+              "net_sum": -50.890256,
+              "win_count": 10,
+              "mean_win": 8.955050199999999,
+              "mean_loss": -17.555094750000002,
+              "direction_counts": {
+                "LONG": 11,
+                "SHORT": 7
+              },
+              "negative_predicted_cost": 16,
+              "predicted_both_sides_positive": 10,
+              "below_entry_cost_floor": 18,
+              "worst_day": "2026-09-03",
+              "worst_day_net": -66.94805,
+              "net_without_worst_day": 16.057793999999998,
+              "mean_without_worst_day": 1.3381495,
+              "weekly": {
+                "2026-W36": {
+                  "n": 15,
+                  "net_sum": -23.990568,
+                  "mean_net": -1.5993712000000004
+                },
+                "2026-W34": {
+                  "n": 3,
+                  "net_sum": -26.899688,
+                  "mean_net": -8.966562666666666
+                }
+              }
+            }
+          ]
+        }
+      },
+      "selection_audit": {
+        "configurations": 12,
+        "passing": 0,
+        "all_resolved_means_negative": true,
+        "best_eligible_was_diagnostic_only": true
+      }
+    }
+  ],
+  "original_files_verified_unchanged": 11
+}
