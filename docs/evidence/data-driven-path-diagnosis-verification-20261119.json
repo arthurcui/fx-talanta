@@ -1,0 +1,13 @@
+{
+  "schema": "quote-path-diagnosis-verification/1",
+  "diagnosis_sha256": "be915c4b920d08b5d968f0e12a27d1674033b8339375b042b87cdfd620949745",
+  "verifier_sha256": "b910e5b710e988409efcf193c56efbd761190859eefce0face853343afb8ef69",
+  "scalar_correlations_checked": 252,
+  "selected_outcomes_checked": 218,
+  "effective_wait_decisions_checked": 6510,
+  "existing_grid_models_checked_by_augmented_least_squares": 1,
+  "original_fingerprints_checked": 260,
+  "passed": true,
+  "trading_enabled": false,
+  "shared_components": "Original causal sample builder, minute/path loading and hash helpers"
+}
