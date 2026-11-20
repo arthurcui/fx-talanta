@@ -1,0 +1,21 @@
+{
+  "schema": "cpi-surprise-protocol/1",
+  "parent": "81a9a82",
+  "set_before_scoring": true,
+  "question": "Does first-announced US all-items CPI-U YoY minus pre-release consensus add incremental value after the initial FX reaction at the time we could enter?",
+  "panels": {
+    "primary": ["2024-01-01", "2025-10-01"],
+    "earlier_replication": ["2020-01-01", "2024-01-01"]
+  },
+  "panels_independent": "UTC half-open. Reset model learning at each panel start. Use the same two models on every auditable date. No tuning or promoting a panel because it outperformed. December 2023 market-source month may contain a few UTC January hours. Exclude timestamps at or beyond 2024-01-01 from the earlier panel.",
+  "source_policy": "Use the market Consensus column from a dated pre-release Scotiabank Global Week Ahead calendar for exact release, US headline CPI YoY, using latest eligible issue within 14 days. If unavailable, use ALM First's pre-release daily survey with blank actual. If both unavailable use dated Scotiabank Daily Points survey, then Wells Fargo weekly explicitly identified consensus. Log disagreements and missing rows. Never choose the source using the released value or FX price. Prefer printed date plus conservative end-of-day bound, require PDF document creation/modification to precede release where present. Original BLS archive supplies initial actual, reference period and local embargo time.",
+  "entry": "One first scheduled 15-minute decision per release, beginning after official release plus 60 seconds assumed receipt lag and 250ms decision lag. Pre-release reaction reference from last eligible observed minute immediately preceding release, no older than 60s. Entries obey existing <=2s quote age, <=3 pip spread, full lookback and path checks. No postponed or substituted entries.",
+  "target": "Remaining signed midpoint move, normalized by the same historical volatility scale. EURUSD horizon 60 minutes and USDJPY 30. Realized actions scored on the actual bid/ask endpoints. Do not count the first 15m price reaction as available profit.",
+  "models": "Separate pairwise expanding ridge, fixed mean-loss penalty 1, unpenalized intercept, first six eligible resolved earlier releases minimum for fitting. Benchmark contains scaled signed initial FX response only. Challenger adds headline YoY surprise in percentage points. Standardize features using prior fit only. Evaluate both arms on the same dates. No search over thresholds, horizons, surprise types, directions or publication delays.",
+  "costs": "Retain estimated entry half spread, past-only 90th percentile exit spread allowance from up to 30 prior weekdays, minimum 500 fitting endpoints, and existing USD 4 commission plus USD 2 slippage per lot per side. Signal only when predicted gross movement exceeds expected total cost. Report realized base and doubled cost scenarios using the same actions.",
+  "evaluation": "Report number of source dates, eligible decisions, excluded and unresolved observations, common forward forecasts, normalized MSE, directional positions and WAIT at zero, paired net per forecast and cumulative pips, stress, chronological concentration and sensitivity to omitting the most influential date. Whole dates are the comparison units. Two pairs on the same USD release are not independent. Both arms are diagnostic; no order or portfolio backtest.",
+  "qualification": "Forecast error must improve and base/stressed net expectancy must be positive with incremental value. Retain minimum 30 resolved actions, zero missing selected exits, improvement on zero and existing risk replay and independent evaluation requirements. Report how concentrated gains are across forward dates. Keep WAIT when evidence is insufficient.",
+  "risk_invariants": {"per_trade_fraction": 0.001, "aggregate_fraction": 0.001, "daily_loss_fraction": 0.01, "drawdown_fraction": 0.05, "maximum_positions": 1, "quote_age_seconds": 2},
+  "sealed": [["2025-10-01","2026-01-01"],["2026-11-23","2027-02-22"]],
+  "trading_enabled": false
+}
