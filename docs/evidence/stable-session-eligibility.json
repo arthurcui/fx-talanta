@@ -1,0 +1,345 @@
+{
+  "schema": "stable-session-eligibility/1",
+  "plan_sha256": "d7d6958bdff7a3c6e9c72c49fd2a289b9402237f6afbfee6c83995b265825227",
+  "clock_sha256": "aeede4f44bb52b9807fd5bf66168013df8a3b7a9832f599228c3595cbc47a599",
+  "calendar_sha256": "cdbb78d1fd9f20a16b82e29a594fb54e7bd3fee374cc987db7b99255105dd08e",
+  "basis": "Five-minute decision boundaries in named sessions during January 2024 UTC. Independent clock/calendar counts can overlap other vetoes. Baseline ceiling ignores all actual quote gaps and volatility, so it can only overstate support.",
+  "pairs": {
+    "EURUSD": {
+      "evaluated_cutoffs": 6072,
+      "eligible_cutoffs": 0,
+      "eligible_intervals_utc": [],
+      "clock_covers_holding_window": 5808,
+      "calendar_clear_for_holding_window": 324,
+      "jointly_covered_cutoffs": 318,
+      "max_prior_comparable_dates_upper_bound_at_calendar_clock_covered_bars": 3,
+      "price_stability_evaluation_needed": false,
+      "disposition_counts_first_reason": {
+        "holiday_or_insufficient_session_time": 960,
+        "calendar_unknown_or_blackout": 4794,
+        "insufficient_verified_baseline": 318
+      },
+      "by_day": {
+        "2024-01-01": {
+          "evaluated_cutoffs": 264
+        },
+        "2024-01-02": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 144
+        },
+        "2024-01-03": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 144
+        },
+        "2024-01-04": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-05": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-08": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 144
+        },
+        "2024-01-09": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-10": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-11": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-12": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-15": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 144
+        },
+        "2024-01-16": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-17": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-18": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-19": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-22": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "calendar_clear_for_holding_window": 126,
+          "session_open_for_holding_window": 252,
+          "jointly_covered_cutoffs": 126
+        },
+        "2024-01-23": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "calendar_clear_for_holding_window": 198,
+          "session_open_for_holding_window": 252,
+          "jointly_covered_cutoffs": 192
+        },
+        "2024-01-24": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-25": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-26": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-29": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-30": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        },
+        "2024-01-31": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 252
+        }
+      },
+      "by_regime": {
+        "TOKYO": {
+          "evaluated_cutoffs": 2208,
+          "clock_covers_holding_window": 2112,
+          "session_open_for_holding_window": 1824,
+          "calendar_clear_for_holding_window": 180,
+          "jointly_covered_cutoffs": 180
+        },
+        "TOKYO+LONDON": {
+          "evaluated_cutoffs": 276,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 228
+        },
+        "LONDON": {
+          "evaluated_cutoffs": 1104,
+          "clock_covers_holding_window": 1056,
+          "session_open_for_holding_window": 1044,
+          "calendar_clear_for_holding_window": 72,
+          "jointly_covered_cutoffs": 72
+        },
+        "LONDON+NEW_YORK": {
+          "evaluated_cutoffs": 1104,
+          "clock_covers_holding_window": 1056,
+          "session_open_for_holding_window": 1008,
+          "calendar_clear_for_holding_window": 18,
+          "jointly_covered_cutoffs": 18
+        },
+        "NEW_YORK": {
+          "evaluated_cutoffs": 1380,
+          "clock_covers_holding_window": 1320,
+          "session_open_for_holding_window": 1008,
+          "calendar_clear_for_holding_window": 54,
+          "jointly_covered_cutoffs": 48
+        }
+      }
+    },
+    "USDJPY": {
+      "evaluated_cutoffs": 6072,
+      "eligible_cutoffs": 0,
+      "eligible_intervals_utc": [],
+      "clock_covers_holding_window": 5808,
+      "calendar_clear_for_holding_window": 168,
+      "jointly_covered_cutoffs": 168,
+      "max_prior_comparable_dates_upper_bound_at_calendar_clock_covered_bars": 0,
+      "price_stability_evaluation_needed": false,
+      "disposition_counts_first_reason": {
+        "holiday_or_insufficient_session_time": 828,
+        "calendar_unknown_or_blackout": 5076,
+        "insufficient_verified_baseline": 168
+      },
+      "by_day": {
+        "2024-01-01": {
+          "evaluated_cutoffs": 264
+        },
+        "2024-01-02": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 150
+        },
+        "2024-01-03": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 150
+        },
+        "2024-01-04": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-05": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-08": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 150
+        },
+        "2024-01-09": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-10": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-11": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-12": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-15": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 150
+        },
+        "2024-01-16": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-17": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-18": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-19": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-22": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "calendar_clear_for_holding_window": 168,
+          "session_open_for_holding_window": 258,
+          "jointly_covered_cutoffs": 168
+        },
+        "2024-01-23": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-24": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-25": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-26": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-29": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-30": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        },
+        "2024-01-31": {
+          "evaluated_cutoffs": 264,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 258
+        }
+      },
+      "by_regime": {
+        "TOKYO": {
+          "evaluated_cutoffs": 2208,
+          "clock_covers_holding_window": 2112,
+          "session_open_for_holding_window": 1824,
+          "calendar_clear_for_holding_window": 96,
+          "jointly_covered_cutoffs": 96
+        },
+        "TOKYO+LONDON": {
+          "evaluated_cutoffs": 276,
+          "clock_covers_holding_window": 264,
+          "session_open_for_holding_window": 228,
+          "calendar_clear_for_holding_window": 12,
+          "jointly_covered_cutoffs": 12
+        },
+        "LONDON": {
+          "evaluated_cutoffs": 1104,
+          "clock_covers_holding_window": 1056,
+          "session_open_for_holding_window": 1050,
+          "calendar_clear_for_holding_window": 48,
+          "jointly_covered_cutoffs": 48
+        },
+        "LONDON+NEW_YORK": {
+          "evaluated_cutoffs": 1104,
+          "clock_covers_holding_window": 1056,
+          "session_open_for_holding_window": 1008,
+          "calendar_clear_for_holding_window": 12,
+          "jointly_covered_cutoffs": 12
+        },
+        "NEW_YORK": {
+          "evaluated_cutoffs": 1380,
+          "clock_covers_holding_window": 1320,
+          "session_open_for_holding_window": 1134
+        }
+      }
+    }
+  }
+}

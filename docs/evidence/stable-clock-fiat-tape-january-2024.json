@@ -1,0 +1,261 @@
+{
+  "source": "https://api.kraken.com/0/public/Trades",
+  "pairs": {
+    "EURUSD": [
+      {
+        "date": "2024-01-09",
+        "unique_trades_including_warmup": 2381,
+        "common_minute_returns": 120,
+        "return_correlation_by_lag": [
+          0.186957,
+          0.779947,
+          0.163888
+        ],
+        "common_second_returns": 442,
+        "second_return_lags_ms": [
+          -2000,
+          -1000,
+          -500,
+          0,
+          500,
+          1000,
+          2000
+        ],
+        "second_return_correlations": [
+          0.047967,
+          0.021346,
+          0.050246,
+          0.052007,
+          0.057355,
+          0.037468,
+          -0.049247
+        ],
+        "pages": [
+          {
+            "since": "1704790680000000000",
+            "sha256": "a8da0f2402a753355437ad58422d51a4e74f3d899697c696e88c5587e6b2d654"
+          },
+          {
+            "since": "1704792442128312782",
+            "sha256": "78d38bc855a344f29922cea4112b77be87b0f382e7c89085e318c1d4d567c652"
+          },
+          {
+            "since": "1704793689246586555",
+            "sha256": "a59e8343e7c866d733258aeaf3cb86e33228248be2de0c38efc8984a53457a20"
+          },
+          {
+            "since": "1704794514345792108",
+            "sha256": "16eb37f9a9750e0c78494a45a7ef222e95d5dc61c310984d05d8dc3979068856"
+          },
+          {
+            "since": "1704796536351450246",
+            "sha256": "65300294ffd71e214de0922315229e14f8c75ce8607619e7ccd438330170ae3e"
+          }
+        ]
+      },
+      {
+        "date": "2024-01-16",
+        "unique_trades_including_warmup": 1585,
+        "common_minute_returns": 120,
+        "return_correlation_by_lag": [
+          0.094112,
+          0.720349,
+          0.024275
+        ],
+        "common_second_returns": 372,
+        "second_return_lags_ms": [
+          -2000,
+          -1000,
+          -500,
+          0,
+          500,
+          1000,
+          2000
+        ],
+        "second_return_correlations": [
+          0.028739,
+          0.14399,
+          0.10574,
+          0.07013,
+          0.079146,
+          0.006955,
+          -0.001801
+        ],
+        "pages": [
+          {
+            "since": "1705395480000000000",
+            "sha256": "0ed6164124c5ce8e619e61206a671b3da74b00adc2a3120104499459751760b2"
+          },
+          {
+            "since": "1705397683303886983",
+            "sha256": "4df93ea3d4fbe42cfe4e15e4a40e2b556ba3b9a1b41bd6361d879eae56c12f6b"
+          },
+          {
+            "since": "1705399901110741026",
+            "sha256": "4cd23f2773906e81b7373e86f4df1f6d78fe40a3d0cc6a20b4a90ff9d18a4ea5"
+          },
+          {
+            "since": "1705402473203408328",
+            "sha256": "8c18f7e0b273f1fe7033a642d34fc85e70c01b5245f1a48184b5097f001837bc"
+          }
+        ]
+      },
+      {
+        "date": "2024-01-30",
+        "unique_trades_including_warmup": 558,
+        "common_minute_returns": 106,
+        "return_correlation_by_lag": [
+          0.125085,
+          0.543611,
+          0.018542
+        ],
+        "common_second_returns": 90,
+        "second_return_lags_ms": [
+          -2000,
+          -1000,
+          -500,
+          0,
+          500,
+          1000,
+          2000
+        ],
+        "second_return_correlations": [
+          -0.032871,
+          0.113613,
+          0.330905,
+          0.14583,
+          -0.049224,
+          -0.005566,
+          -0.148848
+        ],
+        "pages": [
+          {
+            "since": "1706605080000000000",
+            "sha256": "7d0df41672537736040c54816aa47458726f5e72b44523dab8fc9b7b1fb94180"
+          },
+          {
+            "since": "1706611680484397614",
+            "sha256": "9c88dbce360c338c925bcaa1d40b6390349297c41081f2797676d9b2e43b139b"
+          }
+        ]
+      }
+    ],
+    "USDJPY": [
+      {
+        "date": "2024-01-09",
+        "unique_trades_including_warmup": 1,
+        "common_minute_returns": 1,
+        "return_correlation_by_lag": [
+          null,
+          null,
+          null
+        ],
+        "common_second_returns": 1,
+        "second_return_lags_ms": [
+          -2000,
+          -1000,
+          -500,
+          0,
+          500,
+          1000,
+          2000
+        ],
+        "second_return_correlations": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pages": [
+          {
+            "since": "1704790680000000000",
+            "sha256": "e142e7f7b32873862b6353143ab8a85ce697c7cb009de1d88f7c662d066489b3"
+          }
+        ]
+      },
+      {
+        "date": "2024-01-16",
+        "unique_trades_including_warmup": 0,
+        "common_minute_returns": 0,
+        "return_correlation_by_lag": [
+          null,
+          null,
+          null
+        ],
+        "common_second_returns": 0,
+        "second_return_lags_ms": [
+          -2000,
+          -1000,
+          -500,
+          0,
+          500,
+          1000,
+          2000
+        ],
+        "second_return_correlations": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pages": [
+          {
+            "since": "1705395480000000000",
+            "sha256": "7d0123a9c5f09050cc3a3464e4039e1d3e6714f943ec5c4f6d82286866a4eeb0"
+          }
+        ]
+      },
+      {
+        "date": "2024-01-30",
+        "unique_trades_including_warmup": 0,
+        "common_minute_returns": 0,
+        "return_correlation_by_lag": [
+          null,
+          null,
+          null
+        ],
+        "common_second_returns": 0,
+        "second_return_lags_ms": [
+          -2000,
+          -1000,
+          -500,
+          0,
+          500,
+          1000,
+          2000
+        ],
+        "second_return_correlations": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "pages": [
+          {
+            "since": "1706605080000000000",
+            "sha256": "07cfcd964b9c6f1c9d69bca8ef7a1888c802dfeb2a0ebb4ec0b8daa67ea13685"
+          }
+        ]
+      }
+    ]
+  },
+  "utc_hours": [
+    9,
+    11
+  ],
+  "candidate_native_quote_shifts_minutes": [
+    -60,
+    0,
+    60
+  ],
+  "description": "Separate exchange fiat time-and-sales vs native quote midpoints. Same matched minute changes at every shift; quote age <=1 minute, trade age <=2 minutes. The one-second sensitivity requires both source ages <=2 seconds. A sparse or weak result is inconclusive. This check does not verify subsecond execution or time when a historical subscriber received a quote."
+}

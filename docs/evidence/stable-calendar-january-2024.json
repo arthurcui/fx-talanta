@@ -1,0 +1,635 @@
+{
+  "schema": "stable-session-calendar/1",
+  "coverage_basis": "Bounded named-category retrospective qualification. Use only covered_utc minus excluded_utc.Half-open UTC intervals; entire decision and holding window must fit. Absence elsewhere is UNKNOWN.Static official policies are cross-checked with dated agendas; blackouts alone do not prove silence.No market outcomes, holdout files or surprise values read.",
+  "required": {
+    "USD": "CPI/PPI/PCE, payrolls/unemployment/wages, JOLTS/claims/ECI; FOMC, minutes, press and material public monetary communications including regional policymakers.",
+    "EUR": "Euro-area HICP/unemployment; ECB decisions, accounts, press, material Governing Council communications.",
+    "JPY": "National/Tokyo CPI, labour force/jobs/wages; BoJ decision, Outlook, opinions/minutes, governor press and material Policy Board communications."
+  },
+  "bounds_reason": [
+    "Closed coverage outside witnessed combinations. Fed Board calendars do not cover all district presidents. The Jan5 weekly PDF omitted Governor Bowman's Jan8 appearance. Her actual topics are retrospective; the conservative rule blocks scheduled policymaker appearances regardless of topic. The Dec15 weekly issue anticipates three regional Fed Goolsbee appearances in prose, without timestamps in its event table. The surviving January 19 Scotiabank file was modified January 23; it supplies no inputs for this week's mask.",
+    "EUR windows require overlapping Fed/ECB market-sensitive communication restraints, contemporaneous official ECB weekly agenda, global macro week-ahead and dates in official releases/calendars. The official ECB weekly calendar covers the Executive Board; national Governors can also speak. Across the remaining weeks the two central-bank sites and third-party calendars do not establish the combined regional coverage. December 11 interval begins only at verified archive capture. December 13 terminates before the FOMC decision and press event; January 25 decision day is outside coverage.",
+    "JPY January 22 before 14:30Z uses the January 19 BoJ official forward schedule, the July 2023 BoJ calendar, the simultaneous US and Japan policy quiet periods, and a dated global macro week-ahead. The January 23 JST untimed announcement begins its day at Jan 22 15:00Z. Japan's quiet rules allow parliamentary appearances; no such appearance is identified in the advance agenda for this interval. Other JPY weeks lack a complete, contemporaneously reconciled policy-communications source. No blanket clock-time exemption.",
+    "Timed speeches with unresolved end times block the remainder of the local day plus the post-event buffer. A day-only Bundesbank outlook was already listed for Jan24; its release hour was unknown, so the full German day is excluded. Ledgers certify scheduled families only. Surprises, unwarned communications, emergency announcements and measured feed latency remain outside this retrospective calendar check."
+  ],
+  "source_controls": {
+    "Fed external communications, prior 2023 rules": "https://www.federalreserve.gov/monetarypolicy/files/FOMC_RulesAuthPamphlet_202301.pdf",
+    "ECB quiet period, 2019 text": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me/html/what-is-the_quiet_period.en.html",
+    "ECB meeting schedule, published September 2023": "https://www.ecb.europa.eu/press/pr/date/2023/html/ecb.pr230915~1f29267423.en.html",
+    "BLS January selected releases, last modified November 17 2023": "https://www.bls.gov/schedule/2024/01_sched.htm",
+    "Fed speech released January 8, 16:30 EST, retrospective omission audit only": "https://www.federalreserve.gov/newsevents/speech/files/bowman20240108a.pdf",
+    "Eurostat schedule confirmation convention": "https://ec.europa.eu/eurostat/web/products-eurostat-news/w/wdn-20240102-1",
+    "AIB primary Jan22-26 economic diary, cross-check": "https://www.aibni.co.uk/content/dam/aib/fxcentre/docs/weekly-brief/weekly-market-brief-january-22-26-2024.pdf",
+    "Bundesbank January report and separately dated articles, audit only": "https://www.bundesbank.de/en/publications/reports/monthly-reports/monthly-report-january-2024-773864",
+    "Japanese official labour, price and employment release audit, January": "https://www.jil.go.jp/english/estatis/esaikin/2024/e202401.html"
+  },
+  "sources": {
+    "mufg0119.html": {
+      "url": "https://www.mufgresearch.com/fx/fx-weekly-19-january-2024/",
+      "sha256": "4a8bb44e4f6c96ae0565c1ab6696bb093268e6fa389d8d740337df5551b2ed94"
+    },
+    "omb-2024.pdf": {
+      "url": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2023/09/pfei_schedule_release_dates_2024.pdf",
+      "sha256": "5b558091760c54f9a7a263680307f318a072acd2c20b0689cc023061150e14ad"
+    },
+    "boj-announced.pdf": {
+      "url": "https://www.boj.or.jp/en/mopo/mpmsche_minu/m_ref/mref230728a.pdf",
+      "sha256": "62efe0f7a285dadff7e8392373bd2582adf3e38eea753864a855471338353a43"
+    },
+    "boj-silence.pdf": {
+      "url": "https://www.boj.or.jp/about/release_2011/rel110422a.pdf",
+      "sha256": "8a8e5753abfb076f6f24113aefe12e71ce7a2c1e694c5882122f9e771033b6a1"
+    },
+    "fed-dates.html": {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20230623a.htm",
+      "sha256": "147a6e8c12ba2d2f8ed24849ce2228f11ef59aaf3ea1b8d1bd3b6d4774c99b18"
+    },
+    "ecb-cdx-20231203090913": {
+      "url": "https://web.archive.org/web/20231203090913id_/https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html",
+      "available_by_utc": "2023-12-03T09:09:13Z",
+      "cdx_sha1_base32": "BUDQKHAFOISXOW2XJ5LAEV5Z7O3WPZ57",
+      "sha256": "6f86f2083e02955c4742a359ff13f636f9e9b8fe357ed8b284a8ebda2ddb64dc"
+    },
+    "ecb-cdx-20231211155149": {
+      "url": "https://web.archive.org/web/20231211155149id_/https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html",
+      "available_by_utc": "2023-12-11T15:51:49Z",
+      "cdx_sha1_base32": "RKMTT3P2AHUUO6AT6XPZHRTBGOXIUQ7R",
+      "sha256": "d4167f4fce448db54548ab4fe5c6e2172d44e9ad2dc7e50c540894d57f2a5813"
+    },
+    "ecb-cdx-20240119122344": {
+      "url": "https://web.archive.org/web/20240119122344id_/https://www.ecb.europa.eu/press/calendars/weekly/html/index.en.html",
+      "available_by_utc": "2024-01-19T12:23:44Z",
+      "cdx_sha1_base32": "46L5WQWJUDM6BFVBIPQI32JDHBER6PP7",
+      "sha256": "8f27020bfb837ebbdacc60060606e05884b1e72b24a1b2978979b0e65466d3ed"
+    },
+    "fed-jan-cdx-20240105153937": {
+      "url": "https://web.archive.org/web/20240105153937id_/https://www.federalreserve.gov/newsevents/2024-january.htm",
+      "available_by_utc": "2024-01-05T15:39:37Z",
+      "cdx_sha1_base32": "BP6DYIDC64NCQFDQSIQQU4RZTQ3MN6VM",
+      "sha256": "90761e2f788479dbac5bea2d9aeaeb97f6be67a9e5d483be42d061bb31b11dde"
+    },
+    "boj-cdx-20240119152021": {
+      "url": "https://web.archive.org/web/20240119152021id_/https://www.boj.or.jp/en/about/calendar/index.htm",
+      "available_by_utc": "2024-01-19T15:20:21Z",
+      "cdx_sha1_base32": "RSQK2VNJHCAK663W4JSX654OISP74BK5",
+      "sha256": "0b1a3a9f570b0b242316395243094c769eefec265f0c6fcbf9f16330c021852e"
+    },
+    "20231117": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20231117.pdf",
+      "sha256": "da3f7e67f6db51d9d4467db0199824197e89062308fb23d895f08465e2a5f0b1",
+      "printed_date": "2023-11-17",
+      "modified_utc": "2023-11-18T00:54:41Z",
+      "available_by_utc": "2023-11-18T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "20231124": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20231124.pdf",
+      "sha256": "a51d7d5b0235be990f4e8220e22746fa2b474f6d88e1bd5109866bee4ed3ba81",
+      "printed_date": "2023-11-24",
+      "modified_utc": "2023-11-24T23:27:54Z",
+      "available_by_utc": "2023-11-25T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "20231201": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20231201.pdf",
+      "sha256": "523fa27e1fd9c585d9f736bec778876706c7ace19f956799c9bc8f855bf86ba1",
+      "printed_date": "2023-12-01",
+      "modified_utc": "2023-12-02T00:26:17Z",
+      "available_by_utc": "2023-12-02T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "20231208": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20231208.pdf",
+      "sha256": "f7006b071b8fb3f56c8a4532042a8fadf42499ffc7e5053fcfb2b7441e205640",
+      "printed_date": "2023-12-08",
+      "modified_utc": "2023-12-08T23:13:27Z",
+      "available_by_utc": "2023-12-09T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "20231215": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20231215.pdf",
+      "sha256": "766302c6c2aaa8cd9b80c52738bc82d1f47e1393b38df58b7f332378aa7d3dcf",
+      "printed_date": "2023-12-15",
+      "modified_utc": "2023-12-15T23:48:09Z",
+      "available_by_utc": "2023-12-16T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "20231221": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20231221.pdf",
+      "sha256": "8c12c7d5c40862d73d2cf531d623a17a318dfb598cdff6ae29dbc20ec74bf0cc",
+      "printed_date": "2023-12-21",
+      "modified_utc": "2023-12-21T22:37:12Z",
+      "available_by_utc": "2023-12-22T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "20240105": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240105.pdf",
+      "sha256": "f5d40687084e485f8b565d7833b14c3b3c429732d6340b0012bfda3bd08f9267",
+      "printed_date": "2024-01-05",
+      "modified_utc": "2024-01-05T22:18:53Z",
+      "available_by_utc": "2024-01-06T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "20240112": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240112.pdf",
+      "sha256": "6fe55f6fd11934e79c4388a050afddd9a61d3e4d3b4aede5a61bc4170e6122a8",
+      "printed_date": "2024-01-12",
+      "modified_utc": "2024-01-12T23:23:20Z",
+      "available_by_utc": "2024-01-13T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "20240119": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240119.pdf",
+      "sha256": "74b9a6d5ac92e07a5f89a5493105183479072b729ec077a5bda0f9e2eacce81c",
+      "printed_date": "2024-01-19",
+      "modified_utc": "2024-01-23T12:05:01Z",
+      "available_by_utc": null,
+      "vintage_basis": "Later-edited surviving PDF withheld"
+    },
+    "20240126": {
+      "url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240126.pdf",
+      "sha256": "b0e8f6308561baf30029ce1d72105028f79a5221e061b31bc522c1f2ee858a08",
+      "printed_date": "2024-01-26",
+      "modified_utc": "2024-01-26T21:48:53Z",
+      "available_by_utc": "2024-01-27T05:00:00Z",
+      "vintage_basis": "Publisher issue date, adopted after local day end; corroborated in covered intervals."
+    },
+    "ff-vintages/20240121073242.html": {
+      "url": "https://web.archive.org/web/20240121073242id_/https://www.forexfactory.com/calendar/",
+      "available_by_utc": "2024-01-21T07:32:42Z",
+      "cdx_sha1_base32": "FWND32MWM7TRWFT6BA3IUU7VQ7F7VRLK",
+      "sha256": "f3a0c2f493c8c47b335122c2e95bec067b1bf5500ad4c4c7fea295a6ef1a7b0f"
+    }
+  },
+  "weekly_extracted_rows": {
+    "20231117": {
+      "EUR": 18,
+      "JPY": 6,
+      "USD": 11
+    },
+    "20231124": {
+      "EUR": 36,
+      "JPY": 12,
+      "USD": 30
+    },
+    "20231201": {
+      "EUR": 15,
+      "JPY": 11,
+      "USD": 20
+    },
+    "20231208": {
+      "EUR": 24,
+      "JPY": 13,
+      "USD": 24
+    },
+    "20231215": {
+      "EUR": 12,
+      "JPY": 9,
+      "USD": 26
+    },
+    "20231221": {
+      "EUR": 29,
+      "JPY": 21,
+      "USD": 27
+    },
+    "20240105": {
+      "EUR": 13,
+      "JPY": 8,
+      "USD": 19
+    },
+    "20240112": {
+      "EUR": 27,
+      "JPY": 9,
+      "USD": 30
+    },
+    "20240119": {
+      "EUR": 18,
+      "JPY": 11,
+      "USD": 18
+    },
+    "20240126": {
+      "EUR": 32,
+      "JPY": 10,
+      "USD": 27
+    }
+  },
+  "pairs": {
+    "EURUSD": {
+      "covered_utc": [
+        [
+          "2023-12-07T00:00:00Z",
+          "2023-12-09T00:00:00Z"
+        ],
+        [
+          "2023-12-11T15:51:49Z",
+          "2023-12-13T18:30:00Z"
+        ],
+        [
+          "2024-01-22T00:00:00Z",
+          "2024-01-25T00:00:00Z"
+        ]
+      ],
+      "excluded_utc": [
+        [
+          "2023-12-06T22:30:00Z",
+          "2023-12-08T23:30:00Z"
+        ],
+        [
+          "2023-12-11T19:40:00Z",
+          "2023-12-11T23:30:00Z"
+        ],
+        [
+          "2023-12-12T09:30:00Z",
+          "2023-12-12T10:30:00Z"
+        ],
+        [
+          "2023-12-12T13:00:00Z",
+          "2023-12-12T23:30:00Z"
+        ],
+        [
+          "2023-12-13T08:30:00Z",
+          "2023-12-13T10:30:00Z"
+        ],
+        [
+          "2023-12-13T11:30:00Z",
+          "2023-12-13T12:30:00Z"
+        ],
+        [
+          "2023-12-13T13:00:00Z",
+          "2023-12-13T14:00:00Z"
+        ],
+        [
+          "2024-01-22T08:30:00Z",
+          "2024-01-22T09:30:00Z"
+        ],
+        [
+          "2024-01-22T13:30:00Z",
+          "2024-01-22T23:30:00Z"
+        ],
+        [
+          "2024-01-23T08:30:00Z",
+          "2024-01-23T09:30:00Z"
+        ],
+        [
+          "2024-01-23T13:30:00Z",
+          "2024-01-23T15:30:00Z"
+        ],
+        [
+          "2024-01-23T22:30:00Z",
+          "2024-01-25T23:30:00Z"
+        ]
+      ],
+      "witnesses": [
+        {
+          "span": [
+            "2023-12-07T00:00:00Z",
+            "2023-12-09T00:00:00Z"
+          ],
+          "official": "ecb-cdx-20231203090913",
+          "macro": "20231201"
+        },
+        {
+          "span": [
+            "2023-12-11T15:51:49Z",
+            "2023-12-13T18:30:00Z"
+          ],
+          "official": "ecb-cdx-20231211155149",
+          "macro": "20231208"
+        },
+        {
+          "span": [
+            "2024-01-22T00:00:00Z",
+            "2024-01-25T00:00:00Z"
+          ],
+          "official": "ecb-cdx-20240119122344",
+          "macro": "mufg0119.html"
+        }
+      ]
+    },
+    "USDJPY": {
+      "covered_utc": [
+        [
+          "2024-01-22T00:00:00Z",
+          "2024-01-22T14:30:00Z"
+        ]
+      ],
+      "excluded_utc": [],
+      "witnesses": [
+        {
+          "span": [
+            "2024-01-22T00:00:00Z",
+            "2024-01-22T14:30:00Z"
+          ],
+          "official": "boj-cdx-20240119152021",
+          "macro": "mufg0119.html"
+        }
+      ]
+    }
+  },
+  "excluded_evidence": [
+    [
+      "EURUSD",
+      "2023-12-06T22:30:00Z",
+      "2023-12-07T23:30:00Z",
+      "ecb-cdx-20231203090913",
+      "ECB appearance or day-only",
+      "2023-12-03T09:09:13Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-07T07:15:00Z",
+      "2023-12-08T05:30:00Z",
+      "20231201",
+      "desk communication / uncertain endpoint",
+      "2023-12-02T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-07T09:30:00Z",
+      "2023-12-07T10:30:00Z",
+      "20231201",
+      "desk macro",
+      "2023-12-02T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-07T09:30:00Z",
+      "2023-12-07T10:30:00Z",
+      "ecb-cdx-20231203090913",
+      "ECB release",
+      "2023-12-03T09:09:13Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-07T13:00:00Z",
+      "2023-12-07T14:00:00Z",
+      "20231201",
+      "desk macro",
+      "2023-12-02T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-07T14:00:00Z",
+      "2023-12-07T23:30:00Z",
+      "ecb-cdx-20231203090913",
+      "ECB appearance or day-only",
+      "2023-12-03T09:09:13Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-07T14:30:00Z",
+      "2023-12-08T05:30:00Z",
+      "20231201",
+      "desk communication / uncertain endpoint",
+      "2023-12-02T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-07T19:30:00Z",
+      "2023-12-07T20:30:00Z",
+      "20231201",
+      "desk macro",
+      "2023-12-02T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-07T22:30:00Z",
+      "2023-12-08T23:30:00Z",
+      "ecb-cdx-20231203090913",
+      "ECB appearance or day-only",
+      "2023-12-03T09:09:13Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-08T13:00:00Z",
+      "2023-12-08T14:00:00Z",
+      "20231201",
+      "desk macro",
+      "2023-12-02T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-08T14:30:00Z",
+      "2023-12-08T15:30:00Z",
+      "20231201",
+      "desk macro",
+      "2023-12-02T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-11T19:40:00Z",
+      "2023-12-11T23:30:00Z",
+      "ecb-cdx-20231211155149",
+      "ECB appearance or day-only",
+      "2023-12-11T15:51:49Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-12T09:30:00Z",
+      "2023-12-12T10:30:00Z",
+      "20231208",
+      "desk macro",
+      "2023-12-09T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-12T13:00:00Z",
+      "2023-12-12T14:00:00Z",
+      "20231208",
+      "desk macro",
+      "2023-12-09T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-12T13:00:00Z",
+      "2023-12-12T23:30:00Z",
+      "ecb-cdx-20231211155149",
+      "ECB appearance or day-only",
+      "2023-12-11T15:51:49Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-12T13:30:00Z",
+      "2023-12-12T14:30:00Z",
+      "ecb-cdx-20231211155149",
+      "ECB release",
+      "2023-12-11T15:51:49Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-12T18:30:00Z",
+      "2023-12-12T19:30:00Z",
+      "20231208",
+      "desk macro",
+      "2023-12-09T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-13T08:30:00Z",
+      "2023-12-13T09:30:00Z",
+      "20231208",
+      "desk macro",
+      "2023-12-09T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-13T08:30:00Z",
+      "2023-12-13T09:30:00Z",
+      "ecb-cdx-20231211155149",
+      "ECB release",
+      "2023-12-11T15:51:49Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-13T09:30:00Z",
+      "2023-12-13T10:30:00Z",
+      "20231208",
+      "desk macro",
+      "2023-12-09T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-13T11:30:00Z",
+      "2023-12-13T12:30:00Z",
+      "20231208",
+      "desk macro",
+      "2023-12-09T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2023-12-13T13:00:00Z",
+      "2023-12-13T14:00:00Z",
+      "20231208",
+      "desk macro",
+      "2023-12-09T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-22T08:30:00Z",
+      "2024-01-22T09:30:00Z",
+      "ecb-cdx-20240119122344",
+      "ECB release",
+      "2024-01-19T12:23:44Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-22T13:30:00Z",
+      "2024-01-22T23:30:00Z",
+      "ecb-cdx-20240119122344",
+      "ECB appearance or day-only",
+      "2024-01-19T12:23:44Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-22T14:30:00Z",
+      "2024-01-22T15:30:00Z",
+      "mufg0119.html",
+      "MUFG weekly macro",
+      "2024-01-20T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-23T08:30:00Z",
+      "2024-01-23T09:30:00Z",
+      "ecb-cdx-20240119122344",
+      "ECB release",
+      "2024-01-19T12:23:44Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-23T08:30:00Z",
+      "2024-01-23T09:30:00Z",
+      "mufg0119.html",
+      "MUFG weekly macro",
+      "2024-01-20T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-23T13:30:00Z",
+      "2024-01-23T14:30:00Z",
+      "ecb-cdx-20240119122344",
+      "ECB release",
+      "2024-01-19T12:23:44Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-23T14:30:00Z",
+      "2024-01-23T15:30:00Z",
+      "ff-vintages/20240121073242.html",
+      "Consumer Confidence",
+      "2024-01-21T07:32:42Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-23T22:30:00Z",
+      "2024-01-24T23:30:00Z",
+      "ff-vintages/20240121073242.html",
+      "Bundesbank monthly report, published date only",
+      "2024-01-21T07:32:42Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-24T07:45:00Z",
+      "2024-01-24T08:45:00Z",
+      "ff-vintages/20240121073242.html",
+      "French Flash Manufacturing PMI",
+      "2024-01-21T07:32:42Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-24T07:45:00Z",
+      "2024-01-24T08:45:00Z",
+      "mufg0119.html",
+      "MUFG weekly macro",
+      "2024-01-20T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-24T08:00:00Z",
+      "2024-01-24T09:00:00Z",
+      "mufg0119.html",
+      "MUFG weekly macro",
+      "2024-01-20T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-24T08:30:00Z",
+      "2024-01-24T09:30:00Z",
+      "ecb-cdx-20240119122344",
+      "ECB release",
+      "2024-01-19T12:23:44Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-24T08:30:00Z",
+      "2024-01-24T09:30:00Z",
+      "mufg0119.html",
+      "MUFG weekly macro",
+      "2024-01-20T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-24T14:15:00Z",
+      "2024-01-24T15:15:00Z",
+      "mufg0119.html",
+      "MUFG weekly macro",
+      "2024-01-20T05:00:00Z"
+    ],
+    [
+      "EURUSD",
+      "2024-01-24T22:30:00Z",
+      "2024-01-25T23:30:00Z",
+      "ecb-cdx-20240119122344",
+      "ECB appearance or day-only",
+      "2024-01-19T12:23:44Z"
+    ]
+  ],
+  "excluded_columns": [
+    "pair",
+    "start_utc",
+    "end_utc",
+    "source",
+    "reason",
+    "available_by_utc"
+  ]
+}

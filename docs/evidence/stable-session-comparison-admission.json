@@ -1,0 +1,74 @@
+{
+  "schema": "stable-session-comparison-admission/1",
+  "plan_sha256": "d7d6958bdff7a3c6e9c72c49fd2a289b9402237f6afbfee6c83995b265825227",
+  "eligibility_sha256": "755cddc152f2d51bf8add928ac6d26b7e5611ba765b3e9b5d6c1b8617de976d1",
+  "scope": "January 2024 development",
+  "pairs": {
+    "EURUSD": {
+      "evaluated_cutoffs": 6072,
+      "eligible_cutoffs": 0,
+      "eligible_intervals": 0,
+      "status": "INSUFFICIENT_ELIGIBLE_INPUTS",
+      "admitted_opportunities": 0,
+      "admitted_by_regime": {
+        "BOX": 0,
+        "UPTREND": 0,
+        "DOWNTREND": 0
+      },
+      "arms": {
+        "FIRST_TOUCH": {
+          "simulated_entries": 0,
+          "closed_trades": 0,
+          "base_net_per_opportunity": null,
+          "doubled_cost_net_per_opportunity": null
+        },
+        "CONFIRMED_RETEST": {
+          "simulated_entries": 0,
+          "closed_trades": 0,
+          "base_net_per_opportunity": null,
+          "doubled_cost_net_per_opportunity": null
+        }
+      },
+      "trading_days_with_simulated_fills": 0,
+      "governed_replay_started": false,
+      "paired_confirmation_minus_first_touch": {
+        "base": null,
+        "doubled_cost": null
+      }
+    },
+    "USDJPY": {
+      "evaluated_cutoffs": 6072,
+      "eligible_cutoffs": 0,
+      "eligible_intervals": 0,
+      "status": "INSUFFICIENT_ELIGIBLE_INPUTS",
+      "admitted_opportunities": 0,
+      "admitted_by_regime": {
+        "BOX": 0,
+        "UPTREND": 0,
+        "DOWNTREND": 0
+      },
+      "arms": {
+        "FIRST_TOUCH": {
+          "simulated_entries": 0,
+          "closed_trades": 0,
+          "base_net_per_opportunity": null,
+          "doubled_cost_net_per_opportunity": null
+        },
+        "CONFIRMED_RETEST": {
+          "simulated_entries": 0,
+          "closed_trades": 0,
+          "base_net_per_opportunity": null,
+          "doubled_cost_net_per_opportunity": null
+        }
+      },
+      "trading_days_with_simulated_fills": 0,
+      "governed_replay_started": false,
+      "paired_confirmation_minus_first_touch": {
+        "base": null,
+        "doubled_cost": null
+      }
+    }
+  },
+  "interpretation": "With no eligible interval the observed opportunity sample is empty. Both arms have undefined after-cost expectancy and neither can be ranked. A positive interval count only admits a governed replay, without scoring either method.",
+  "execution_enabled": false
+}

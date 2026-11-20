@@ -1,0 +1,24 @@
+# January 2024 FX quote clock
+
+Use the fingerprinted Dukascopy bid/ask ticks on the dates admitted by the [daily clock receipt](../evidence/stable-clock-january-2024.json). EUR/USD and USD/JPY each passed on 22 of 23 January weekdays. January 1 lacked the required observations. Each pair passed on 21 November and 19 December weekdays for warmup. A clock pass makes a date eligible for the calendar and session-quality checks. At a simulated entry the original quote must still have arrived under the existing 250 ms modeled availability delay and be at most two seconds old.
+
+| Evidence | EUR/USD | USD/JPY | What it establishes |
+| --- | ---: | ---: | --- |
+| Native January ticks | 2,173,021 | 3,725,512 | Six monthly development partitions across the two pairs and the three months have monotonically increasing millisecond labels, finite positive bids and uncrossed asks. |
+| January ticks with identical timestamp, bid and ask in HistData | 2,162,203 | 3,725,512 | The two archives reproduce essentially the same stream in this month. Separate downloads therefore provide an alignment and transcription check only. |
+| Median same-minute return correlation with independent GMO FX BID candles on admitted January dates | 0.9960 | 0.9958 | Zero offset beat both one-minute and one-hour alternatives, in both directions, on every admitted date. |
+| Kraken fiat trades, matched minute changes at 09:00–11:00 UTC on January 9, 16, 30 | 120, 120, 106 | 1, 0, 0 | EUR/USD favored zero offset all three times. The yen trade tape was too thin. In both pairs the one-second comparison failed to show a reliable cross-venue subsecond lag. |
+
+The native archive curator documents UTC millisecond timestamps. The Parquet physical type has microsecond capacity. The check verifies that every observed time is divisible by 1,000 microseconds. The archive comparison uses the fixed-EST mapping published by HistData. GMO independently publishes minute start times in Unix milliseconds. Its trading-date partition rolls at 06:00 Japan time. Each GMO closing bid is compared strictly before the *next* minute edge in the native ticks. A study date samples the three fixed hours beginning at 02:00, 09:00 and 15:00 UTC. Correlations compare returns on identical common intervals for every tested shift. No price outcome or strategy action is used to fit a clock offset. [Native archive and schema](https://huggingface.co/datasets/expected-value/dukascopy-ticks/blob/2c91278a85c3479b0c3453eb8f3f3402f3b2ecf3/README.md) · [Dukascopy specification](https://wiki.dukascopy.com/en/development/data-export) · [HistData specification](https://www.histdata.com/f-a-q/data-files-detailed-specification/) · [GMO FX API](https://api.coin.z.com/fxdocs/en/#klines) · [Kraken comparison](../evidence/stable-clock-fiat-tape-january-2024.json)
+
+The verdict covers civil-time alignment and native source-age arithmetic in these development files. It cannot certify each broker's physical UTC offset, when a subscriber actually received a tick, attainable fills, or the mapping for a different season. Any historical session outcome remains conditional on its independent calendar, liquidity, execution and cost assumptions. Daily clock grades are historical data-quality checks, not an intraday strategy feature.
+
+## Reproduction
+
+From the research worktree, use Python with NumPy, the repository's `src` on the import path and `pyarrow==23.0.1` in an isolated research dependency directory. No broker environment changes are needed. The November–December 2023 HistData monthly ZIP files and receipts come from the [earlier development preparation](../evidence/data-driven-cpi-history-earlier-20261119.json). January 2024 comes from the [expanded development preparation](../evidence/data-driven-context-history-20261119.json).
+
+1. Run `python -m tools.research.stable_clock_gmo --fetch` to cache the 132 fixed public daily GMO BID files under `.local/stable-session-clock`.
+2. Run `python -m tools.research.stable_clock --fetch` to retrieve missing native files at their frozen revision, verify all six native fingerprints, check all dates and rebuild the daily receipt.
+3. Run `python -m tools.research.stable_clock_trades --fetch` for the supplemental fiat trade comparison. Omit `--fetch` on steps 2 and 3 for an offline replay using the existing cache. The comparison uses only historical public prices. Account credentials and subscriber records are outside its scope.
+
+An independent scalar implementation reproduced every lag correlation and matched-minute count for both pairs on January 9, 18 and 31. Planted zero, one-hour and two-second offsets verified the lag convention and exclusion logic. The zero offset passed and the two shifted controls failed. Raw archives remain private. The receipts contain aggregate results, requests and fingerprints.
