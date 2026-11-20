@@ -1,0 +1,45 @@
+{
+  "schema": "stable-session-retest-plan/1",
+  "parent": "e74f316",
+  "score_utc": [
+    "2024-01-01T00:00:00Z",
+    "2024-02-01T00:00:00Z"
+  ],
+  "warmup_only": "November and December 2023 where qualified",
+  "pairs": {
+    "EURUSD": {
+      "maximum_hold_minutes": 60
+    },
+    "USDJPY": {
+      "maximum_hold_minutes": 30
+    }
+  },
+  "qualification": {
+    "clock": "Verify the source/UTC relation separately per pair and interval independently of P&L. Establish timestamp provenance and subsecond support for the native two-second filter. Minute-return correlations alone cannot certify seconds. Distinguish observation freshness from transport/fill latency.",
+    "calendar": "Use advance timestamped editions for both currencies' required inflation, employment and policy decisions, minutes, press conferences and material scheduled policy communications. Record available-by time, coverage scope and verified omissions. Uncovered required categories yield WAIT; never infer clear from a blank feed.",
+    "blackout": "30 minutes before release through 30 minutes after its last relevant component ends. Block affected local day for date-only times. Unknown ending or overruns keep the exclusion open. Skip if the full prospective holding interval overlaps.",
+    "sessions": "Pinned Tokyo/London/New York definitions including overlaps. Full projected hold must fit in active, covered hours and avoid banking holidays or uncertain trading hours. End entry before rollover; no carry overnight.",
+    "stability": "Three consecutive complete M5 bars, same named session/overlap, from verified native bid/ask. Each of five minute buckets observed and maximum quote gap including bar edges <=60s. Bar median quoted spread and midpoint high-low <= nearest-rank 90th percentile in each metric of last 20 distinct prior valid comparable session dates at the identical local M5 slot. Use complete calendar-clear bars including past outliers. Never replace a missing warmup with a shorter history. New shock, interruption or lost eligibility resets the three-bar check."
+  },
+  "opportunity": {
+    "price_basis": "Completed H1/M15 midpoint structure. Earliest native fill after a signal and 250 ms availability, age at most two seconds, spread at most three pips. Check the native bid and ask and current eligibility again for each actual simulated entry.",
+    "trend": "Strict H1 pivots with 2 bars on either side, known at the second subsequent bar's close. Last two confirmed highs and lows within 24 complete H1 bars must both rise or both fall.",
+    "box": "If no qualified trend, prior 8 complete H1 bars set high/low, 2 tests per edge separated by an intervening H1 bar, width >=4 zone half-widths.",
+    "level": "First M15 close newly beyond prior directional swing or frozen box boundary, zone half-width 0.25 times prior closed M15 ATR(14). One active ID per pair, expire after eight M15 bars or loss of eligibility. A box origin keeps its original identity.",
+    "first_touch": "The first eligible native midpoint returning to the frozen zone after the breakout gives the control signal.",
+    "confirmed": "After that same touch, require a closed M15 back beyond the zone in the breakout direction. Fill only afterwards.",
+    "exit": "Stop beyond prior higher low/lower high or opposite box edge with 0.25 ATR buffer, 2R target or unchanged 60/30-minute maximum horizon. Shared existing lifecycle risk rules apply."
+  },
+  "economics": {
+    "risk_fraction_per_entry": 0.001,
+    "risk_fraction_aggregate": 0.001,
+    "daily_loss_fraction": 0.01,
+    "drawdown_fraction": 0.05,
+    "maximum_positions": 1,
+    "commission_usd_per_lot_per_side": 4,
+    "slippage_usd_per_lot_per_side": 2,
+    "stress": "Double ordinary spread and cost frictions. Baseline is modeled historical economics, not a broker fill guarantee.",
+    "decision": "Record original shared opportunities, WAIT as zero, unresolved exits separately. No eligible opportunities: means and advantage are null. Distinct pair verdicts; minimum 30 resolved actions for a claim, positive absolute and incremental net under base and doubled costs, positive after removal of best incremental day. Report calendar-day-block uncertainty if estimable."
+  },
+  "holdouts": "Historical 2025 Q4 and prospective 2026-11-23 through 2027-02-22 (exclusive) sealed; no trading, policy edit or automatic continuation."
+}
