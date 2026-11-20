@@ -1,0 +1,131 @@
+{
+  "program_sha256": "800a1059628af46acbec0bb2cf6a516239203805831891e039c653b287f50d62",
+  "score_receipts": {
+    "earlier": "ea7a1a4056a977fd47a8059cf532395f7e4415f7f5126d8591c065296554b116",
+    "primary": "d6af776f854c26932cbd57fea9a0267633c874242d64451fb822459cd4832202"
+  },
+  "source_specification": "https://github.com/binance/binance-public-data",
+  "interpretation": "Compare signed EUR/USDT 1m returns at UTC t with EUR/USD midpoint returns at vendor-labeled t+shift. A +60 match means the vendor labels the same movement one hour later. The proxy is a traded stablecoin pair, not a fiat fill, and closes include up to 250ms more activity than the modeled quote boundary. Only intervals with transactions in both Binance candles enter correlation. Five cases test the clock, not directional returns.",
+  "observations": [
+    {
+      "date": "2022-08-10",
+      "panel": "earlier",
+      "source_url": "https://data.binance.vision/data/spot/daily/klines/EURUSDT/1m/EURUSDT-1m-2022-08-10.zip",
+      "sha256": "a20588ee487a81dd9b7a619140e7061b011f1dfcdee8c29cc1c76db630f91ce3",
+      "archive_timestamp_unit": "millisecond",
+      "observed_first_minute_move_pips": 22.0,
+      "full": {
+        "matched_returns": 90,
+        "return_correlations": {
+          "-60": -0.055976,
+          "0": -0.052289,
+          "60": 0.55291
+        }
+      },
+      "excluding_first_five": {
+        "matched_returns": 85,
+        "return_correlations": {
+          "-60": -0.039291,
+          "0": -0.03454,
+          "60": 0.404973
+        }
+      }
+    },
+    {
+      "date": "2022-09-13",
+      "panel": "earlier",
+      "source_url": "https://data.binance.vision/data/spot/daily/klines/EURUSDT/1m/EURUSDT-1m-2022-09-13.zip",
+      "sha256": "b6f78d466e9a9210a10432b8873edb608460690ab66bc9d336b47e6b9a8242b3",
+      "archive_timestamp_unit": "millisecond",
+      "observed_first_minute_move_pips": -69.0,
+      "full": {
+        "matched_returns": 90,
+        "return_correlations": {
+          "-60": -0.067699,
+          "0": -0.05337,
+          "60": 0.935764
+        }
+      },
+      "excluding_first_five": {
+        "matched_returns": 85,
+        "return_correlations": {
+          "-60": -0.078738,
+          "0": -0.073876,
+          "60": 0.813161
+        }
+      }
+    },
+    {
+      "date": "2022-12-13",
+      "panel": "earlier",
+      "source_url": "https://data.binance.vision/data/spot/daily/klines/EURUSDT/1m/EURUSDT-1m-2022-12-13.zip",
+      "sha256": "bb54597fb526f575e6d634806831ff38975b2202188546684c246a9d45081969",
+      "archive_timestamp_unit": "millisecond",
+      "observed_first_minute_move_pips": 52.0,
+      "full": {
+        "matched_returns": 90,
+        "return_correlations": {
+          "-60": -0.086007,
+          "0": 0.806132,
+          "60": -0.161863
+        }
+      },
+      "excluding_first_five": {
+        "matched_returns": 85,
+        "return_correlations": {
+          "-60": -0.137764,
+          "0": 0.464654,
+          "60": -0.075367
+        }
+      }
+    },
+    {
+      "date": "2025-03-12",
+      "panel": "primary",
+      "source_url": "https://data.binance.vision/data/spot/daily/klines/EURUSDT/1m/EURUSDT-1m-2025-03-12.zip",
+      "sha256": "70fb8a768871065ed415f8762665361c20035c3b48f1be8467941593248774ed",
+      "archive_timestamp_unit": "microsecond",
+      "observed_first_minute_move_pips": 23.0,
+      "full": {
+        "matched_returns": 90,
+        "return_correlations": {
+          "-60": 0.015316,
+          "0": 0.943485,
+          "60": 0.107998
+        }
+      },
+      "excluding_first_five": {
+        "matched_returns": 85,
+        "return_correlations": {
+          "-60": 0.034303,
+          "0": 0.906404,
+          "60": 0.181061
+        }
+      }
+    },
+    {
+      "date": "2025-06-11",
+      "panel": "primary",
+      "source_url": "https://data.binance.vision/data/spot/daily/klines/EURUSDT/1m/EURUSDT-1m-2025-06-11.zip",
+      "sha256": "868593cf811d866bbfafc6ea5319b6ea619a2993c84bfc0b66aaf285462e4a9e",
+      "archive_timestamp_unit": "microsecond",
+      "observed_first_minute_move_pips": 32.0,
+      "full": {
+        "matched_returns": 90,
+        "return_correlations": {
+          "-60": -0.118215,
+          "0": -0.136185,
+          "60": 0.908063
+        }
+      },
+      "excluding_first_five": {
+        "matched_returns": 85,
+        "return_correlations": {
+          "-60": -0.150965,
+          "0": -0.127304,
+          "60": 0.758972
+        }
+      }
+    }
+  ]
+}

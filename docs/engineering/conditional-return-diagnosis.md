@@ -25,6 +25,8 @@ Two features of the experiment explain why a directional interpretation was frag
 
 ## What was still tradable after the announcement?
 
+**Subsequent clock finding.** The shared EUR/USD quote history is misaligned on the sampled European-summer CPI dates. The timing estimates in this section need reconstruction before use as post-release evidence. [Independent EUR/USD clock audit](cpi-release-gain-diagnosis.md#independent-utc-check)
+
 For each covered release in a development forward week, we took the first scheduled 15-minute decision after the study’s modeled information delay, subject to its eligibility checks. We compared the absolute movement from that point to the forecast horizon with an earlier control at the same UTC time, weekday, daylight-saving configuration and holiday status. Of 45 releases per pair, 24 EUR/USD events and 30 USD/JPY events had both eligible data and a matching control. The resulting sample describes these particular releases. The check uses midpoint movements before costs.
 
 | After the first decision | EUR/USD | USD/JPY |

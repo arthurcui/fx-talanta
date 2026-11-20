@@ -1,0 +1,1443 @@
+{
+  "schema": "eurusd-cpi-macro-profile/1",
+  "purpose": "Retrospective description of the 38 previously scored development dates. No strategy selection, probability-of-repetition estimate or timing validation.",
+  "units": "Consensus and BLS values in percent, forecast error in percentage points. Headline and core monthly rates are seasonally adjusted. Twelve-month rates are unadjusted.",
+  "survey_audit": "Used exact same vintage as frozen study. For all 37 PDFs, downloaded bytes matched the original ledger hash. Verified centre of consensus value between BNS and Latest, release and reference month on stated page using PDF word positions. For 2025-08-12 used the dated original ALM First table with survey numeric and Actual blank (normalized rows in original order headline_yoy, headline_mom, core_yoy, core_mom). Datetime bounds are publisher evidence, not actual receipt times.",
+  "actual_audit": "Table A of individual BLS publications, All items and All items less food and energy. Extracted latest seasonally adjusted monthly change and unadjusted 12-month change in each row. All headline YoY readings and survey inputs cross-checked against parent receipts. BLS body accessed through publisher-rendered text; no contemporaneous receipt or HTTP byte hash.",
+  "outcome_limitation": "Actions and net pips are transcribed from the original frozen model outputs solely for cohort comparisons. Those outputs require independent validation of quote clock/entry timing. The inflation measurements are components of the same release and overlap.",
+  "original_sources": {
+    "earlier": {
+      "results_sha256": "ea7a1a4056a977fd47a8059cf532395f7e4415f7f5126d8591c065296554b116",
+      "survey_catalog_sha256": "d6e158cfbc21a734cad53bd5c10e85feecd4c196c5ec35578f5170a3aa5989a4"
+    },
+    "primary": {
+      "results_sha256": "d6af776f854c26932cbd57fea9a0267633c874242d64451fb822459cd4832202",
+      "survey_catalog_sha256": "93267383c87331bf99aac88be6471f96919dccbdfecf69acb24b721acadde0d4"
+    }
+  },
+  "comparison": {
+    "classification_counts": {
+      "all_cooler": 8,
+      "one_direction_with_in_line": 13,
+      "all_hotter": 9,
+      "mixed": 6,
+      "all_in_line": 2
+    },
+    "all_four_same_nonzero": 17,
+    "other_strict_dates": 14,
+    "other_strict_changed_actions": 3,
+    "other_strict_incremental_net_pips": 4.6,
+    "focal_dates": [
+      "2022-08-10",
+      "2022-09-13",
+      "2025-06-11"
+    ]
+  },
+  "observations": [
+    {
+      "date": "2020-11-12",
+      "panel": "earlier",
+      "reference_period": "2020-10",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20201106.pdf",
+      "survey_available_by_utc": "2020-11-07T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "9bcd1c257da6c6595a923fb5d9470630130c02588698e659471f1006f6ce7a2a",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_11122020.htm",
+      "actuals": {
+        "headline_yoy": "1.2",
+        "headline_mom": "0.0",
+        "core_mom": "0.0",
+        "core_yoy": "1.6"
+      },
+      "survey": {
+        "headline_yoy": "1.3",
+        "headline_mom": "0.2",
+        "core_mom": "0.2",
+        "core_yoy": "1.8"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.1",
+        "headline_mom": "-0.2",
+        "core_mom": "-0.2",
+        "core_yoy": "-0.2"
+      },
+      "classification": "all_cooler",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2020-12-10",
+      "panel": "earlier",
+      "reference_period": "2020-11",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20201204.pdf",
+      "survey_available_by_utc": "2020-12-05T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "f0b980c7c48d69f50b60bddb1b9c87e03ba776fc49c2edea0716a04eb8b8ab10",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_12102020.htm",
+      "actuals": {
+        "headline_yoy": "1.2",
+        "headline_mom": "0.2",
+        "core_mom": "0.2",
+        "core_yoy": "1.6"
+      },
+      "survey": {
+        "headline_yoy": "1.1",
+        "headline_mom": "0.1",
+        "core_mom": "0.1",
+        "core_yoy": "1.6"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.1",
+        "core_mom": "0.1",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2021-01-13",
+      "panel": "earlier",
+      "reference_period": "2020-12",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20210108.pdf",
+      "survey_available_by_utc": "2021-01-09T12:00:00Z",
+      "survey_identity": {
+        "page": 5,
+        "pdf_sha256": "6282c6e4e3813d9394ad207300547b3af6101b0596ca3392aea1c9438c53f94f",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_01132021.htm",
+      "actuals": {
+        "headline_yoy": "1.4",
+        "headline_mom": "0.4",
+        "core_mom": "0.1",
+        "core_yoy": "1.6"
+      },
+      "survey": {
+        "headline_yoy": "1.3",
+        "headline_mom": "0.4",
+        "core_mom": "0.1",
+        "core_yoy": "1.6"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.0",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "WAIT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": -2.7
+    },
+    {
+      "date": "2021-02-10",
+      "panel": "earlier",
+      "reference_period": "2021-01",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20210205.pdf",
+      "survey_available_by_utc": "2021-02-06T16:03:43Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "fa19895790de70f2acbe4fbec98056edc8ddc28e0fcd1b7b1b13d336db7fd21d",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_02102021.htm",
+      "actuals": {
+        "headline_yoy": "1.4",
+        "headline_mom": "0.3",
+        "core_mom": "0.0",
+        "core_yoy": "1.4"
+      },
+      "survey": {
+        "headline_yoy": "1.5",
+        "headline_mom": "0.3",
+        "core_mom": "0.2",
+        "core_yoy": "1.5"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.1",
+        "headline_mom": "0.0",
+        "core_mom": "-0.2",
+        "core_yoy": "-0.1"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "LONG"
+      ],
+      "original_incremental_net_pips": -4.2
+    },
+    {
+      "date": "2021-03-10",
+      "panel": "earlier",
+      "reference_period": "2021-02",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20210305.pdf",
+      "survey_available_by_utc": "2021-03-06T12:00:00Z",
+      "survey_identity": {
+        "page": 8,
+        "pdf_sha256": "2b1342fb29cc253a92ba1abfabe5f414a2df8ea1ed752ed27183091669a33c60",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_03102021.htm",
+      "actuals": {
+        "headline_yoy": "1.7",
+        "headline_mom": "0.4",
+        "core_mom": "0.1",
+        "core_yoy": "1.3"
+      },
+      "survey": {
+        "headline_yoy": "1.7",
+        "headline_mom": "0.4",
+        "core_mom": "0.2",
+        "core_yoy": "1.4"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.0",
+        "headline_mom": "0.0",
+        "core_mom": "-0.1",
+        "core_yoy": "-0.1"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2021-05-12",
+      "panel": "earlier",
+      "reference_period": "2021-04",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20210507.pdf",
+      "survey_available_by_utc": "2021-05-08T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "18924689d2fd45b6c2ab5526e33a82010d0ad4052c7f8f1a654458101b03f51e",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_05122021.htm",
+      "actuals": {
+        "headline_yoy": "4.2",
+        "headline_mom": "0.8",
+        "core_mom": "0.9",
+        "core_yoy": "3.0"
+      },
+      "survey": {
+        "headline_yoy": "3.6",
+        "headline_mom": "0.2",
+        "core_mom": "0.3",
+        "core_yoy": "2.3"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.6",
+        "headline_mom": "0.6",
+        "core_mom": "0.6",
+        "core_yoy": "0.7"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "WAIT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 7.9
+    },
+    {
+      "date": "2021-06-10",
+      "panel": "earlier",
+      "reference_period": "2021-05",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20210604.pdf",
+      "survey_available_by_utc": "2021-06-05T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "c56eaadb4cfd537fca6ea1f96a66b8e2be6f45a6aab5bc0a2d2a59462c7ede63",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_06102021.htm",
+      "actuals": {
+        "headline_yoy": "5.0",
+        "headline_mom": "0.6",
+        "core_mom": "0.7",
+        "core_yoy": "3.8"
+      },
+      "survey": {
+        "headline_yoy": "4.5",
+        "headline_mom": "0.4",
+        "core_mom": "0.4",
+        "core_yoy": "3.3"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.5",
+        "headline_mom": "0.2",
+        "core_mom": "0.3",
+        "core_yoy": "0.5"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "WAIT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": -10.0
+    },
+    {
+      "date": "2021-08-11",
+      "panel": "earlier",
+      "reference_period": "2021-07",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20210806.pdf",
+      "survey_available_by_utc": "2021-08-07T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "aa771d9b9cb7ab02cec546e7b1de54d6ba5007f8fd691bda79ace54af77b21b9",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_08112021.htm",
+      "actuals": {
+        "headline_yoy": "5.4",
+        "headline_mom": "0.5",
+        "core_mom": "0.3",
+        "core_yoy": "4.3"
+      },
+      "survey": {
+        "headline_yoy": "5.3",
+        "headline_mom": "0.5",
+        "core_mom": "0.4",
+        "core_yoy": "4.3"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.0",
+        "core_mom": "-0.1",
+        "core_yoy": "0.0"
+      },
+      "classification": "mixed",
+      "original_recorded_actions": [
+        "WAIT",
+        "WAIT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2021-10-13",
+      "panel": "earlier",
+      "reference_period": "2021-09",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20211008.pdf",
+      "survey_available_by_utc": "2021-10-09T12:11:36Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "65f0645e199086be66b455020ceb5f97d337682c371f47a1851cbfbbb9d86062",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_10132021.htm",
+      "actuals": {
+        "headline_yoy": "5.4",
+        "headline_mom": "0.4",
+        "core_mom": "0.2",
+        "core_yoy": "4.0"
+      },
+      "survey": {
+        "headline_yoy": "5.3",
+        "headline_mom": "0.3",
+        "core_mom": "0.2",
+        "core_yoy": "4.1"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.1",
+        "core_mom": "0.0",
+        "core_yoy": "-0.1"
+      },
+      "classification": "mixed",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2021-11-10",
+      "panel": "earlier",
+      "reference_period": "2021-10",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20211105.pdf",
+      "survey_available_by_utc": "2021-11-06T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "320b9697f1b70f2b6525430ab94194a5284272ab914204c756ac9413acf42023",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_11102021.htm",
+      "actuals": {
+        "headline_yoy": "6.2",
+        "headline_mom": "0.9",
+        "core_mom": "0.6",
+        "core_yoy": "4.6"
+      },
+      "survey": {
+        "headline_yoy": "5.8",
+        "headline_mom": "0.5",
+        "core_mom": "0.4",
+        "core_yoy": "4.3"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.4",
+        "headline_mom": "0.4",
+        "core_mom": "0.2",
+        "core_yoy": "0.3"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2021-12-10",
+      "panel": "earlier",
+      "reference_period": "2021-11",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20211203.pdf",
+      "survey_available_by_utc": "2021-12-04T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "0fb16a53d5b548fbcf3334efe494273f519d00f78eecf0263855f3ab052d0b2d",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_12102021.htm",
+      "actuals": {
+        "headline_yoy": "6.8",
+        "headline_mom": "0.8",
+        "core_mom": "0.5",
+        "core_yoy": "4.9"
+      },
+      "survey": {
+        "headline_yoy": "6.8",
+        "headline_mom": "0.7",
+        "core_mom": "0.5",
+        "core_yoy": "4.9"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.0",
+        "headline_mom": "0.1",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2022-01-12",
+      "panel": "earlier",
+      "reference_period": "2021-12",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20220107.pdf",
+      "survey_available_by_utc": "2022-01-11T13:06:49Z",
+      "survey_identity": {
+        "page": 5,
+        "pdf_sha256": "7f46dfbd4b9066200ec59f35172486d48f2301d7cf699c20fee0e0c8949743c0",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_01122022.htm",
+      "actuals": {
+        "headline_yoy": "7.0",
+        "headline_mom": "0.5",
+        "core_mom": "0.6",
+        "core_yoy": "5.5"
+      },
+      "survey": {
+        "headline_yoy": "7.1",
+        "headline_mom": "0.4",
+        "core_mom": "0.5",
+        "core_yoy": "5.4"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.1",
+        "headline_mom": "0.1",
+        "core_mom": "0.1",
+        "core_yoy": "0.1"
+      },
+      "classification": "mixed",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2022-02-10",
+      "panel": "earlier",
+      "reference_period": "2022-01",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20220204.pdf",
+      "survey_available_by_utc": "2022-02-05T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "3a5b62e8273e27f08e1b60b296e5779c1c75d16f314654af20e30df81f5242a7",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_02102022.htm",
+      "actuals": {
+        "headline_yoy": "7.5",
+        "headline_mom": "0.6",
+        "core_mom": "0.6",
+        "core_yoy": "6.0"
+      },
+      "survey": {
+        "headline_yoy": "7.3",
+        "headline_mom": "0.5",
+        "core_mom": "0.5",
+        "core_yoy": "5.9"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.2",
+        "headline_mom": "0.1",
+        "core_mom": "0.1",
+        "core_yoy": "0.1"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2022-03-10",
+      "panel": "earlier",
+      "reference_period": "2022-02",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20220304.pdf",
+      "survey_available_by_utc": "2022-03-05T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "edbd445c585dc6ec3ae3b333a090d9fba7e630b63e0efc050ab1463cfaf0a525",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_03102022.htm",
+      "actuals": {
+        "headline_yoy": "7.9",
+        "headline_mom": "0.8",
+        "core_mom": "0.5",
+        "core_yoy": "6.4"
+      },
+      "survey": {
+        "headline_yoy": "7.9",
+        "headline_mom": "0.8",
+        "core_mom": "0.5",
+        "core_yoy": "6.4"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.0",
+        "headline_mom": "0.0",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "all_in_line",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2022-05-11",
+      "panel": "earlier",
+      "reference_period": "2022-04",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20220506.pdf",
+      "survey_available_by_utc": "2022-05-07T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "ee92f0297f0245a5adbfa633d340dadf35fb68010e784a22ae62e7bdbac88eae",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_05112022.htm",
+      "actuals": {
+        "headline_yoy": "8.3",
+        "headline_mom": "0.3",
+        "core_mom": "0.6",
+        "core_yoy": "6.2"
+      },
+      "survey": {
+        "headline_yoy": "8.1",
+        "headline_mom": "0.2",
+        "core_mom": "0.4",
+        "core_yoy": "6.0"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.2",
+        "headline_mom": "0.1",
+        "core_mom": "0.2",
+        "core_yoy": "0.2"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "WAIT",
+        "WAIT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2022-07-13",
+      "panel": "earlier",
+      "reference_period": "2022-06",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20220708.pdf",
+      "survey_available_by_utc": "2022-07-09T12:00:00Z",
+      "survey_identity": {
+        "page": 8,
+        "pdf_sha256": "17352bdc5c25b3a5b37f005a06817b8d35b5cdfaf95ff76412f7b24b210fbd97",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_07132022.htm",
+      "actuals": {
+        "headline_yoy": "9.1",
+        "headline_mom": "1.3",
+        "core_mom": "0.7",
+        "core_yoy": "5.9"
+      },
+      "survey": {
+        "headline_yoy": "8.8",
+        "headline_mom": "1.1",
+        "core_mom": "0.6",
+        "core_yoy": "5.8"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.3",
+        "headline_mom": "0.2",
+        "core_mom": "0.1",
+        "core_yoy": "0.1"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "WAIT",
+        "WAIT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2022-08-10",
+      "panel": "earlier",
+      "reference_period": "2022-07",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20220805.pdf",
+      "survey_available_by_utc": "2022-08-06T14:18:27Z",
+      "survey_identity": {
+        "page": 9,
+        "pdf_sha256": "6cc8ae36053f080ce664526f18e6d58b3c8aa1ac2ca57a49da9044a74a4c8734",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_08102022.htm",
+      "actuals": {
+        "headline_yoy": "8.5",
+        "headline_mom": "0.0",
+        "core_mom": "0.3",
+        "core_yoy": "5.9"
+      },
+      "survey": {
+        "headline_yoy": "8.7",
+        "headline_mom": "0.2",
+        "core_mom": "0.5",
+        "core_yoy": "6.1"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.2",
+        "headline_mom": "-0.2",
+        "core_mom": "-0.2",
+        "core_yoy": "-0.2"
+      },
+      "classification": "all_cooler",
+      "original_recorded_actions": [
+        "WAIT",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 89.3
+    },
+    {
+      "date": "2022-09-13",
+      "panel": "earlier",
+      "reference_period": "2022-08",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20220909.pdf",
+      "survey_available_by_utc": "2022-09-10T12:00:00Z",
+      "survey_identity": {
+        "page": 5,
+        "pdf_sha256": "454bb4035eea81ea0f510e10f3d2a7d012bc51a4892dccd3a08eb8a5d51b9bf0",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_09132022.htm",
+      "actuals": {
+        "headline_yoy": "8.3",
+        "headline_mom": "0.1",
+        "core_mom": "0.6",
+        "core_yoy": "6.3"
+      },
+      "survey": {
+        "headline_yoy": "8.1",
+        "headline_mom": "-0.1",
+        "core_mom": "0.3",
+        "core_yoy": "6.1"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.2",
+        "headline_mom": "0.2",
+        "core_mom": "0.3",
+        "core_yoy": "0.2"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "LONG",
+        "WAIT"
+      ],
+      "original_incremental_net_pips": 130.5
+    },
+    {
+      "date": "2022-10-13",
+      "panel": "earlier",
+      "reference_period": "2022-09",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20221007.pdf",
+      "survey_available_by_utc": "2022-10-08T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "b16b86992473d2ebfd653774fe51e45f003fdcf04837cccacf57c85e17619f28",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_10132022.htm",
+      "actuals": {
+        "headline_yoy": "8.2",
+        "headline_mom": "0.4",
+        "core_mom": "0.6",
+        "core_yoy": "6.6"
+      },
+      "survey": {
+        "headline_yoy": "8.1",
+        "headline_mom": "0.2",
+        "core_mom": "0.4",
+        "core_yoy": "6.5"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.2",
+        "core_mom": "0.2",
+        "core_yoy": "0.1"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2022-11-10",
+      "panel": "earlier",
+      "reference_period": "2022-10",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20221104.pdf",
+      "survey_available_by_utc": "2022-11-07T16:43:14Z",
+      "survey_identity": {
+        "page": 8,
+        "pdf_sha256": "2aae8c1545e72e836942640b19bc895ed82f8a245583c0f6d96851a8d33a997f",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_11102022.htm",
+      "actuals": {
+        "headline_yoy": "7.7",
+        "headline_mom": "0.4",
+        "core_mom": "0.3",
+        "core_yoy": "6.3"
+      },
+      "survey": {
+        "headline_yoy": "7.9",
+        "headline_mom": "0.6",
+        "core_mom": "0.5",
+        "core_yoy": "6.5"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.2",
+        "headline_mom": "-0.2",
+        "core_mom": "-0.2",
+        "core_yoy": "-0.2"
+      },
+      "classification": "all_cooler",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2022-12-13",
+      "panel": "earlier",
+      "reference_period": "2022-11",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20221209.pdf",
+      "survey_available_by_utc": "2022-12-12T03:20:06Z",
+      "survey_identity": {
+        "page": 9,
+        "pdf_sha256": "4af80d5e512219f13bc65fadcbab54d762c5e4003fd85e56330cffdbcfe51332",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_12132022.htm",
+      "actuals": {
+        "headline_yoy": "7.1",
+        "headline_mom": "0.1",
+        "core_mom": "0.2",
+        "core_yoy": "6.0"
+      },
+      "survey": {
+        "headline_yoy": "7.3",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "6.1"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.2",
+        "headline_mom": "-0.2",
+        "core_mom": "-0.1",
+        "core_yoy": "-0.1"
+      },
+      "classification": "all_cooler",
+      "original_recorded_actions": [
+        "SHORT",
+        "WAIT"
+      ],
+      "original_incremental_net_pips": 6.7
+    },
+    {
+      "date": "2023-01-12",
+      "panel": "earlier",
+      "reference_period": "2022-12",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20230106.pdf",
+      "survey_available_by_utc": "2023-01-07T12:00:00Z",
+      "survey_identity": {
+        "page": 5,
+        "pdf_sha256": "2ec4aad5d1025286be880acf862ad39554126151bb76fe9cee94e45bbb1f91c9",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_01122023.htm",
+      "actuals": {
+        "headline_yoy": "6.5",
+        "headline_mom": "-0.1",
+        "core_mom": "0.3",
+        "core_yoy": "5.7"
+      },
+      "survey": {
+        "headline_yoy": "6.5",
+        "headline_mom": "0.0",
+        "core_mom": "0.3",
+        "core_yoy": "5.7"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.0",
+        "headline_mom": "-0.1",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2023-02-14",
+      "panel": "earlier",
+      "reference_period": "2023-01",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20230210.pdf",
+      "survey_available_by_utc": "2023-02-11T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "4b5d5e7110c765667c1f6264610a8ead5c1a9d67263c9a49b77175703ae6b757",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_02142023.htm",
+      "actuals": {
+        "headline_yoy": "6.4",
+        "headline_mom": "0.5",
+        "core_mom": "0.4",
+        "core_yoy": "5.6"
+      },
+      "survey": {
+        "headline_yoy": "6.2",
+        "headline_mom": "0.5",
+        "core_mom": "0.4",
+        "core_yoy": "5.5"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.2",
+        "headline_mom": "0.0",
+        "core_mom": "0.0",
+        "core_yoy": "0.1"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2023-08-10",
+      "panel": "earlier",
+      "reference_period": "2023-07",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/daily-points/dailypoints_2023-08-10.pdf",
+      "survey_available_by_utc": "2023-08-10T12:25:00Z",
+      "survey_identity": {
+        "page": 1,
+        "pdf_sha256": "9ef13a1b6093886b3ca7084e163d31e5f08560bb10d211f4ba98d6183207f6a6",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_08102023.htm",
+      "actuals": {
+        "headline_yoy": "3.2",
+        "headline_mom": "0.2",
+        "core_mom": "0.2",
+        "core_yoy": "4.7"
+      },
+      "survey": {
+        "headline_yoy": "3.3",
+        "headline_mom": "0.2",
+        "core_mom": "0.2",
+        "core_yoy": "4.7"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.1",
+        "headline_mom": "0.0",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "WAIT"
+      ],
+      "original_incremental_net_pips": -3.1
+    },
+    {
+      "date": "2023-09-13",
+      "panel": "earlier",
+      "reference_period": "2023-08",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20230908.pdf",
+      "survey_available_by_utc": "2023-09-09T12:00:00Z",
+      "survey_identity": {
+        "page": 8,
+        "pdf_sha256": "415f69bcc0fa15fac15ca9e7501807ff253d5d734a5ef980c22481b2cb3f38b9",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_09132023.htm",
+      "actuals": {
+        "headline_yoy": "3.7",
+        "headline_mom": "0.6",
+        "core_mom": "0.3",
+        "core_yoy": "4.3"
+      },
+      "survey": {
+        "headline_yoy": "3.6",
+        "headline_mom": "0.6",
+        "core_mom": "0.2",
+        "core_yoy": "4.3"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.0",
+        "core_mom": "0.1",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2023-10-12",
+      "panel": "earlier",
+      "reference_period": "2023-09",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20231006.pdf",
+      "survey_available_by_utc": "2023-10-07T12:00:00Z",
+      "survey_identity": {
+        "page": 8,
+        "pdf_sha256": "5fe0c92c7980456e0657463713ebc750c9c9e80f0dd0044f1b2b89a549878b11",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_10122023.htm",
+      "actuals": {
+        "headline_yoy": "3.7",
+        "headline_mom": "0.4",
+        "core_mom": "0.3",
+        "core_yoy": "4.1"
+      },
+      "survey": {
+        "headline_yoy": "3.6",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "4.1"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.1",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2023-11-14",
+      "panel": "earlier",
+      "reference_period": "2023-10",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/daily-points/dailypoints_2023-11-14.pdf",
+      "survey_available_by_utc": "2023-11-14T12:09:04Z",
+      "survey_identity": {
+        "page": 1,
+        "pdf_sha256": "0e3dff4b5faa9c5a788853b440bb74d20cadf9c255be5ade3518b0d411a71be9",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_11142023.htm",
+      "actuals": {
+        "headline_yoy": "3.2",
+        "headline_mom": "0.0",
+        "core_mom": "0.2",
+        "core_yoy": "4.0"
+      },
+      "survey": {
+        "headline_yoy": "3.3",
+        "headline_mom": "0.1",
+        "core_mom": "0.3",
+        "core_yoy": "4.1"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.1",
+        "headline_mom": "-0.1",
+        "core_mom": "-0.1",
+        "core_yoy": "-0.1"
+      },
+      "classification": "all_cooler",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2023-12-12",
+      "panel": "earlier",
+      "reference_period": "2023-11",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20231208.pdf",
+      "survey_available_by_utc": "2023-12-09T12:00:00Z",
+      "survey_identity": {
+        "page": 8,
+        "pdf_sha256": "f7006b071b8fb3f56c8a4532042a8fadf42499ffc7e5053fcfb2b7441e205640",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_12122023.htm",
+      "actuals": {
+        "headline_yoy": "3.1",
+        "headline_mom": "0.1",
+        "core_mom": "0.3",
+        "core_yoy": "4.0"
+      },
+      "survey": {
+        "headline_yoy": "3.1",
+        "headline_mom": "0.0",
+        "core_mom": "0.3",
+        "core_yoy": "4.0"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.0",
+        "headline_mom": "0.1",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2024-12-11",
+      "panel": "primary",
+      "reference_period": "2024-11",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20241206.pdf",
+      "survey_available_by_utc": "2024-12-07T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "ff27c39e2a232edb28c1c513e869a496ad78ea800304d872aff90dc30a629478",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_12112024.htm",
+      "actuals": {
+        "headline_yoy": "2.7",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "3.3"
+      },
+      "survey": {
+        "headline_yoy": "2.7",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "3.3"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.0",
+        "headline_mom": "0.0",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "all_in_line",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2025-01-15",
+      "panel": "primary",
+      "reference_period": "2024-12",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250110.pdf",
+      "survey_available_by_utc": "2025-01-11T12:00:00Z",
+      "survey_identity": {
+        "page": 8,
+        "pdf_sha256": "698f5000b198db1ff182ca49b6c17b350607980c351fc4cb648622c77675adff",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_01152025.htm",
+      "actuals": {
+        "headline_yoy": "2.9",
+        "headline_mom": "0.4",
+        "core_mom": "0.2",
+        "core_yoy": "3.2"
+      },
+      "survey": {
+        "headline_yoy": "2.9",
+        "headline_mom": "0.3",
+        "core_mom": "0.2",
+        "core_yoy": "3.3"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.0",
+        "headline_mom": "0.1",
+        "core_mom": "0.0",
+        "core_yoy": "-0.1"
+      },
+      "classification": "mixed",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2025-02-12",
+      "panel": "primary",
+      "reference_period": "2025-01",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250207.pdf",
+      "survey_available_by_utc": "2025-02-08T12:00:00Z",
+      "survey_identity": {
+        "page": 10,
+        "pdf_sha256": "774738e5ca47311a5ad8e89e5ed3c762ea8658c0502a66e2718479a1e14b0367",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_02122025.htm",
+      "actuals": {
+        "headline_yoy": "3.0",
+        "headline_mom": "0.5",
+        "core_mom": "0.4",
+        "core_yoy": "3.3"
+      },
+      "survey": {
+        "headline_yoy": "2.9",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "3.2"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.2",
+        "core_mom": "0.1",
+        "core_yoy": "0.1"
+      },
+      "classification": "all_hotter",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2025-03-12",
+      "panel": "primary",
+      "reference_period": "2025-02",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250307.pdf",
+      "survey_available_by_utc": "2025-03-08T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "3850a7151e9d8f9cf97f8376cec8cbc0616b7bbd3b5dcac03a06793dcc3f6d8f",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_03122025.htm",
+      "actuals": {
+        "headline_yoy": "2.8",
+        "headline_mom": "0.2",
+        "core_mom": "0.2",
+        "core_yoy": "3.1"
+      },
+      "survey": {
+        "headline_yoy": "2.9",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "3.2"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.1",
+        "headline_mom": "-0.1",
+        "core_mom": "-0.1",
+        "core_yoy": "-0.1"
+      },
+      "classification": "all_cooler",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2025-04-10",
+      "panel": "primary",
+      "reference_period": "2025-03",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250404.pdf",
+      "survey_available_by_utc": "2025-04-05T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "696b190380e2769ab83f05eda0a63927e7308185b6e4554c7c45f1bf6a48607f",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_04102025.htm",
+      "actuals": {
+        "headline_yoy": "2.4",
+        "headline_mom": "-0.1",
+        "core_mom": "0.1",
+        "core_yoy": "2.8"
+      },
+      "survey": {
+        "headline_yoy": "2.6",
+        "headline_mom": "0.1",
+        "core_mom": "0.3",
+        "core_yoy": "3.0"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.2",
+        "headline_mom": "-0.2",
+        "core_mom": "-0.2",
+        "core_yoy": "-0.2"
+      },
+      "classification": "all_cooler",
+      "original_recorded_actions": [
+        "SHORT",
+        "SHORT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2025-05-13",
+      "panel": "primary",
+      "reference_period": "2025-04",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250509.pdf",
+      "survey_available_by_utc": "2025-05-10T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "f7b76cd5acdf06200a5281f60bec7e4a100a80e57fc7b5c6ffce87b1c2fcdaf1",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_05132025.htm",
+      "actuals": {
+        "headline_yoy": "2.3",
+        "headline_mom": "0.2",
+        "core_mom": "0.2",
+        "core_yoy": "2.8"
+      },
+      "survey": {
+        "headline_yoy": "2.4",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "2.8"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.1",
+        "headline_mom": "-0.1",
+        "core_mom": "-0.1",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "WAIT",
+        "WAIT"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2025-06-11",
+      "panel": "primary",
+      "reference_period": "2025-05",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250606.pdf",
+      "survey_available_by_utc": "2025-06-07T12:00:00Z",
+      "survey_identity": {
+        "page": 6,
+        "pdf_sha256": "e433ba9fad6b04383c3e74a6c7fb260445a405fa05044453fc053db6d71648f7",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_06112025.htm",
+      "actuals": {
+        "headline_yoy": "2.4",
+        "headline_mom": "0.1",
+        "core_mom": "0.1",
+        "core_yoy": "2.8"
+      },
+      "survey": {
+        "headline_yoy": "2.5",
+        "headline_mom": "0.2",
+        "core_mom": "0.3",
+        "core_yoy": "2.9"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.1",
+        "headline_mom": "-0.1",
+        "core_mom": "-0.2",
+        "core_yoy": "-0.1"
+      },
+      "classification": "all_cooler",
+      "original_recorded_actions": [
+        "WAIT",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 40.7
+    },
+    {
+      "date": "2025-07-15",
+      "panel": "primary",
+      "reference_period": "2025-06",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250711.pdf",
+      "survey_available_by_utc": "2025-07-12T12:00:00Z",
+      "survey_identity": {
+        "page": 9,
+        "pdf_sha256": "a98ebb2d67678aa25188b812514660743e8ec03afe2bb5ebbdf37566317b6454",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_07152025.htm",
+      "actuals": {
+        "headline_yoy": "2.7",
+        "headline_mom": "0.3",
+        "core_mom": "0.2",
+        "core_yoy": "2.9"
+      },
+      "survey": {
+        "headline_yoy": "2.6",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "2.9"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.1",
+        "headline_mom": "0.0",
+        "core_mom": "-0.1",
+        "core_yoy": "0.0"
+      },
+      "classification": "mixed",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2025-08-12",
+      "panel": "primary",
+      "reference_period": "2025-07",
+      "survey_url": "https://www.almfirst.com/resources/beyond-the-headlines/august-11-2025-headlines",
+      "survey_available_by_utc": "2025-08-12T12:00:00Z",
+      "survey_identity": {
+        "header": "Date | Event | Survey | Actual | Prior",
+        "normalized_table_sha256": "5a1d2270fa08622140869926a0e9fb20b42f39d500d6ea516b3e38a73fa14390"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_08122025.htm",
+      "actuals": {
+        "headline_yoy": "2.7",
+        "headline_mom": "0.2",
+        "core_mom": "0.3",
+        "core_yoy": "3.1"
+      },
+      "survey": {
+        "headline_yoy": "2.80",
+        "headline_mom": "0.20",
+        "core_mom": "0.30",
+        "core_yoy": "3.00"
+      },
+      "surprise_pp": {
+        "headline_yoy": "-0.10",
+        "headline_mom": "0.00",
+        "core_mom": "0.00",
+        "core_yoy": "0.10"
+      },
+      "classification": "mixed",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    },
+    {
+      "date": "2025-09-11",
+      "panel": "primary",
+      "reference_period": "2025-08",
+      "survey_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250905.pdf",
+      "survey_available_by_utc": "2025-09-06T12:00:00Z",
+      "survey_identity": {
+        "page": 7,
+        "pdf_sha256": "99f093e66b12331e267ecc91b3368c6b3952bfe07c2d72c96cfe4ad93d991b03",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest"
+      },
+      "bls_url": "https://www.bls.gov/news.release/archives/cpi_09112025.htm",
+      "actuals": {
+        "headline_yoy": "2.9",
+        "headline_mom": "0.4",
+        "core_mom": "0.3",
+        "core_yoy": "3.1"
+      },
+      "survey": {
+        "headline_yoy": "2.9",
+        "headline_mom": "0.3",
+        "core_mom": "0.3",
+        "core_yoy": "3.1"
+      },
+      "surprise_pp": {
+        "headline_yoy": "0.0",
+        "headline_mom": "0.1",
+        "core_mom": "0.0",
+        "core_yoy": "0.0"
+      },
+      "classification": "one_direction_with_in_line",
+      "original_recorded_actions": [
+        "LONG",
+        "LONG"
+      ],
+      "original_incremental_net_pips": 0.0
+    }
+  ]
+}

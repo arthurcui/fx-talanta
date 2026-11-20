@@ -1,0 +1,2877 @@
+{
+  "schema": "external-fiat-clock-audit/1",
+  "program_sha256": "636bb4792156a0ddd119bd73444ae5a7058efe8328a3da02a7545cc434a98c9c",
+  "trade_source": "https://api.kraken.com/0/public/Trades",
+  "pair": "ZEURZUSD",
+  "trading_enabled": false,
+  "panels": {
+    "earlier": {
+      "score_receipt_sha256": "ea7a1a4056a977fd47a8059cf532395f7e4415f7f5126d8591c065296554b116",
+      "quote_file_sha256": "fc049fad556c29d9dda4d246902f047f3e6c3d61827fd278691ad761ce237e75"
+    },
+    "primary": {
+      "score_receipt_sha256": "d6af776f854c26932cbd57fea9a0267633c874242d64451fb822459cd4832202",
+      "quote_file_sha256": "e99ce5a6978576dcd8e3899970d335764ecb80f877a68c74043ddb52c9d5e8b3"
+    }
+  },
+  "events": [
+    {
+      "release_utc": "2020-11-12T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 784,
+      "pages": [
+        {
+          "since": "1605186720000000000",
+          "response_sha256": "edf0eb95180b9064b910344a9d257e097f351eee54c67b5c6254a531157223cf"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": null,
+      "external_following_60m_pips": -7.099999999999884,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -6.550000000000722,
+          "following_60m_pips": -1.7000000000022553
+        },
+        "0": {
+          "first_15m_pips": -2.20000000000109,
+          "following_60m_pips": -5.349999999997301
+        },
+        "60": {
+          "first_15m_pips": 3.049999999999997,
+          "following_60m_pips": 17.249999999999766
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 88,
+          "return_correlation": 0.05972487463973938,
+          "median_absolute_price_difference_pips": 13.499999999999623
+        },
+        "0": {
+          "matched_minutes": 88,
+          "return_correlation": 0.3878386462682714,
+          "median_absolute_price_difference_pips": 11.549999999999061
+        },
+        "60": {
+          "matched_minutes": 88,
+          "return_correlation": -0.16814233637947343,
+          "median_absolute_price_difference_pips": 11.07499999999928
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.05956548019806774,
+          "median_absolute_price_difference_pips": 13.27500000000037
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.41075781406605144,
+          "median_absolute_price_difference_pips": 11.124999999998497
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.17377580899360373,
+          "median_absolute_price_difference_pips": 12.049999999999006
+        }
+      }
+    },
+    {
+      "release_utc": "2020-12-10T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 508,
+      "pages": [
+        {
+          "since": "1607605920000000000",
+          "response_sha256": "7117b2ae4969d14e698d0acac9524f8fdc335ad14e3aaffbdaf6febc98b8cf10"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 11.599999999998278,
+      "external_following_60m_pips": 4.8000000000003595,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 6.050000000001887,
+          "following_60m_pips": 40.84999999999894
+        },
+        "0": {
+          "first_15m_pips": 21.34999999999998,
+          "following_60m_pips": -0.4999999999988347
+        },
+        "60": {
+          "first_15m_pips": 23.499999999998522,
+          "following_60m_pips": 2.749999999998032
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 73,
+          "return_correlation": 0.3370382125612352,
+          "median_absolute_price_difference_pips": 13.150000000001771
+        },
+        "0": {
+          "matched_minutes": 73,
+          "return_correlation": 0.3386018078502264,
+          "median_absolute_price_difference_pips": 9.900000000000464
+        },
+        "60": {
+          "matched_minutes": 73,
+          "return_correlation": 0.2052456911884226,
+          "median_absolute_price_difference_pips": 21.500000000000963
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 67,
+          "return_correlation": 0.34514560495937413,
+          "median_absolute_price_difference_pips": 13.000000000000789
+        },
+        "0": {
+          "matched_minutes": 67,
+          "return_correlation": 0.33628051783283236,
+          "median_absolute_price_difference_pips": 9.00000000000123
+        },
+        "60": {
+          "matched_minutes": 67,
+          "return_correlation": 0.17655291723434907,
+          "median_absolute_price_difference_pips": 22.649999999999615
+        }
+      }
+    },
+    {
+      "release_utc": "2021-01-13T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 1507,
+      "pages": [
+        {
+          "since": "1610543520000000000",
+          "response_sha256": "4fc192be2bbe47241726d57099325d0c147130f747b74d38042fd69858ab2188"
+        },
+        {
+          "since": "1610547400578871344",
+          "response_sha256": "446c4eeb6eebbf714acf53c1f23ad5270c3d6617518368df35042c6f097b6e30"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": -1.4999999999987246,
+      "external_following_60m_pips": 5.899999999998684,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 4.500000000002835,
+          "following_60m_pips": -6.300000000001305
+        },
+        "0": {
+          "first_15m_pips": -2.849999999998687,
+          "following_60m_pips": 1.2999999999996348
+        },
+        "60": {
+          "first_15m_pips": 11.049999999999116,
+          "following_60m_pips": 2.749999999998032
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.005398605571207003,
+          "median_absolute_price_difference_pips": 10.775000000000645
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.6110238576288417,
+          "median_absolute_price_difference_pips": 7.024999999999393
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.07021575536656126,
+          "median_absolute_price_difference_pips": 9.500000000000064
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.008770687537912653,
+          "median_absolute_price_difference_pips": 11.87500000000119
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.6135627207476084,
+          "median_absolute_price_difference_pips": 6.950000000000012
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.05035893189472051,
+          "median_absolute_price_difference_pips": 10.024999999999062
+        }
+      }
+    },
+    {
+      "release_utc": "2021-02-10T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 2871,
+      "pages": [
+        {
+          "since": "1612962720000000000",
+          "response_sha256": "d74750a9ac79440a245042bd2ed5f45844eca5e4f4d56a81354e5ac9ac19924a"
+        },
+        {
+          "since": "1612965367560421817",
+          "response_sha256": "39e2b5d2d2140e07f54557b3a997f49947d8711c50d2164cd7808e82edd07a6b"
+        },
+        {
+          "since": "1612966389000129551",
+          "response_sha256": "2e3db7452a0c879493359d063481b8de78f7c3e66704146232143a0b8675c11b"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 8.60000000000083,
+      "external_following_60m_pips": -1.80000000000069,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -0.5000000000010552,
+          "following_60m_pips": 17.54999999999951
+        },
+        "0": {
+          "first_15m_pips": 9.149999999999991,
+          "following_60m_pips": -2.100000000000435
+        },
+        "60": {
+          "first_15m_pips": -6.40000000000196,
+          "following_60m_pips": -0.9499999999995623
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.1777192392601509,
+          "median_absolute_price_difference_pips": 4.750000000000032
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.05400616504941694,
+          "median_absolute_price_difference_pips": 11.67499999999988
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.09317410686263619,
+          "median_absolute_price_difference_pips": 11.67499999999988
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.16166694491615835,
+          "median_absolute_price_difference_pips": 4.899999999999904
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.15698133646779147,
+          "median_absolute_price_difference_pips": 11.499999999999844
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.029724151516475165,
+          "median_absolute_price_difference_pips": 11.27500000000059
+        }
+      }
+    },
+    {
+      "release_utc": "2021-03-10T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 1602,
+      "pages": [
+        {
+          "since": "1615381920000000000",
+          "response_sha256": "3cf883b6d5badc1765fd98b4f35f7a3cda13f925c97a714e1d1d074d47e1a29f"
+        },
+        {
+          "since": "1615385334483906449",
+          "response_sha256": "9490eafeae8ea4557225866a293bf87c3396f26a65a341dd54cfa842aca6a016"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 17.80000000000115,
+      "external_following_60m_pips": 8.299999999998864,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -1.1500000000008725,
+          "following_60m_pips": 9.150000000002212
+        },
+        "0": {
+          "first_15m_pips": 13.650000000000606,
+          "following_60m_pips": 19.099999999998563
+        },
+        "60": {
+          "first_15m_pips": -3.4000000000000696,
+          "following_60m_pips": -27.14999999999801
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.05863867825945117,
+          "median_absolute_price_difference_pips": 12.049999999999006
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.5411238079945045,
+          "median_absolute_price_difference_pips": 2.900000000001235
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.23268477106130406,
+          "median_absolute_price_difference_pips": 16.924999999999855
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.1194864551597961,
+          "median_absolute_price_difference_pips": 12.150000000000771
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.41219931773406837,
+          "median_absolute_price_difference_pips": 3.1249999999993783
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.10795622885796516,
+          "median_absolute_price_difference_pips": 16.924999999999855
+        }
+      }
+    },
+    {
+      "release_utc": "2021-05-12T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 1990,
+      "pages": [
+        {
+          "since": "1620821520000000000",
+          "response_sha256": "df91529ce0b9110b55a707b5c14e3d5a10fc64523af09030efb8a6da6910c02f"
+        },
+        {
+          "since": "1620824536467531363",
+          "response_sha256": "27ad9aa2a92b02f979c8857092084252c2e6182a2b3991bff6d84dcb38d26340"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": -6.800000000000139,
+      "external_following_60m_pips": 0.9999999999998899,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -3.750000000000142,
+          "following_60m_pips": -9.34999999999686
+        },
+        "0": {
+          "first_15m_pips": -3.649999999999487,
+          "following_60m_pips": -9.250000000000647
+        },
+        "60": {
+          "first_15m_pips": -8.799999999999919,
+          "following_60m_pips": -12.500000000001954
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.07856544485128139,
+          "median_absolute_price_difference_pips": 19.725000000000435
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.05243370402962205,
+          "median_absolute_price_difference_pips": 14.27500000000026
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.8737127076055987,
+          "median_absolute_price_difference_pips": 4.700000000000815
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.11358311868991605,
+          "median_absolute_price_difference_pips": 17.4249999999998
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.08430511679559471,
+          "median_absolute_price_difference_pips": 13.900000000000023
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.7924244938297835,
+          "median_absolute_price_difference_pips": 5.174999999998375
+        }
+      }
+    },
+    {
+      "release_utc": "2021-06-10T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 1749,
+      "pages": [
+        {
+          "since": "1623327120000000000",
+          "response_sha256": "bcdc46dad5cad9580bd111b3d50def506d765aee0fa2f026ce3b29456af8282e"
+        },
+        {
+          "since": "1623329657103706053",
+          "response_sha256": "8bb6a39f73a74e35ab47c50c40a8800040e0f5f427f9bfda2a3ecd9ac1c592e1"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": 15.199999999999658,
+      "external_following_60m_pips": -12.799999999999478,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -0.4999999999988347,
+          "following_60m_pips": 7.6499999999990465
+        },
+        "0": {
+          "first_15m_pips": -1.500000000000945,
+          "following_60m_pips": 8.00000000000134
+        },
+        "60": {
+          "first_15m_pips": 13.34999999999864,
+          "following_60m_pips": -13.549999999999951
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.17043916534091622,
+          "median_absolute_price_difference_pips": 9.525000000001338
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.04003502819217353,
+          "median_absolute_price_difference_pips": 10.20000000000132
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.8166201356769422,
+          "median_absolute_price_difference_pips": 4.550000000000942
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.17283336135924357,
+          "median_absolute_price_difference_pips": 9.300000000000974
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.06219483375468238,
+          "median_absolute_price_difference_pips": 10.050000000000336
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.8265827957663171,
+          "median_absolute_price_difference_pips": 4.500000000000615
+        }
+      }
+    },
+    {
+      "release_utc": "2021-08-11T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 1478,
+      "pages": [
+        {
+          "since": "1628683920000000000",
+          "response_sha256": "5075b66c1e9f902a961d84a49e3c222602b3da92777a4eedb143a36b690a57fb"
+        },
+        {
+          "since": "1628687693560008560",
+          "response_sha256": "ef76e0b5f1cba04e8325b3b1894804d24469327389d8a6b7672d34f1c3d88280"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": 26.800000000000157,
+      "external_following_60m_pips": -5.5000000000005045,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 2.000000000002,
+          "following_60m_pips": 2.4999999999986144
+        },
+        "0": {
+          "first_15m_pips": 2.300000000001745,
+          "following_60m_pips": 29.14999999999779
+        },
+        "60": {
+          "first_15m_pips": 26.849999999998264,
+          "following_60m_pips": -4.149999999998322
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.029974423670913165,
+          "median_absolute_price_difference_pips": 20.975000000000854
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.09722486310090436,
+          "median_absolute_price_difference_pips": 13.47500000000057
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.6984929649464874,
+          "median_absolute_price_difference_pips": 2.049999999998997
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.05432893514174501,
+          "median_absolute_price_difference_pips": 21.2750000000006
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.13758687761051552,
+          "median_absolute_price_difference_pips": 13.27500000000037
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.6266079607025694,
+          "median_absolute_price_difference_pips": 2.0500000000001073
+        }
+      }
+    },
+    {
+      "release_utc": "2021-10-13T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 1772,
+      "pages": [
+        {
+          "since": "1634127120000000000",
+          "response_sha256": "949df9bc37134840d59f8d4bde719c7066037453ab10d4462f106b3f3b6808a7"
+        },
+        {
+          "since": "1634130606311266324",
+          "response_sha256": "ffb07ec5a95e123aae027e3d293ef0358aa44639b9bb4fbb3f0cd34f142bef23"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": -15.399999999998748,
+      "external_following_60m_pips": 17.399999999998528,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 0.4000000000026205,
+          "following_60m_pips": -0.700000000000145
+        },
+        "0": {
+          "first_15m_pips": 2.6999999999999247,
+          "following_60m_pips": -20.100000000002893
+        },
+        "60": {
+          "first_15m_pips": -14.150000000001661,
+          "following_60m_pips": 21.800000000000708
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.05260285498467499,
+          "median_absolute_price_difference_pips": 14.94999999999913
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.036142782005418636,
+          "median_absolute_price_difference_pips": 17.175000000000384
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.7660418627556073,
+          "median_absolute_price_difference_pips": 4.299999999999304
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.03368258947823531,
+          "median_absolute_price_difference_pips": 14.94999999999913
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.016348671886892423,
+          "median_absolute_price_difference_pips": 17.700000000000493
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.72356976882209,
+          "median_absolute_price_difference_pips": 4.450000000000287
+        }
+      }
+    },
+    {
+      "release_utc": "2021-11-10T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 4534,
+      "pages": [
+        {
+          "since": "1636549920000000000",
+          "response_sha256": "73fa8aec47e9bb86a62b2f8a98e478b0a2d1f7f2a410c7632226db840c8ad046"
+        },
+        {
+          "since": "1636551061257299968",
+          "response_sha256": "9f1988b340db0473776e9309023caf94a92d18d3327d2f0ca0d9bd784ab32bd5"
+        },
+        {
+          "since": "1636552186409599984",
+          "response_sha256": "4a547173cc1b621c497014d74b538969d57b2518ae712e0ae9bf8f1da82500c0"
+        },
+        {
+          "since": "1636553600598050046",
+          "response_sha256": "1b457c5002fa74ec9138461961e2ed80c5e684235bed04ec75269e94eaed3d5a"
+        },
+        {
+          "since": "1636554688620955274",
+          "response_sha256": "0a4b11eb7152afcb844b5c3fcbc5f72f80000d0950ae99b21856d80ade63ccd3"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": -5.799999999998029,
+      "external_following_60m_pips": 16.899999999999693,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 3.1500000000006523,
+          "following_60m_pips": -2.100000000000435
+        },
+        "0": {
+          "first_15m_pips": -7.850000000000357,
+          "following_60m_pips": 11.900000000002464
+        },
+        "60": {
+          "first_15m_pips": -2.1999999999988695,
+          "following_60m_pips": -46.10000000000003
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.07022642963892302,
+          "median_absolute_price_difference_pips": 5.650000000000377
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.8783377527820097,
+          "median_absolute_price_difference_pips": 2.1250000000005986
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.062311395469529254,
+          "median_absolute_price_difference_pips": 15.54999999999973
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.06842699829167555,
+          "median_absolute_price_difference_pips": 5.249999999999977
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.8115022596945022,
+          "median_absolute_price_difference_pips": 2.2250000000001435
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.051432177858339,
+          "median_absolute_price_difference_pips": 13.050000000001116
+        }
+      }
+    },
+    {
+      "release_utc": "2021-12-10T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 3306,
+      "pages": [
+        {
+          "since": "1639141920000000000",
+          "response_sha256": "4ee69e8d9093e93832d6682081dec6c71455645c192f73ed2c9699780d23d361"
+        },
+        {
+          "since": "1639143386621491405",
+          "response_sha256": "b9d0451fc18ef705db48e75630e0435d655c7a4c0e9cb7997d490b19965b8027"
+        },
+        {
+          "since": "1639144937218397179",
+          "response_sha256": "cf356dababb18445b696b22008ff87552ae8d7657c22306b4a5533ca1d1cbd42"
+        },
+        {
+          "since": "1639147148941068273",
+          "response_sha256": "a379c404212cb8f1f8e51515091b43516ff9cdb49f028b708768e6d428746f87"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 16.500000000001513,
+      "external_following_60m_pips": -2.80000000000058,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 3.2500000000013074,
+          "following_60m_pips": 2.949999999999342
+        },
+        "0": {
+          "first_15m_pips": 11.700000000001154,
+          "following_60m_pips": -1.1999999999989797
+        },
+        "60": {
+          "first_15m_pips": -3.8999999999989043,
+          "following_60m_pips": 18.74999999999849
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.042417273412454895,
+          "median_absolute_price_difference_pips": 8.125000000002158
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.7797665068659659,
+          "median_absolute_price_difference_pips": 6.900000000000794
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.04880384313870333,
+          "median_absolute_price_difference_pips": 17.47500000000013
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.012324561341080694,
+          "median_absolute_price_difference_pips": 7.975000000001176
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.6634243060257716,
+          "median_absolute_price_difference_pips": 6.724999999998538
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.15424447416669868,
+          "median_absolute_price_difference_pips": 17.699999999999385
+        }
+      }
+    },
+    {
+      "release_utc": "2022-01-12T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 6426,
+      "pages": [
+        {
+          "since": "1641993120000000000",
+          "response_sha256": "41043567aafe9f906a3645da4d5065367aeaf71d5d7f672c1c95aa1c10a9748b"
+        },
+        {
+          "since": "1641994301968263471",
+          "response_sha256": "be2c0151f56d6af9c07c4553f6bc2dd7b3ab111c32fbecd8a36fa550fb255894"
+        },
+        {
+          "since": "1641994965573142652",
+          "response_sha256": "88b39cc9d2e18af3ed645e3bb7915de0184ea393d5fb160732df492f52b7c6c3"
+        },
+        {
+          "since": "1641995506797466305",
+          "response_sha256": "b31bf7303a52cf7532ed321be0ad3a977371376ab651897007a261b86354ecca"
+        },
+        {
+          "since": "1641996373779781930",
+          "response_sha256": "ab87b5ca035bc5b2b136ac66ce924c0edb3f10be12ceade40b1522473c2d9d5f"
+        },
+        {
+          "since": "1641997414369090175",
+          "response_sha256": "a2f2d4f03b7aa533088cd8d51d68ae199f580e84d52e01dab68adc908082a659"
+        },
+        {
+          "since": "1641998356115420864",
+          "response_sha256": "a35a2a701a8fd1cc3589adc8745ddb74e5f153f103dea493d9d4985b2d1f5410"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 41.70000000000007,
+      "external_following_60m_pips": 7.999999999999119,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -3.1499999999962114,
+          "following_60m_pips": 42.599999999999305
+        },
+        "0": {
+          "first_15m_pips": 35.50000000000164,
+          "following_60m_pips": 9.999999999998899
+        },
+        "60": {
+          "first_15m_pips": 2.4999999999986144,
+          "following_60m_pips": 4.20000000000087
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.05531819104930853,
+          "median_absolute_price_difference_pips": 21.300000000001873
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.8381146600165239,
+          "median_absolute_price_difference_pips": 12.000000000000899
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.11866827394519969,
+          "median_absolute_price_difference_pips": 24.35000000000076
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.08236809460513111,
+          "median_absolute_price_difference_pips": 22.974999999999525
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.8566005435491834,
+          "median_absolute_price_difference_pips": 12.100000000000444
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.08826867179310612,
+          "median_absolute_price_difference_pips": 23.174999999999724
+        }
+      }
+    },
+    {
+      "release_utc": "2022-02-10T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 2812,
+      "pages": [
+        {
+          "since": "1644498720000000000",
+          "response_sha256": "fdd17c28eb5524cde038c243f6c97c901b9c2628d80013b81cf1445ee2d7e388"
+        },
+        {
+          "since": "1644499974514558809",
+          "response_sha256": "83be96dfacaca9b73137cc6736491dfff0cca6b85d70775bdfb3c4b531b03c89"
+        },
+        {
+          "since": "1644501776563617333",
+          "response_sha256": "630f0379b8d35cb3ccd205bbecef53ccc30441e4d54ebcba983257633cf771b1"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": -33.09999999999924,
+      "external_following_60m_pips": -2.4000000000001798,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 2.5500000000011624,
+          "following_60m_pips": -38.10000000000091
+        },
+        "0": {
+          "first_15m_pips": -38.000000000000256,
+          "following_60m_pips": 1.7999999999984695
+        },
+        "60": {
+          "first_15m_pips": 16.54999999999962,
+          "following_60m_pips": 67.95000000000329
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.2832119516864386,
+          "median_absolute_price_difference_pips": 38.42499999999971
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.840137685710353,
+          "median_absolute_price_difference_pips": 2.80000000000058
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.10587190015368715,
+          "median_absolute_price_difference_pips": 45.14999999999935
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.34260300449686026,
+          "median_absolute_price_difference_pips": 39.39999999999944
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.761301730057328,
+          "median_absolute_price_difference_pips": 2.649999999999597
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.07592088738313048,
+          "median_absolute_price_difference_pips": 46.00000000000048
+        }
+      }
+    },
+    {
+      "release_utc": "2022-03-10T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 2829,
+      "pages": [
+        {
+          "since": "1646917920000000000",
+          "response_sha256": "e28555b0aacbfff478a09ed5796c7d48af10005beefca3704467a1a7976101ea"
+        },
+        {
+          "since": "1646919796286366747",
+          "response_sha256": "ad0eb186fcb5a35c7d7a91d7e6511df6408fc1a6a22406ce67c031907ce15ddf"
+        },
+        {
+          "since": "1646921291608621019",
+          "response_sha256": "b092b2fd0bf7495e19a2a1c6d7b86bc6e64475e4648c3e939d4340f6155fe8ec"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": -18.799999999998818,
+      "external_following_60m_pips": -51.399999999999224,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -6.6000000000010495,
+          "following_60m_pips": 24.800000000000377
+        },
+        "0": {
+          "first_15m_pips": -19.700000000000273,
+          "following_60m_pips": -55.600000000000094
+        },
+        "60": {
+          "first_15m_pips": -16.60000000000217,
+          "following_60m_pips": -3.4499999999981767
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.09650513218534577,
+          "median_absolute_price_difference_pips": 42.25000000000034
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.859936690481062,
+          "median_absolute_price_difference_pips": 4.275000000000251
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.017582002660254763,
+          "median_absolute_price_difference_pips": 35.04999999999869
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.11257180865752899,
+          "median_absolute_price_difference_pips": 41.84999999999994
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.8582714825671514,
+          "median_absolute_price_difference_pips": 4.175000000000706
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.031220318550908514,
+          "median_absolute_price_difference_pips": 33.25000000000022
+        }
+      }
+    },
+    {
+      "release_utc": "2022-05-11T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 16611,
+      "pages": [
+        {
+          "since": "1652271120000000000",
+          "response_sha256": "f7ddaec85644e9787e54579bbaf80250e5606648cfaa0ade23ab51a6472d9d64"
+        },
+        {
+          "since": "1652271719669745725",
+          "response_sha256": "c27bbba81bf4b48892d464acfe7effa4f8116b76c64655af7233703159070137"
+        },
+        {
+          "since": "1652272485599992457",
+          "response_sha256": "22a4c755e942dbe121640c9a54fa62c39f595ebc1545eaa769fd8623e151261b"
+        },
+        {
+          "since": "1652272942254639777",
+          "response_sha256": "f42aaa5d9bc1bf721667f63b49adb9849aaf57c52dd137adb76863d531b8a85b"
+        },
+        {
+          "since": "1652273147987708578",
+          "response_sha256": "560d302499ab4f9b06c2387297f1ed5a169371a3bb576f7127eb1852db15a1b8"
+        },
+        {
+          "since": "1652273406192369031",
+          "response_sha256": "4d0c62f223dc09089311e61f17316c5e0ab86801f1a5f0e6983a3f32116cfe05"
+        },
+        {
+          "since": "1652273668967833470",
+          "response_sha256": "d10ba61c99d40dd1fbe51fb4b2c381b4e191a77d6ffb7df4e198f4480f8fc5b1"
+        },
+        {
+          "since": "1652273871625504651",
+          "response_sha256": "ee5080e197c8bfa22384db807dbc0bdf4a1821193132ea5a86f3636b8e4b030f"
+        },
+        {
+          "since": "1652274164029454874",
+          "response_sha256": "17d0e36810cf66bc5e5ea4109cab9fc09fa29c5bea98411c8def607193cd5775"
+        },
+        {
+          "since": "1652274299142731589",
+          "response_sha256": "25d6441160f11aef184e52542fc6719ff7585eb74e237c70bc45b8b02058e0b2"
+        },
+        {
+          "since": "1652274654777565515",
+          "response_sha256": "d64758f5cfe2719c9ee8b101c652e6597c3b862bc40767ba8fa6bf3b2f0d3aa0"
+        },
+        {
+          "since": "1652274975638592387",
+          "response_sha256": "0e03bf47eac88169ef012240dcc99630e29a36c371af64705d543581655b793b"
+        },
+        {
+          "since": "1652275273801294347",
+          "response_sha256": "7bae40c9058e46d5f18b7bd60177659eb31f996c25f32e52b9d96a0413ab5664"
+        },
+        {
+          "since": "1652275535230960506",
+          "response_sha256": "b856052701a3f8e4d14859ff7b69b7627bfe58423ef2848d0cd5d8c7d301b6eb"
+        },
+        {
+          "since": "1652275819501394053",
+          "response_sha256": "a6d9d68b52defbd44bbbe3de71ca9bd6b41f5e4b6e4ef131b8c50e73862c1355"
+        },
+        {
+          "since": "1652276016023083321",
+          "response_sha256": "764572c6da56924dc4a3b850aa2f74d62dfbae5e48f5d53b375e4d7d983a7f4f"
+        },
+        {
+          "since": "1652276367021959028",
+          "response_sha256": "23e362606f5d354784488a57ec85726f67426938f87da74d9b1fa87f3f850dcf"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": -28.799999999999937,
+      "external_following_60m_pips": 44.10000000000025,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -3.5000000000007248,
+          "following_60m_pips": -6.599999999998829
+        },
+        "0": {
+          "first_15m_pips": -9.099999999997443,
+          "following_60m_pips": -16.54999999999962
+        },
+        "60": {
+          "first_15m_pips": -19.599999999999618,
+          "following_60m_pips": 37.8999999999996
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.026778573408285773,
+          "median_absolute_price_difference_pips": 15.825000000000422
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.0695898581111875,
+          "median_absolute_price_difference_pips": 25.525000000000688
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.8427345700882591,
+          "median_absolute_price_difference_pips": 6.3749999999995755
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.04346808185830312,
+          "median_absolute_price_difference_pips": 12.849999999999806
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.044761673311092334,
+          "median_absolute_price_difference_pips": 25.525000000000688
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.7824274468434181,
+          "median_absolute_price_difference_pips": 6.399999999998629
+        }
+      }
+    },
+    {
+      "release_utc": "2022-07-13T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 5528,
+      "pages": [
+        {
+          "since": "1657714320000000000",
+          "response_sha256": "84dcd85b61215d143b6cdfdf519eb9d60702d0fa006916c419be7a755182449a"
+        },
+        {
+          "since": "1657715423851837571",
+          "response_sha256": "2dc68643361656ed7488cc0766fd065a384521b9beef10ff3bbcf1d06209a552"
+        },
+        {
+          "since": "1657715664414766605",
+          "response_sha256": "f43700410fdebc7ddbb62c604cb56257d0a589f86d3f5a5b6e4f27b71c681334"
+        },
+        {
+          "since": "1657716295757056707",
+          "response_sha256": "1ab73c097357bda15543125200fa0cb55f0268751545cf317d0c094dc63f41f1"
+        },
+        {
+          "since": "1657717472580809360",
+          "response_sha256": "0a69c36195e13e5662394bd6c4c9e3fa6da8bc1588836c52afb8986c5ef87f8f"
+        },
+        {
+          "since": "1657718524573641253",
+          "response_sha256": "1fa9d9b3e2e9b05555d9c4d01ceef93476f5c8350ab9d4810833e43458a21aca"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": -65.1999999999986,
+      "external_following_60m_pips": 7.699999999999374,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 5.899999999998684,
+          "following_60m_pips": 0.6000000000017103
+        },
+        "0": {
+          "first_15m_pips": 6.450000000000067,
+          "following_60m_pips": -54.84999999999962
+        },
+        "60": {
+          "first_15m_pips": -63.05000000000005,
+          "following_60m_pips": 11.499999999999844
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.049005693580181295,
+          "median_absolute_price_difference_pips": 41.19999999999901
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.08899239184697988,
+          "median_absolute_price_difference_pips": 41.64999999999974
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9801923987900893,
+          "median_absolute_price_difference_pips": 6.199999999998429
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.05463830978344113,
+          "median_absolute_price_difference_pips": 41.42499999999826
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.16072540159307266,
+          "median_absolute_price_difference_pips": 41.64999999999974
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9600065464052852,
+          "median_absolute_price_difference_pips": 6.225000000000813
+        }
+      }
+    },
+    {
+      "release_utc": "2022-08-10T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 6999,
+      "pages": [
+        {
+          "since": "1660133520000000000",
+          "response_sha256": "e7ca8cc75c6341f75ebe69a3f9eff75ddf5ee08a7be8e4ea7b689584fc8d2b12"
+        },
+        {
+          "since": "1660134687131960058",
+          "response_sha256": "ddd11cb2798889a79d24592fc1e1b632e85c7b8b35211626e11afc8fdf001151"
+        },
+        {
+          "since": "1660135191621399183",
+          "response_sha256": "98846c5aa8fcd5f3c7372c4906b5b15a634e7b5154721d0fcc567b9cb6bb3d37"
+        },
+        {
+          "since": "1660135246316624910",
+          "response_sha256": "1798ed9ab33f875b0e2c3e163b893e3ce14d75b4c92dbeb916484734b541c2fd"
+        },
+        {
+          "since": "1660135861301710732",
+          "response_sha256": "8b1ef56d10eb670cafa9e66612f02f857dfea21d7a588ac959e774222980bcd3"
+        },
+        {
+          "since": "1660136738271754377",
+          "response_sha256": "87ad3cdb0eaac4a35159025fd971eac2fe6c9dd2c6f5a5def8d727464ad335eb"
+        },
+        {
+          "since": "1660138129198592005",
+          "response_sha256": "83ba0b6e635a13c357e2f91b24c95ef8621e93913ad38af42aae602a477eafd8"
+        },
+        {
+          "since": "1660139049241708352",
+          "response_sha256": "6aabcc69ab8e59f9a639373279c85b40afbe1f6ae49b5f372d04f4e0c86f7c52"
+        }
+      ],
+      "european_summer": true,
+      "focal": true,
+      "external_first_15m_pips": 84.20000000000094,
+      "external_following_60m_pips": -23.599999999999177,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 10.550000000000281,
+          "following_60m_pips": 9.450000000001957
+        },
+        "0": {
+          "first_15m_pips": -2.3999999999979593,
+          "following_60m_pips": 91.24999999999827
+        },
+        "60": {
+          "first_15m_pips": 93.3000000000006,
+          "following_60m_pips": -28.34999999999921
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.004652916986826556,
+          "median_absolute_price_difference_pips": 74.52500000000083
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.08926899408110647,
+          "median_absolute_price_difference_pips": 62.1000000000016
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9253251840069671,
+          "median_absolute_price_difference_pips": 4.024999999998613
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.09418730145879517,
+          "median_absolute_price_difference_pips": 74.52500000000083
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.07182974768937427,
+          "median_absolute_price_difference_pips": 62.1000000000016
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.8167298631703839,
+          "median_absolute_price_difference_pips": 3.849999999998577
+        }
+      }
+    },
+    {
+      "release_utc": "2022-09-13T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 4291,
+      "pages": [
+        {
+          "since": "1663071120000000000",
+          "response_sha256": "af7e165b735f4d9824557e972737e8eb5b68567f9ef987bb1f1ae96243dfd66b"
+        },
+        {
+          "since": "1663072323204106331",
+          "response_sha256": "4267d46b052fa9336311572495473dbf659f3bb4479551a82a01ce8d6d6b4efc"
+        },
+        {
+          "since": "1663073222840784936",
+          "response_sha256": "9436e5f59f6e9fd1d4edc7af221c06aad15fd4a91ff900de4ed3e5c4ae7ebe24"
+        },
+        {
+          "since": "1663073946804069324",
+          "response_sha256": "420c6c51d9105e134192a0750f9bfc7839f98fe370869f03ccaabfb0891af189"
+        },
+        {
+          "since": "1663075816412027970",
+          "response_sha256": "1663ab191bd74ab2b86106cd79e3d40c3f8c4f17d12f245fe2382abc8c009709"
+        }
+      ],
+      "european_summer": true,
+      "focal": true,
+      "external_first_15m_pips": -112.80000000000179,
+      "external_following_60m_pips": -34.19999999999978,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 9.750000000001702,
+          "following_60m_pips": 6.999999999999229
+        },
+        "0": {
+          "first_15m_pips": -1.2000000000012,
+          "following_60m_pips": -128.9499999999988
+        },
+        "60": {
+          "first_15m_pips": -118.10000000000097,
+          "following_60m_pips": -27.599999999998737
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.13137831619204546,
+          "median_absolute_price_difference_pips": 136.04999999999868
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.12010520150024197,
+          "median_absolute_price_difference_pips": 116.19999999999963
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9195721707197624,
+          "median_absolute_price_difference_pips": 4.499999999999504
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.11607921109207926,
+          "median_absolute_price_difference_pips": 143.15000000000077
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.21376793181266124,
+          "median_absolute_price_difference_pips": 119.60000000000082
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.711729090080669,
+          "median_absolute_price_difference_pips": 4.375000000000906
+        }
+      }
+    },
+    {
+      "release_utc": "2022-10-13T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 2870,
+      "pages": [
+        {
+          "since": "1665663120000000000",
+          "response_sha256": "b6a7adfe036fb3a203dc781717a1c8fa69fb19a2d886f1f1a5d89e5fb6eefea6"
+        },
+        {
+          "since": "1665664348106158248",
+          "response_sha256": "3543f89eb5daf941ec56298676b4420a92a0209630d10595695a774c97ec1a27"
+        },
+        {
+          "since": "1665665665307265927",
+          "response_sha256": "851065412bba6a1ed0e4c19aaaf4f09f928f6d40fbdf8d9394d77f6240e9d9e5"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": -85.80000000000031,
+      "external_following_60m_pips": 16.00000000000046,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -10.550000000000281,
+          "following_60m_pips": 21.849999999998815
+        },
+        "0": {
+          "first_15m_pips": 7.999999999999119,
+          "following_60m_pips": -97.1999999999995
+        },
+        "60": {
+          "first_15m_pips": -88.95000000000097,
+          "following_60m_pips": 16.199999999999548
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.024478700881385224,
+          "median_absolute_price_difference_pips": 73.72500000000059
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.01345213832591512,
+          "median_absolute_price_difference_pips": 81.37499999999963
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9745605260368447,
+          "median_absolute_price_difference_pips": 2.849999999998687
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.17067391731566123,
+          "median_absolute_price_difference_pips": 73.10000000000039
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.03731100220271771,
+          "median_absolute_price_difference_pips": 81.05000000000028
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9222479594564265,
+          "median_absolute_price_difference_pips": 2.849999999998687
+        }
+      }
+    },
+    {
+      "release_utc": "2022-11-10T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 9717,
+      "pages": [
+        {
+          "since": "1668085920000000000",
+          "response_sha256": "84793c50bf7135a397df60838cdb54c18d26d7ddd43e281fc4ad7e2ebfda98bc"
+        },
+        {
+          "since": "1668086510995945074",
+          "response_sha256": "341c693ff9e506573d0e22d5adb0b276b2f103488bd826f2336ec41a363776f4"
+        },
+        {
+          "since": "1668087018639370920",
+          "response_sha256": "888d2ce7fb042396fbbdb51f1fbefb34c246976d32e39c0899bfc5b901f54e0e"
+        },
+        {
+          "since": "1668087159574293004",
+          "response_sha256": "1f7fc5022479af7ac84bb207852a8c207004dd198702d47ab7523c94660893c1"
+        },
+        {
+          "since": "1668087457251073474",
+          "response_sha256": "1ac78f48aeb320776a6ce715ff6c1d0ae0beabbc0cb350d5658e426a4d5056bc"
+        },
+        {
+          "since": "1668088123397188366",
+          "response_sha256": "ffd343ddfe86f710645ecd522dbab28b51a32a91f4e4fee057d72f5dc068335a"
+        },
+        {
+          "since": "1668088577645269309",
+          "response_sha256": "787407c828910a9609977e7a42b46c88a2d68767ae49afe21434d1f92afc0b06"
+        },
+        {
+          "since": "1668089041791062697",
+          "response_sha256": "220e5e3a3c38ccdae059b7536637ed2c46fc7a6c42d03fa69ce67f273def417e"
+        },
+        {
+          "since": "1668089887648046845",
+          "response_sha256": "fc732c605a1a1f5aafd7a88d16d4f5ea99e13f2e5797f71a54904c4c73c858d0"
+        },
+        {
+          "since": "1668090677437513099",
+          "response_sha256": "61f400c9ad85918668fb06627f24daf4b90cadd24a589314618c239ab9ae452a"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 158.7000000000005,
+      "external_following_60m_pips": -7.600000000000939,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 1.2500000000015277,
+          "following_60m_pips": 172.94999999999837
+        },
+        "0": {
+          "first_15m_pips": 161.3500000000001,
+          "following_60m_pips": 27.200000000000557
+        },
+        "60": {
+          "first_15m_pips": 2.900000000001235,
+          "following_60m_pips": 27.34999999999932
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.005008293893997196,
+          "median_absolute_price_difference_pips": 161.02500000000128
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9549980606652961,
+          "median_absolute_price_difference_pips": 3.1749999999985956
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.134299537445398,
+          "median_absolute_price_difference_pips": 41.4749999999997
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.03102689008817366,
+          "median_absolute_price_difference_pips": 164.94999999999982
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.8310066919998824,
+          "median_absolute_price_difference_pips": 3.2749999999992507
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.26251118435704807,
+          "median_absolute_price_difference_pips": 39.975000000000975
+        }
+      }
+    },
+    {
+      "release_utc": "2022-12-13T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 4323,
+      "pages": [
+        {
+          "since": "1670937120000000000",
+          "response_sha256": "8ef866ddd4c5705918aadb42c4cd729220163dc760e82dd9f545f76b361b00b1"
+        },
+        {
+          "since": "1670938497248969791",
+          "response_sha256": "86f53ae5fa3c4bae439496afe4354c8e2fb6cb145333f7af689d9a55ad809f2e"
+        },
+        {
+          "since": "1670939627056558907",
+          "response_sha256": "59f9d8c60e932928d1b20e03bea9c27a085df33061d9a2039d4e171902761cfd"
+        },
+        {
+          "since": "1670940670385572235",
+          "response_sha256": "a4589168d9cc053d81c504eb9cb19184db28a4479c3a89ce3525d256154aab57"
+        },
+        {
+          "since": "1670942147487062911",
+          "response_sha256": "be32e857646e083e9ba1587fc581d354d08d723a9c7f7c401a8ae3936389cd47"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 77.10000000000105,
+      "external_following_60m_pips": 11.599999999998278,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -1.100000000000545,
+          "following_60m_pips": 97.65000000000023
+        },
+        "0": {
+          "first_15m_pips": 86.80000000000021,
+          "following_60m_pips": 5.649999999999267
+        },
+        "60": {
+          "first_15m_pips": -10.750000000001592,
+          "following_60m_pips": -16.14999999999922
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.07125846730490845,
+          "median_absolute_price_difference_pips": 94.5499999999999
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9684513219376163,
+          "median_absolute_price_difference_pips": 1.7500000000003624
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.11070218888855844,
+          "median_absolute_price_difference_pips": 17.374999999998366
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.14831061197969184,
+          "median_absolute_price_difference_pips": 97.77500000000106
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9085318629393253,
+          "median_absolute_price_difference_pips": 1.7250000000013088
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.04806601706855736,
+          "median_absolute_price_difference_pips": 17.374999999998366
+        }
+      }
+    },
+    {
+      "release_utc": "2023-01-12T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 4929,
+      "pages": [
+        {
+          "since": "1673529120000000000",
+          "response_sha256": "8677479faac0a4798b359516d07223fc387593be9bd9f8644185607701b0e112"
+        },
+        {
+          "since": "1673530322860673489",
+          "response_sha256": "926068e46eb98bd95a9713a21d515957dbe740f49cda64e0afe53219eadfc9a9"
+        },
+        {
+          "since": "1673531050174580667",
+          "response_sha256": "4a51c434a784b90671411700a5c6658ab84d12d95aab284dbbec3d512176eb30"
+        },
+        {
+          "since": "1673532020242512002",
+          "response_sha256": "579099f0fae49c1cc895268aa91e3218c147225d3fd5e46262525ab8a085eb32"
+        },
+        {
+          "since": "1673533603954832175",
+          "response_sha256": "a4adeaa93f3d36502b3780c40f91e6e253f03b02a0ea129f0bb590ae21ca701e"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": -14.000000000000679,
+      "external_following_60m_pips": 20.599999999999508,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -7.600000000000939,
+          "following_60m_pips": 12.199999999999989
+        },
+        "0": {
+          "first_15m_pips": -8.60000000000083,
+          "following_60m_pips": 15.400000000000968
+        },
+        "60": {
+          "first_15m_pips": -29.15000000000001,
+          "following_60m_pips": 14.299999999998203
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.019072642750541616,
+          "median_absolute_price_difference_pips": 32.02499999999886
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9523188509244117,
+          "median_absolute_price_difference_pips": 2.100000000000435
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.10208471683230212,
+          "median_absolute_price_difference_pips": 18.325000000000145
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.023916708012540595,
+          "median_absolute_price_difference_pips": 32.09999999999824
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9475200210799348,
+          "median_absolute_price_difference_pips": 2.0500000000001073
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.1277793973085409,
+          "median_absolute_price_difference_pips": 16.34999999999942
+        }
+      }
+    },
+    {
+      "release_utc": "2023-02-14T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 5010,
+      "pages": [
+        {
+          "since": "1676380320000000000",
+          "response_sha256": "1d910b437b546430dd64a5f560541e4c747353304ddf0231a4b7338e0cc2758f"
+        },
+        {
+          "since": "1676381575534017437",
+          "response_sha256": "d367578b8db3b7cb8000bfebe7f0872404ec547f7b41cef8bcb6055463fec998"
+        },
+        {
+          "since": "1676382146622985738",
+          "response_sha256": "4f1ea622182b3ade0c38a892dd8f198f4e69ce085031576c37ed6319bdbb2519"
+        },
+        {
+          "since": "1676383033985904299",
+          "response_sha256": "e455579ee632f7767107a2b3868ef0c17e64e9ed57d5443d1aad30b56d12efc4"
+        },
+        {
+          "since": "1676383994131124255",
+          "response_sha256": "a941ea893ae7e313b2247ba23f2944792fb22512b15c6d6b3b3d4d9be9492921"
+        },
+        {
+          "since": "1676385858669744620",
+          "response_sha256": "8a6d2f2fe399f60fcf5bb3ff913aa45c4b425277b2d257290f2e34ba60ed3159"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 6.899999999998574,
+      "external_following_60m_pips": -30.29999999999866,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -2.500000000000835,
+          "following_60m_pips": 4.550000000000942
+        },
+        "0": {
+          "first_15m_pips": 4.500000000000615,
+          "following_60m_pips": -29.250000000000664
+        },
+        "60": {
+          "first_15m_pips": 7.299999999998974,
+          "following_60m_pips": 2.4000000000001798
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.03284903541715362,
+          "median_absolute_price_difference_pips": 13.34999999999864
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9687259539712455,
+          "median_absolute_price_difference_pips": 1.2250000000002537
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.023202023899331323,
+          "median_absolute_price_difference_pips": 22.725000000000108
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.05292270060603491,
+          "median_absolute_price_difference_pips": 12.899999999999023
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9190922354911634,
+          "median_absolute_price_difference_pips": 1.274999999999471
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.07301104246096408,
+          "median_absolute_price_difference_pips": 22.599999999999287
+        }
+      }
+    },
+    {
+      "release_utc": "2023-08-10T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 709,
+      "pages": [
+        {
+          "since": "1691669520000000000",
+          "response_sha256": "5e4b2e7d23d5163fdd24dc62c43646bedbda8f45380dc066e335fb290c942ce5"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": -3.4000000000000696,
+      "external_following_60m_pips": -3.1000000000003247,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 3.2999999999994145,
+          "following_60m_pips": -3.100000000002545
+        },
+        "0": {
+          "first_15m_pips": -2.6500000000018176,
+          "following_60m_pips": -4.049999999997667
+        },
+        "60": {
+          "first_15m_pips": -7.850000000000357,
+          "following_60m_pips": 9.349999999999081
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 87,
+          "return_correlation": -0.0873972114741674,
+          "median_absolute_price_difference_pips": 5.699999999999594
+        },
+        "0": {
+          "matched_minutes": 87,
+          "return_correlation": -0.02000668878940638,
+          "median_absolute_price_difference_pips": 9.099999999999664
+        },
+        "60": {
+          "matched_minutes": 87,
+          "return_correlation": 0.7497721780479856,
+          "median_absolute_price_difference_pips": 4.299999999999304
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 81,
+          "return_correlation": -0.10767243042182341,
+          "median_absolute_price_difference_pips": 5.149999999998212
+        },
+        "0": {
+          "matched_minutes": 81,
+          "return_correlation": -0.024817031508326055,
+          "median_absolute_price_difference_pips": 8.500000000000174
+        },
+        "60": {
+          "matched_minutes": 81,
+          "return_correlation": 0.5972617129055686,
+          "median_absolute_price_difference_pips": 4.349999999999632
+        }
+      }
+    },
+    {
+      "release_utc": "2023-09-13T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 1131,
+      "pages": [
+        {
+          "since": "1694607120000000000",
+          "response_sha256": "84f0746228bfcb190c5149468a3a8d16526b86a2588e12ea36fdca0fa961817d"
+        },
+        {
+          "since": "1694610874392166910",
+          "response_sha256": "bf8f35fe174ad6c8145371bbe46c2a14507775cd622c9e8db440015fd86adc77"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": 5.1000000000001044,
+      "external_following_60m_pips": 1.80000000000069,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -4.100000000000215,
+          "following_60m_pips": 3.8999999999989043
+        },
+        "0": {
+          "first_15m_pips": 0.8000000000008001,
+          "following_60m_pips": 6.2499999999987566
+        },
+        "60": {
+          "first_15m_pips": 5.099999999997884,
+          "following_60m_pips": 3.2500000000013074
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.04376632739471737,
+          "median_absolute_price_difference_pips": 10.0750000000005
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.07179314728374318,
+          "median_absolute_price_difference_pips": 7.449999999999957
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.8495718098015055,
+          "median_absolute_price_difference_pips": 0.9999999999998899
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.04840313643292063,
+          "median_absolute_price_difference_pips": 10.325000000001028
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.09301132413365995,
+          "median_absolute_price_difference_pips": 7.449999999999957
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.7832001399346925,
+          "median_absolute_price_difference_pips": 0.9999999999998899
+        }
+      }
+    },
+    {
+      "release_utc": "2023-10-12T12:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 556,
+      "pages": [
+        {
+          "since": "1697112720000000000",
+          "response_sha256": "45fa171b87f089e2fd2d8e92269e2eab518089f1f4419da96f10dd84a43c6b51"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": -43.10000000000036,
+      "external_following_60m_pips": -19.199999999999218,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -0.750000000002693,
+          "following_60m_pips": -1.7999999999984695
+        },
+        "0": {
+          "first_15m_pips": -0.8499999999989072,
+          "following_60m_pips": -36.000000000000476
+        },
+        "60": {
+          "first_15m_pips": -43.25000000000134,
+          "following_60m_pips": -28.399999999999537
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 83,
+          "return_correlation": 0.11570212748517975,
+          "median_absolute_price_difference_pips": 38.35000000000033
+        },
+        "0": {
+          "matched_minutes": 83,
+          "return_correlation": -0.05698438766315463,
+          "median_absolute_price_difference_pips": 32.2
+        },
+        "60": {
+          "matched_minutes": 83,
+          "return_correlation": 0.8277117033686218,
+          "median_absolute_price_difference_pips": 1.1999999999989797
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 77,
+          "return_correlation": 0.17372581709012536,
+          "median_absolute_price_difference_pips": 39.75000000000062
+        },
+        "0": {
+          "matched_minutes": 77,
+          "return_correlation": -0.05907233215843483,
+          "median_absolute_price_difference_pips": 33.09999999999924
+        },
+        "60": {
+          "matched_minutes": 77,
+          "return_correlation": 0.6891279368499992,
+          "median_absolute_price_difference_pips": 1.1999999999989797
+        }
+      }
+    },
+    {
+      "release_utc": "2023-11-14T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 2469,
+      "pages": [
+        {
+          "since": "1699967520000000000",
+          "response_sha256": "94d0aeb7857a24ee27262bf369b347b58ed3ced0e2e16c8b733787c871227ac5"
+        },
+        {
+          "since": "1699969114596337704",
+          "response_sha256": "b7508f03c86abda9a992056f6f75a6575f24774cf9c65b5463974f0b38ad1c81"
+        },
+        {
+          "since": "1699971459151358675",
+          "response_sha256": "5a523891daac064a0bec04b261e986baa889c56d1fea18e8f00923e4900ee036"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 71.79999999999964,
+      "external_following_60m_pips": 31.09999999999946,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 2.149999999998542,
+          "following_60m_pips": 70.00000000000117
+        },
+        "0": {
+          "first_15m_pips": 71.4999999999999,
+          "following_60m_pips": 32.79999999999949
+        },
+        "60": {
+          "first_15m_pips": 14.999999999998348,
+          "following_60m_pips": 4.700000000001925
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.057354616940142725,
+          "median_absolute_price_difference_pips": 65.67499999999949
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9744397063762679,
+          "median_absolute_price_difference_pips": 3.475000000000561
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.2794716961229964,
+          "median_absolute_price_difference_pips": 33.150000000000674
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.16196387265162496,
+          "median_absolute_price_difference_pips": 66.32500000000152
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.886106450436972,
+          "median_absolute_price_difference_pips": 3.475000000000561
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.29323950148031774,
+          "median_absolute_price_difference_pips": 32.10000000000046
+        }
+      }
+    },
+    {
+      "release_utc": "2023-12-12T13:30:00+00:00",
+      "panel": "earlier",
+      "public_trades_in_window": 1571,
+      "pages": [
+        {
+          "since": "1702386720000000000",
+          "response_sha256": "52ba32ff71a6d94fa62ae9940b61ede4951bccd8c5c518267e33bd1f95371a52"
+        },
+        {
+          "since": "1702389799665507689",
+          "response_sha256": "0d3178228e6880669365eb0d57a466af8bce7a21b4b7f6b308a7bfeacd7e6e54"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": -25.100000000000122,
+      "external_following_60m_pips": -16.899999999999693,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 2.1500000000007624,
+          "following_60m_pips": -19.650000000002166
+        },
+        "0": {
+          "first_15m_pips": -24.300000000001543,
+          "following_60m_pips": -14.899999999999913
+        },
+        "60": {
+          "first_15m_pips": -13.250000000000206,
+          "following_60m_pips": 14.100000000001334
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.018557673668992455,
+          "median_absolute_price_difference_pips": 17.099999999999895
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.7410849721741886,
+          "median_absolute_price_difference_pips": 1.9499999999994522
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.03793054975068081,
+          "median_absolute_price_difference_pips": 12.34999999999875
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.0008901557758417942,
+          "median_absolute_price_difference_pips": 17.29999999999898
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.7125690055291609,
+          "median_absolute_price_difference_pips": 1.9499999999994522
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.0629812497253351,
+          "median_absolute_price_difference_pips": 11.925000000000407
+        }
+      }
+    },
+    {
+      "release_utc": "2024-12-11T13:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 3772,
+      "pages": [
+        {
+          "since": "1733922720000000000",
+          "response_sha256": "9a39ef25f1951d1a91d5077aab3439881db771356cc8aab0f57ad65f5bcff1af"
+        },
+        {
+          "since": "1733924032470730140",
+          "response_sha256": "f82767e3502e0cf23ebf6be9ffe21186413f61df2229cb94db06884ed52555e7"
+        },
+        {
+          "since": "1733925536849922180",
+          "response_sha256": "797bb2c3ac1456de87f3c29dbc32d23a0d0c91dd907ee94b30712357e143fd50"
+        },
+        {
+          "since": "1733926865005684660",
+          "response_sha256": "c9e3905618efb29e09a9c2aed99c5a56f87265c00d40a92098607408c0d96f16"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 24.100000000000232,
+      "external_following_60m_pips": -24.700000000001943,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -0.4500000000007276,
+          "following_60m_pips": 26.799999999997937
+        },
+        "0": {
+          "first_15m_pips": 18.699999999998163,
+          "following_60m_pips": -29.399999999997206
+        },
+        "60": {
+          "first_15m_pips": -3.4499999999981767,
+          "following_60m_pips": -15.849999999999476
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.07653552192845123,
+          "median_absolute_price_difference_pips": 10.974999999998625
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.8189441593495068,
+          "median_absolute_price_difference_pips": 9.700000000001374
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.046332167548802795,
+          "median_absolute_price_difference_pips": 9.8750000000003
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.12042497253252225,
+          "median_absolute_price_difference_pips": 11.175000000002155
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.8314232952740673,
+          "median_absolute_price_difference_pips": 9.550000000000392
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.03555706319988863,
+          "median_absolute_price_difference_pips": 9.900000000000464
+        }
+      }
+    },
+    {
+      "release_utc": "2025-01-15T13:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 3965,
+      "pages": [
+        {
+          "since": "1736946720000000000",
+          "response_sha256": "f543beacd669adf1627411751ec8fade4f16cff6fa77b2ca4cce90d0782c7dfb"
+        },
+        {
+          "since": "1736947928012145362",
+          "response_sha256": "ddb82b36b35686539784a35541271276c1895a966a5529f3a762edd7eb5cde88"
+        },
+        {
+          "since": "1736949128657858773",
+          "response_sha256": "996a5cf575b21266911e6e8fa70ba576e91de6f91c51a8a037a13d63582bc5dc"
+        },
+        {
+          "since": "1736950354060508729",
+          "response_sha256": "1c2852b4808b5763fb053ae5488cfe3208ef724a4d79888e0b96cb65fb14dd33"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": 24.399999999999977,
+      "external_following_60m_pips": 6.099999999999994,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -1.2999999999996348,
+          "following_60m_pips": 27.249999999998664
+        },
+        "0": {
+          "first_15m_pips": 25.55000000000085,
+          "following_60m_pips": 4.300000000001525
+        },
+        "60": {
+          "first_15m_pips": -7.499999999998064,
+          "following_60m_pips": -18.700000000002603
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.0017447456578789991,
+          "median_absolute_price_difference_pips": 28.174999999999173
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9680930236131147,
+          "median_absolute_price_difference_pips": 4.9749999999992855
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.0349069626648483,
+          "median_absolute_price_difference_pips": 8.150000000000102
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.001669599560042615,
+          "median_absolute_price_difference_pips": 26.375000000000703
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9137335835599647,
+          "median_absolute_price_difference_pips": 4.9749999999992855
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.06847901090770071,
+          "median_absolute_price_difference_pips": 9.07500000000061
+        }
+      }
+    },
+    {
+      "release_utc": "2025-02-12T13:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 4234,
+      "pages": [
+        {
+          "since": "1739365920000000000",
+          "response_sha256": "5be661f3c0375cd8362ef40a0b0cd4c9d69d592f4af25b64092e77166730453e"
+        },
+        {
+          "since": "1739367082309933239",
+          "response_sha256": "69b814752e113e4bd90fc7a4c0b93d4de1135c086e64526098aca9be0f0009ff"
+        },
+        {
+          "since": "1739367683820578650",
+          "response_sha256": "da6c1691a958d7ba79e6a9f43df38a071f9419994338d54dcf298eed6698529d"
+        },
+        {
+          "since": "1739369094228418217",
+          "response_sha256": "d35259d879a4da53484a5c9a06ce3565de4de6d4bd6b3036eab062bac23af3e0"
+        },
+        {
+          "since": "1739371008625020204",
+          "response_sha256": "7fdb8dac545ec388911f3e46d654ccfaabc05ccb9b13da3b45fb0b23f7f40ad2"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": -39.00000000000014,
+      "external_following_60m_pips": 17.100000000001003,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 2.5999999999992696,
+          "following_60m_pips": -48.6999999999993
+        },
+        "0": {
+          "first_15m_pips": -40.29999999999978,
+          "following_60m_pips": 17.399999999998528
+        },
+        "60": {
+          "first_15m_pips": -2.349999999999852,
+          "following_60m_pips": 32.10000000000157
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.019606748440441038,
+          "median_absolute_price_difference_pips": 32.42500000000037
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9578059728451819,
+          "median_absolute_price_difference_pips": 4.124999999999268
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.12902306875707364,
+          "median_absolute_price_difference_pips": 20.000000000000018
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.12864761882509462,
+          "median_absolute_price_difference_pips": 30.249999999999446
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9161760006432919,
+          "median_absolute_price_difference_pips": 4.124999999999268
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.11807144414320116,
+          "median_absolute_price_difference_pips": 20.000000000000018
+        }
+      }
+    },
+    {
+      "release_utc": "2025-03-12T12:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 2696,
+      "pages": [
+        {
+          "since": "1741781520000000000",
+          "response_sha256": "3c9d773d01be9cc5e47dac021d8e02a48039b19bd105aa7464f401309fc13415"
+        },
+        {
+          "since": "1741783196310655560",
+          "response_sha256": "c5a0398275fac4d6009d1520371acd28274ec5f0e888dee3b87c6d7bc6421e5f"
+        },
+        {
+          "since": "1741785688741934865",
+          "response_sha256": "999c1d754fecffa0c507bb708ed8fe6a53f3b8c731ae2deaed3a2dfa1c4003d4"
+        }
+      ],
+      "european_summer": false,
+      "focal": false,
+      "external_first_15m_pips": -2.1999999999988695,
+      "external_following_60m_pips": -8.799999999999919,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -6.850000000000467,
+          "following_60m_pips": -13.600000000000279
+        },
+        "0": {
+          "first_15m_pips": -1.500000000000945,
+          "following_60m_pips": -5.949999999999012
+        },
+        "60": {
+          "first_15m_pips": -6.299999999999084,
+          "following_60m_pips": 17.300000000000093
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.010675041037931687,
+          "median_absolute_price_difference_pips": 15.974999999999184
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9580263268140884,
+          "median_absolute_price_difference_pips": 5.649999999999267
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.06458843799824504,
+          "median_absolute_price_difference_pips": 6.325000000000358
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.030182061776133192,
+          "median_absolute_price_difference_pips": 16.599999999998836
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.952443365531568,
+          "median_absolute_price_difference_pips": 5.649999999999267
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.1271613783124334,
+          "median_absolute_price_difference_pips": 6.174999999999375
+        }
+      }
+    },
+    {
+      "release_utc": "2025-04-10T12:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 2659,
+      "pages": [
+        {
+          "since": "1744287120000000000",
+          "response_sha256": "c68cc569f0a051ae1e7d3ab010c225bd53b927ed8532456e042bedb95a23bf9c"
+        },
+        {
+          "since": "1744289143566414703",
+          "response_sha256": "195c4218bad84daebc4074fe38fbc7e895d83315678ef115e4224ace1aa60c1b"
+        },
+        {
+          "since": "1744291262872954906",
+          "response_sha256": "9932fe0185ac4be36f07bd9facbb2e32f7a1f7166dda935ec5a4b4039b709092"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": 5.999999999999339,
+      "external_following_60m_pips": 12.600000000000389,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 15.399999999998748,
+          "following_60m_pips": 3.60000000000138
+        },
+        "0": {
+          "first_15m_pips": -0.1999999999990898,
+          "following_60m_pips": 36.999999999998145
+        },
+        "60": {
+          "first_15m_pips": 9.949999999998571,
+          "following_60m_pips": 14.700000000000824
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.002385878571464053,
+          "median_absolute_price_difference_pips": 31.774999999999444
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.12817924077736087,
+          "median_absolute_price_difference_pips": 17.575000000001893
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9596824203245529,
+          "median_absolute_price_difference_pips": 7.924999999998628
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.06366614861923708,
+          "median_absolute_price_difference_pips": 30.050000000000352
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.04817088262505798,
+          "median_absolute_price_difference_pips": 16.47500000000024
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9433242035390526,
+          "median_absolute_price_difference_pips": 7.8749999999983
+        }
+      }
+    },
+    {
+      "release_utc": "2025-05-13T12:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 3810,
+      "pages": [
+        {
+          "since": "1747138320000000000",
+          "response_sha256": "83a7b1a92b16f536c16390efdcbc38c6035e63c485c19836578e2788fdc26814"
+        },
+        {
+          "since": "1747139905699816456",
+          "response_sha256": "c0f4bdcef17e37000b16a9382323b76d6901d04e6dd29874e59248613a4f92b3"
+        },
+        {
+          "since": "1747140908599893392",
+          "response_sha256": "eacb33ac7294ae08b7c3db0ce6fb7a42b6be631ce64e0600a987346b575411b2"
+        },
+        {
+          "since": "1747142628255682655",
+          "response_sha256": "cb82f1accc880b7042df1179373cca063480ae68d452d1b0b7b85cd74df2006c"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": 9.300000000000974,
+      "external_following_60m_pips": 13.600000000000279,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -6.200000000000649,
+          "following_60m_pips": 5.199999999998539
+        },
+        "0": {
+          "first_15m_pips": -1.3000000000018552,
+          "following_60m_pips": 22.15000000000078
+        },
+        "60": {
+          "first_15m_pips": 17.100000000001003,
+          "following_60m_pips": 15.400000000000968
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.05300591178072015,
+          "median_absolute_price_difference_pips": 26.525000000000574
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": 0.03288578943768631,
+          "median_absolute_price_difference_pips": 22.375000000001144
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.913594602161303,
+          "median_absolute_price_difference_pips": 1.5999999999993797
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.08576099029213162,
+          "median_absolute_price_difference_pips": 27.375000000000593
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.01207705502681927,
+          "median_absolute_price_difference_pips": 22.775000000000432
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9329191816648313,
+          "median_absolute_price_difference_pips": 1.449999999998397
+        }
+      }
+    },
+    {
+      "release_utc": "2025-06-11T12:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 3574,
+      "pages": [
+        {
+          "since": "1749643920000000000",
+          "response_sha256": "91393581fd3a02956c303ad3343c4783111a8700d6d1236418034881c3168345"
+        },
+        {
+          "since": "1749645262849243663",
+          "response_sha256": "07f869ca0dfe7442ced2e445c480e1c6bc1cb901548cfc166203b6eb830d0209"
+        },
+        {
+          "since": "1749646931317630070",
+          "response_sha256": "1eb99a162ef6c640087d868ce8a73011318c52d40a37f9ff8527ecd3cd012d32"
+        },
+        {
+          "since": "1749648494506544679",
+          "response_sha256": "39ab10c03db2def5e71b01ca7afa2ce5f2b86aa52fe567ae4460491ac0dfc0d2"
+        }
+      ],
+      "european_summer": true,
+      "focal": true,
+      "external_first_15m_pips": 29.90000000000048,
+      "external_following_60m_pips": -9.500000000000064,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 2.549999999998942,
+          "following_60m_pips": -9.650000000001047
+        },
+        "0": {
+          "first_15m_pips": -1.2000000000012,
+          "following_60m_pips": 42.200000000001125
+        },
+        "60": {
+          "first_15m_pips": 36.800000000001276,
+          "following_60m_pips": -9.80000000000203
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.105764940401597,
+          "median_absolute_price_difference_pips": 30.499999999998863
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.0006811023406784268,
+          "median_absolute_price_difference_pips": 28.675000000000228
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9593659386888468,
+          "median_absolute_price_difference_pips": 0.9250000000005087
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.09367955455307617,
+          "median_absolute_price_difference_pips": 30.374999999999154
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": 0.0859616011462662,
+          "median_absolute_price_difference_pips": 28.249999999999666
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9244765960408028,
+          "median_absolute_price_difference_pips": 0.9250000000005087
+        }
+      }
+    },
+    {
+      "release_utc": "2025-07-15T12:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 4893,
+      "pages": [
+        {
+          "since": "1752581520000000000",
+          "response_sha256": "ca067f62215c9e54cc13e960b0252de5bebd47e3fe8bbcf6d222fae52321265b"
+        },
+        {
+          "since": "1752582951265240326",
+          "response_sha256": "f8212c726d49b7cac432d5c0cbe88564516634268d215f1b149135c58d4d20a4"
+        },
+        {
+          "since": "1752583813704512912",
+          "response_sha256": "c72b2613eb8388bb9f82447aea15f962b8ae0a7eb432de0503036aa677485379"
+        },
+        {
+          "since": "1752585205247198812",
+          "response_sha256": "765c1b419715f0ef7c208beea9f15386b9f8df68b61280f372eb6f182eedbb51"
+        },
+        {
+          "since": "1752586245542567532",
+          "response_sha256": "7dad5286e75a104a0ebd60c73e79ae269bee5663c45290907d3d1843da3d815b"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": 3.1000000000003247,
+      "external_following_60m_pips": -20.800000000000818,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": 1.449999999998397,
+          "following_60m_pips": -12.649999999998496
+        },
+        "0": {
+          "first_15m_pips": -3.5999999999991594,
+          "following_60m_pips": 1.1500000000008725
+        },
+        "60": {
+          "first_15m_pips": 3.60000000000138,
+          "following_60m_pips": -21.55000000000129
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.11089485581574807,
+          "median_absolute_price_difference_pips": 8.324999999999028
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.19774096727336854,
+          "median_absolute_price_difference_pips": 5.725000000000868
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9585227552565658,
+          "median_absolute_price_difference_pips": 1.1750000000010363
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.12702005052197646,
+          "median_absolute_price_difference_pips": 8.449999999999847
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.2316986457821693,
+          "median_absolute_price_difference_pips": 5.3000000000003045
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9410863719349867,
+          "median_absolute_price_difference_pips": 1.1499999999997623
+        }
+      }
+    },
+    {
+      "release_utc": "2025-08-12T12:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 3297,
+      "pages": [
+        {
+          "since": "1755000720000000000",
+          "response_sha256": "1be674f50aac43cd2c0743e991fe4b73f9f83bca887ed920669c5e7fe719c070"
+        },
+        {
+          "since": "1755002470983748892",
+          "response_sha256": "af43f5fdf242b76ffa3423bfd87d2a27b432c871c55a2de26d3872464e9fbfa5"
+        },
+        {
+          "since": "1755003840229847372",
+          "response_sha256": "f3fa1d07ed103fa19b69d6527c7a47e5dca631b936e8f8f4952f1ce74342c7bf"
+        },
+        {
+          "since": "1755005850546545716",
+          "response_sha256": "75ab68517ce2700bb8d3d05611af252a18cb042e4b00796296ca216becfbed5a"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": 41.50000000000098,
+      "external_following_60m_pips": 3.9999999999995595,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -0.29999999999752447,
+          "following_60m_pips": -6.200000000000649
+        },
+        "0": {
+          "first_15m_pips": -3.249999999999087,
+          "following_60m_pips": 45.29999999999923
+        },
+        "60": {
+          "first_15m_pips": 43.999999999999595,
+          "following_60m_pips": 12.099999999999334
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.10078268658019182,
+          "median_absolute_price_difference_pips": 22.22499999999905
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.028513498099256573,
+          "median_absolute_price_difference_pips": 23.250000000000213
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.9300355706986845,
+          "median_absolute_price_difference_pips": 2.2999999999984144
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.054693753550801,
+          "median_absolute_price_difference_pips": 22.22499999999905
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.008617681534929823,
+          "median_absolute_price_difference_pips": 23.02499999999985
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.9112965559869795,
+          "median_absolute_price_difference_pips": 2.375000000000016
+        }
+      }
+    },
+    {
+      "release_utc": "2025-09-11T12:30:00+00:00",
+      "panel": "primary",
+      "public_trades_in_window": 4229,
+      "pages": [
+        {
+          "since": "1757592720000000000",
+          "response_sha256": "9bbfe9d21a50990ea92f6a92824f422fb392cbd7a6fbdbce38a0c2c2785e71c5"
+        },
+        {
+          "since": "1757594010379471756",
+          "response_sha256": "443eedf8b695ecd4367e2ceee2699e3f50786ae2224cae77027aeebb3b9c15c5"
+        },
+        {
+          "since": "1757595450283694318",
+          "response_sha256": "31e114b5c258e8e8b018a7e66fe63c826781861d900567ce31b4cce5b2232257"
+        },
+        {
+          "since": "1757596614431808284",
+          "response_sha256": "1441482098f9950fb5b5635d710d805122986ab5d3c85a1f1347310a6e1619b6"
+        },
+        {
+          "since": "1757597959415887814",
+          "response_sha256": "d580eef3e0bde8eb2a2ce9c6070da4e60724a1341e0c4d9c4ed0bcab9cba4fa8"
+        }
+      ],
+      "european_summer": true,
+      "focal": false,
+      "external_first_15m_pips": 10.300000000000864,
+      "external_following_60m_pips": 29.89999999999826,
+      "quote_midpoint_legs_by_candidate_offset": {
+        "-60": {
+          "first_15m_pips": -0.44999999999850715,
+          "following_60m_pips": -4.349999999999632
+        },
+        "0": {
+          "first_15m_pips": -3.4000000000000696,
+          "following_60m_pips": 23.699999999999832
+        },
+        "60": {
+          "first_15m_pips": 20.000000000000018,
+          "following_60m_pips": 28.74999999999961
+        }
+      },
+      "offsets_all": {
+        "-60": {
+          "matched_minutes": 90,
+          "return_correlation": -0.026835941349539868,
+          "median_absolute_price_difference_pips": 33.50000000000075
+        },
+        "0": {
+          "matched_minutes": 90,
+          "return_correlation": -0.04147931424875873,
+          "median_absolute_price_difference_pips": 28.725000000000556
+        },
+        "60": {
+          "matched_minutes": 90,
+          "return_correlation": 0.8274377610722422,
+          "median_absolute_price_difference_pips": 1.8749999999989608
+        }
+      },
+      "offsets_excluding_first_five_minutes": {
+        "-60": {
+          "matched_minutes": 84,
+          "return_correlation": -0.0071945981170307895,
+          "median_absolute_price_difference_pips": 34.19999999999979
+        },
+        "0": {
+          "matched_minutes": 84,
+          "return_correlation": -0.04276381901658651,
+          "median_absolute_price_difference_pips": 30.049999999999244
+        },
+        "60": {
+          "matched_minutes": 84,
+          "return_correlation": 0.8136601800905536,
+          "median_absolute_price_difference_pips": 1.8499999999999073
+        }
+      }
+    }
+  ]
+}

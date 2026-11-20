@@ -1,5 +1,9 @@
 # Does a US CPI surprise help after the initial FX reaction?
 
+**Correction following the EUR/USD clock audit.** The archived simulation below attributed part of the announcement jump to a position that used the CPI surprise before it was public at the quoted price. Withdraw the EUR/USD post-release interpretation. The original forecasts, costs and receipts remain available for reproduction. USD/JPY requires its own independent clock check. See the [three-release investigation and repeat-test design](cpi-release-gain-diagnosis.md).
+
+### Original development result
+
 **Keep both pairs at WAIT.** Adding the surprise improved EUR/USD forecasts and simulated net pips in both development periods. The entire recent gain came from one release. Two releases explained more than the earlier period’s gain. USD/JPY improved in the earlier period and deteriorated in the recent period. The evidence supports keeping an EUR/USD research hypothesis open and dropping this specification as a common trading rule for the two pairs.
 
 | Pair and release period | Forward dates | Decisions to trade, reaction / with surprise | Net pips per date, reaction / with surprise | Net pips per date at double costs, reaction / with surprise | Forecast MSE, reaction / with surprise |

@@ -1,0 +1,2889 @@
+{
+  "schema": "cpi-eurusd-checkpoint-diagnosis/1",
+  "program_sha256": "9487b2f7bde8d843af9e6458633db721629698ee9c777d38b136a4631451e013",
+  "scope": "Descriptive. Case dates were chosen for their large incremental outcomes.",
+  "marks": "Signed EUR/USD midpoint change in pips. Positive means stronger EUR. Initial 1/5/15-minute marks precede the study's modeled 08:45 decision. Remaining 5/15/30/60-minute marks follow that decision under the vendor-clock assumption. Interior marks use the previous minute's last quote, with the frozen 250ms processing lag, and exclude quotes over 60s old. Final mark uses the frozen first exit quote.",
+  "clock_check": "Relative to the BLS embargo using the stored HistData UTC mapping. Each 5m window starts 250ms before its nominal boundary. Previous-week controls use the same UTC weekday/time and can include other news. Largest 1m close movement uses 180 equal minute intervals, ignoring missing marks. A price spike alone does not establish clock accuracy or news causation.",
+  "panels": {
+    "earlier": {
+      "study_sha256": "ea7a1a4056a977fd47a8059cf532395f7e4415f7f5126d8591c065296554b116",
+      "minute_sha256": "fc049fad556c29d9dda4d246902f047f3e6c3d61827fd278691ad761ce237e75",
+      "events": [
+        {
+          "date": "2020-11-12",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": 1.75,
+            "5": 5.0,
+            "15": -2.2
+          },
+          "entry_spread_pips": 0.2,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": 5.2,
+            "15": 11.95,
+            "30": -4.4,
+            "60": -5.25
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 55,
+            "largest_close_move_pips": -5.1,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.95,
+                "five_minute_change_pips": -0.95,
+                "five_minute_range_pips": 2.3,
+                "five_minute_quotes": 340
+              },
+              "0": {
+                "first_minute_change_pips": 1.75,
+                "five_minute_change_pips": 5.0,
+                "five_minute_range_pips": 7.1,
+                "five_minute_quotes": 896
+              },
+              "60": {
+                "first_minute_change_pips": 1.6,
+                "five_minute_change_pips": 6.35,
+                "five_minute_range_pips": 8.65,
+                "five_minute_quotes": 715
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -34,
+            "largest_close_move_pips": 7.7,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.45,
+                "five_minute_change_pips": 4.45,
+                "five_minute_range_pips": 8.55,
+                "five_minute_quotes": 1035
+              },
+              "0": {
+                "first_minute_change_pips": -0.85,
+                "five_minute_change_pips": 4.45,
+                "five_minute_range_pips": 8.55,
+                "five_minute_quotes": 1052
+              },
+              "60": {
+                "first_minute_change_pips": -1.45,
+                "five_minute_change_pips": -0.5,
+                "five_minute_range_pips": 7.15,
+                "five_minute_quotes": 953
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.45
+        },
+        {
+          "date": "2020-12-10",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": 6.5,
+            "5": 10.7,
+            "15": 21.35
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": 1.75,
+            "15": -5.7,
+            "30": -23.55,
+            "60": -0.7
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -45,
+            "largest_close_move_pips": 17.0,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -2.4,
+                "five_minute_change_pips": 3.5,
+                "five_minute_range_pips": 6.7,
+                "five_minute_quotes": 428
+              },
+              "0": {
+                "first_minute_change_pips": 6.5,
+                "five_minute_change_pips": 10.7,
+                "five_minute_range_pips": 17.35,
+                "five_minute_quotes": 1126
+              },
+              "60": {
+                "first_minute_change_pips": 3.45,
+                "five_minute_change_pips": 6.95,
+                "five_minute_range_pips": 8.6,
+                "five_minute_quotes": 1242
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -32,
+            "largest_close_move_pips": 12.05,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.7,
+                "five_minute_change_pips": 8.8,
+                "five_minute_range_pips": 11.05,
+                "five_minute_quotes": 695
+              },
+              "0": {
+                "first_minute_change_pips": -6.8,
+                "five_minute_change_pips": -2.85,
+                "five_minute_range_pips": 11.7,
+                "five_minute_quotes": 820
+              },
+              "60": {
+                "first_minute_change_pips": 0.4,
+                "five_minute_change_pips": -10.65,
+                "five_minute_range_pips": 12.2,
+                "five_minute_quotes": 980
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.5
+        },
+        {
+          "date": "2021-01-13",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": 1.55,
+            "5": 5.85,
+            "15": -2.85
+          },
+          "entry_spread_pips": 0.1,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": -9.8,
+            "15": -4.95,
+            "30": 6.8,
+            "60": 1.25
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 79,
+            "largest_close_move_pips": -5.45,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.3,
+                "five_minute_change_pips": 3.9,
+                "five_minute_range_pips": 5.35,
+                "five_minute_quotes": 403
+              },
+              "0": {
+                "first_minute_change_pips": 1.55,
+                "five_minute_change_pips": 5.85,
+                "five_minute_range_pips": 7.75,
+                "five_minute_quotes": 665
+              },
+              "60": {
+                "first_minute_change_pips": 1.5,
+                "five_minute_change_pips": 3.65,
+                "five_minute_range_pips": 7.45,
+                "five_minute_quotes": 1042
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 37,
+            "largest_close_move_pips": -12.6,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.1,
+                "five_minute_change_pips": -3.0,
+                "five_minute_range_pips": 4.85,
+                "five_minute_quotes": 444
+              },
+              "0": {
+                "first_minute_change_pips": 0.05,
+                "five_minute_change_pips": -3.4,
+                "five_minute_range_pips": 4.85,
+                "five_minute_quotes": 401
+              },
+              "60": {
+                "first_minute_change_pips": 3.6,
+                "five_minute_change_pips": -4.4,
+                "five_minute_range_pips": 11.7,
+                "five_minute_quotes": 1225
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.45
+        },
+        {
+          "date": "2021-02-10",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": 10.2,
+            "5": 9.85,
+            "15": 9.15
+          },
+          "entry_spread_pips": 0.1,
+          "prospective_round_trip_cost_pips": 1.45,
+          "from_decision_mid_pips": {
+            "5": 1.6,
+            "15": -4.2,
+            "30": -1.2,
+            "60": -2.1
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": 10.2,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -1.6,
+                "five_minute_change_pips": 0.1,
+                "five_minute_range_pips": 2.05,
+                "five_minute_quotes": 230
+              },
+              "0": {
+                "first_minute_change_pips": 10.2,
+                "five_minute_change_pips": 9.85,
+                "five_minute_range_pips": 15.3,
+                "five_minute_quotes": 1537
+              },
+              "60": {
+                "first_minute_change_pips": 0.7,
+                "five_minute_change_pips": -6.4,
+                "five_minute_range_pips": 8.7,
+                "five_minute_quotes": 1034
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 64,
+            "largest_close_move_pips": 5.65,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -1.05,
+                "five_minute_change_pips": 1.1,
+                "five_minute_range_pips": 4.55,
+                "five_minute_quotes": 325
+              },
+              "0": {
+                "first_minute_change_pips": -3.65,
+                "five_minute_change_pips": -1.75,
+                "five_minute_range_pips": 6.1,
+                "five_minute_quotes": 490
+              },
+              "60": {
+                "first_minute_change_pips": 3.2,
+                "five_minute_change_pips": 6.7,
+                "five_minute_range_pips": 7.5,
+                "five_minute_quotes": 834
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.4
+        },
+        {
+          "date": "2021-03-10",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.0,
+          "from_prerelease_mid_pips": {
+            "1": 9.5,
+            "5": 22.25,
+            "15": 13.65
+          },
+          "entry_spread_pips": 0.1,
+          "prospective_round_trip_cost_pips": 1.45,
+          "from_decision_mid_pips": {
+            "5": 0.6,
+            "15": 9.1,
+            "30": 21.2,
+            "60": 19.35
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": 9.5,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 2.1,
+                "five_minute_change_pips": 2.4,
+                "five_minute_range_pips": 2.55,
+                "five_minute_quotes": 283
+              },
+              "0": {
+                "first_minute_change_pips": 9.5,
+                "five_minute_change_pips": 22.25,
+                "five_minute_range_pips": 24.5,
+                "five_minute_quotes": 1569
+              },
+              "60": {
+                "first_minute_change_pips": -6.5,
+                "five_minute_change_pips": -7.9,
+                "five_minute_range_pips": 8.85,
+                "five_minute_quotes": 852
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -21,
+            "largest_close_move_pips": -8.2,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.0,
+                "five_minute_change_pips": -0.75,
+                "five_minute_range_pips": 2.85,
+                "five_minute_quotes": 365
+              },
+              "0": {
+                "first_minute_change_pips": 1.55,
+                "five_minute_change_pips": -0.75,
+                "five_minute_range_pips": 6.6,
+                "five_minute_quotes": 923
+              },
+              "60": {
+                "first_minute_change_pips": 1.7,
+                "five_minute_change_pips": -1.2,
+                "five_minute_range_pips": 9.25,
+                "five_minute_quotes": 920
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.35
+        },
+        {
+          "date": "2021-05-12",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.6,
+          "from_prerelease_mid_pips": {
+            "1": 1.05,
+            "5": -2.55,
+            "15": -3.65
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": 0.3,
+            "15": -3.2,
+            "30": -3.7,
+            "60": -9.3
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": -38.55,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.1,
+                "five_minute_change_pips": -1.7,
+                "five_minute_range_pips": 2.9,
+                "five_minute_quotes": 274
+              },
+              "0": {
+                "first_minute_change_pips": 1.05,
+                "five_minute_change_pips": -2.55,
+                "five_minute_range_pips": 4.1,
+                "five_minute_quotes": 236
+              },
+              "60": {
+                "first_minute_change_pips": -38.55,
+                "five_minute_change_pips": -30.9,
+                "five_minute_range_pips": 49.5,
+                "five_minute_quotes": 3033
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 45,
+            "largest_close_move_pips": 5.3,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -1.7,
+                "five_minute_change_pips": 0.3,
+                "five_minute_range_pips": 2.25,
+                "five_minute_quotes": 205
+              },
+              "0": {
+                "first_minute_change_pips": 0.45,
+                "five_minute_change_pips": 1.45,
+                "five_minute_range_pips": 2.5,
+                "five_minute_quotes": 189
+              },
+              "60": {
+                "first_minute_change_pips": -1.2,
+                "five_minute_change_pips": -0.65,
+                "five_minute_range_pips": 4.15,
+                "five_minute_quotes": 559
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.4
+        },
+        {
+          "date": "2021-06-10",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.5,
+          "from_prerelease_mid_pips": {
+            "1": -1.25,
+            "5": -2.6,
+            "15": -1.5
+          },
+          "entry_spread_pips": 1.0,
+          "prospective_round_trip_cost_pips": 1.9,
+          "from_decision_mid_pips": {
+            "5": -8.8,
+            "15": 0.2,
+            "30": -3.05,
+            "60": 8.2
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": -8.0,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.3,
+                "five_minute_change_pips": 1.1,
+                "five_minute_range_pips": 2.55,
+                "five_minute_quotes": 202
+              },
+              "0": {
+                "first_minute_change_pips": -1.25,
+                "five_minute_change_pips": -2.6,
+                "five_minute_range_pips": 3.5,
+                "five_minute_quotes": 307
+              },
+              "60": {
+                "first_minute_change_pips": -8.0,
+                "five_minute_change_pips": -1.8,
+                "five_minute_range_pips": 28.45,
+                "five_minute_quotes": 2659
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -90,
+            "largest_close_move_pips": 7.35,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -1.1,
+                "five_minute_change_pips": -8.3,
+                "five_minute_range_pips": 10.0,
+                "five_minute_quotes": 340
+              },
+              "0": {
+                "first_minute_change_pips": 0.7,
+                "five_minute_change_pips": 5.8,
+                "five_minute_range_pips": 7.55,
+                "five_minute_quotes": 286
+              },
+              "60": {
+                "first_minute_change_pips": -0.2,
+                "five_minute_change_pips": 1.6,
+                "five_minute_range_pips": 8.65,
+                "five_minute_quotes": 1679
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.8
+        },
+        {
+          "date": "2021-08-11",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": -0.5,
+            "5": 0.5,
+            "15": 2.3
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": 1.3,
+            "15": 0.2,
+            "30": 2.75,
+            "60": 29.2
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 10.9,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.4,
+                "five_minute_change_pips": 0.2,
+                "five_minute_range_pips": 1.4,
+                "five_minute_quotes": 87
+              },
+              "0": {
+                "first_minute_change_pips": -0.5,
+                "five_minute_change_pips": 0.5,
+                "five_minute_range_pips": 1.8,
+                "five_minute_quotes": 78
+              },
+              "60": {
+                "first_minute_change_pips": 10.9,
+                "five_minute_change_pips": 17.75,
+                "five_minute_range_pips": 19.6,
+                "five_minute_quotes": 2205
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 45,
+            "largest_close_move_pips": 11.85,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.9,
+                "five_minute_change_pips": -0.7,
+                "five_minute_range_pips": 2.5,
+                "five_minute_quotes": 93
+              },
+              "0": {
+                "first_minute_change_pips": -0.1,
+                "five_minute_change_pips": 2.0,
+                "five_minute_range_pips": 2.5,
+                "five_minute_quotes": 93
+              },
+              "60": {
+                "first_minute_change_pips": -0.4,
+                "five_minute_change_pips": 4.85,
+                "five_minute_range_pips": 6.65,
+                "five_minute_quotes": 419
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.5
+        },
+        {
+          "date": "2021-10-13",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": 0.05,
+            "5": 0.4,
+            "15": 2.7
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": -1.55,
+            "15": 0.55,
+            "30": -2.1,
+            "60": -20.45
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 62,
+            "largest_close_move_pips": -6.45,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.05,
+                "five_minute_change_pips": 0.0,
+                "five_minute_range_pips": 2.0,
+                "five_minute_quotes": 221
+              },
+              "0": {
+                "first_minute_change_pips": 0.05,
+                "five_minute_change_pips": 0.4,
+                "five_minute_range_pips": 1.5,
+                "five_minute_quotes": 192
+              },
+              "60": {
+                "first_minute_change_pips": 0.4,
+                "five_minute_change_pips": -13.05,
+                "five_minute_range_pips": 18.8,
+                "five_minute_quotes": 1311
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -87,
+            "largest_close_move_pips": -5.15,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.05,
+                "five_minute_change_pips": 0.45,
+                "five_minute_range_pips": 3.3,
+                "five_minute_quotes": 292
+              },
+              "0": {
+                "first_minute_change_pips": 0.45,
+                "five_minute_change_pips": -0.9,
+                "five_minute_range_pips": 3.0,
+                "five_minute_quotes": 301
+              },
+              "60": {
+                "first_minute_change_pips": 0.5,
+                "five_minute_change_pips": 2.8,
+                "five_minute_range_pips": 4.05,
+                "five_minute_quotes": 546
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.45
+        },
+        {
+          "date": "2021-11-10",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.4,
+          "from_prerelease_mid_pips": {
+            "1": -22.05,
+            "5": -15.45,
+            "15": -7.85
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": 6.2,
+            "15": 3.7,
+            "30": 11.8,
+            "60": 12.1
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": -22.05,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.65,
+                "five_minute_change_pips": -2.45,
+                "five_minute_range_pips": 4.3,
+                "five_minute_quotes": 195
+              },
+              "0": {
+                "first_minute_change_pips": -22.05,
+                "five_minute_change_pips": -15.45,
+                "five_minute_range_pips": 24.3,
+                "five_minute_quotes": 2110
+              },
+              "60": {
+                "first_minute_change_pips": 2.2,
+                "five_minute_change_pips": 8.95,
+                "five_minute_range_pips": 11.7,
+                "five_minute_quotes": 723
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 64,
+            "largest_close_move_pips": 3.8,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 1.45,
+                "five_minute_change_pips": -0.15,
+                "five_minute_range_pips": 3.1,
+                "five_minute_quotes": 445
+              },
+              "0": {
+                "first_minute_change_pips": 1.35,
+                "five_minute_change_pips": 1.0,
+                "five_minute_range_pips": 3.25,
+                "five_minute_quotes": 276
+              },
+              "60": {
+                "first_minute_change_pips": 0.45,
+                "five_minute_change_pips": 6.3,
+                "five_minute_range_pips": 7.3,
+                "five_minute_quotes": 360
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.5
+        },
+        {
+          "date": "2021-12-10",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.0,
+          "from_prerelease_mid_pips": {
+            "1": 14.75,
+            "5": 38.25,
+            "15": 11.7
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": 6.0,
+            "15": 14.2,
+            "30": 12.7,
+            "60": -1.3
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 2,
+            "largest_close_move_pips": 14.85,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -2.6,
+                "five_minute_change_pips": 0.3,
+                "five_minute_range_pips": 3.6,
+                "five_minute_quotes": 179
+              },
+              "0": {
+                "first_minute_change_pips": 14.75,
+                "five_minute_change_pips": 38.25,
+                "five_minute_range_pips": 41.9,
+                "five_minute_quotes": 2055
+              },
+              "60": {
+                "first_minute_change_pips": -1.0,
+                "five_minute_change_pips": -4.0,
+                "five_minute_range_pips": 6.3,
+                "five_minute_quotes": 571
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": 39.2,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -2.9,
+                "five_minute_change_pips": -1.8,
+                "five_minute_range_pips": 5.6,
+                "five_minute_quotes": 276
+              },
+              "0": {
+                "first_minute_change_pips": 39.2,
+                "five_minute_change_pips": 14.05,
+                "five_minute_range_pips": 41.2,
+                "five_minute_quotes": 2494
+              },
+              "60": {
+                "first_minute_change_pips": 2.1,
+                "five_minute_change_pips": -8.3,
+                "five_minute_range_pips": 14.6,
+                "five_minute_quotes": 1131
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.5
+        },
+        {
+          "date": "2022-01-12",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": -3.15,
+            "5": 7.7,
+            "15": 35.5
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": 0.85,
+            "15": 6.15,
+            "30": -4.45,
+            "60": 10.1
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 5,
+            "largest_close_move_pips": 10.1,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.15,
+                "five_minute_change_pips": -0.15,
+                "five_minute_range_pips": 1.95,
+                "five_minute_quotes": 162
+              },
+              "0": {
+                "first_minute_change_pips": -3.15,
+                "five_minute_change_pips": 7.7,
+                "five_minute_range_pips": 19.35,
+                "five_minute_quotes": 1469
+              },
+              "60": {
+                "first_minute_change_pips": 0.95,
+                "five_minute_change_pips": -3.6,
+                "five_minute_range_pips": 6.85,
+                "five_minute_quotes": 693
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -15,
+            "largest_close_move_pips": -12.9,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.95,
+                "five_minute_change_pips": -3.3,
+                "five_minute_range_pips": 4.9,
+                "five_minute_quotes": 279
+              },
+              "0": {
+                "first_minute_change_pips": 3.6,
+                "five_minute_change_pips": 1.55,
+                "five_minute_range_pips": 5.95,
+                "five_minute_quotes": 579
+              },
+              "60": {
+                "first_minute_change_pips": 1.2,
+                "five_minute_change_pips": -2.1,
+                "five_minute_range_pips": 5.55,
+                "five_minute_quotes": 627
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.5
+        },
+        {
+          "date": "2022-02-10",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.2,
+          "from_prerelease_mid_pips": {
+            "1": -28.9,
+            "5": -47.15,
+            "15": -38.0
+          },
+          "entry_spread_pips": 0.2,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": -13.6,
+            "15": 9.25,
+            "30": -14.55,
+            "60": 1.75
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": -28.9,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -1.95,
+                "five_minute_change_pips": -0.5,
+                "five_minute_range_pips": 4.55,
+                "five_minute_quotes": 224
+              },
+              "0": {
+                "first_minute_change_pips": -28.9,
+                "five_minute_change_pips": -47.15,
+                "five_minute_range_pips": 48.15,
+                "five_minute_quotes": 2530
+              },
+              "60": {
+                "first_minute_change_pips": -1.4,
+                "five_minute_change_pips": 5.0,
+                "five_minute_range_pips": 10.65,
+                "five_minute_quotes": 887
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 10,
+            "largest_close_move_pips": 14.2,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.45,
+                "five_minute_change_pips": -1.35,
+                "five_minute_range_pips": 4.4,
+                "five_minute_quotes": 338
+              },
+              "0": {
+                "first_minute_change_pips": -0.3,
+                "five_minute_change_pips": 8.95,
+                "five_minute_range_pips": 13.6,
+                "five_minute_quotes": 1079
+              },
+              "60": {
+                "first_minute_change_pips": -6.1,
+                "five_minute_change_pips": 6.55,
+                "five_minute_range_pips": 17.6,
+                "five_minute_quotes": 1651
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.35
+        },
+        {
+          "date": "2022-03-10",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.0,
+          "from_prerelease_mid_pips": {
+            "1": 11.95,
+            "5": 16.8,
+            "15": -19.7
+          },
+          "entry_spread_pips": 0.8,
+          "prospective_round_trip_cost_pips": 1.85,
+          "from_decision_mid_pips": {
+            "5": -2.3,
+            "15": 0.8,
+            "30": -14.25,
+            "60": -55.75
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -45,
+            "largest_close_move_pips": 48.25,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.65,
+                "five_minute_change_pips": -7.55,
+                "five_minute_range_pips": 8.25,
+                "five_minute_quotes": 609
+              },
+              "0": {
+                "first_minute_change_pips": 11.95,
+                "five_minute_change_pips": 16.8,
+                "five_minute_range_pips": 20.7,
+                "five_minute_quotes": 1730
+              },
+              "60": {
+                "first_minute_change_pips": -5.35,
+                "five_minute_change_pips": -11.05,
+                "five_minute_range_pips": 16.95,
+                "five_minute_quotes": 1514
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 34,
+            "largest_close_move_pips": -10.65,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.1,
+                "five_minute_change_pips": 1.25,
+                "five_minute_range_pips": 4.6,
+                "five_minute_quotes": 370
+              },
+              "0": {
+                "first_minute_change_pips": 0.25,
+                "five_minute_change_pips": -1.85,
+                "five_minute_range_pips": 5.6,
+                "five_minute_quotes": 451
+              },
+              "60": {
+                "first_minute_change_pips": -0.9,
+                "five_minute_change_pips": 2.8,
+                "five_minute_range_pips": 6.35,
+                "five_minute_quotes": 765
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.75
+        },
+        {
+          "date": "2022-05-11",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.2,
+          "from_prerelease_mid_pips": {
+            "1": 1.1,
+            "5": -6.05,
+            "15": -9.1
+          },
+          "entry_spread_pips": 0.1,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": 0.75,
+            "15": -1.2,
+            "30": 7.15,
+            "60": -16.7
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": -29.4,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.05,
+                "five_minute_change_pips": -2.0,
+                "five_minute_range_pips": 3.1,
+                "five_minute_quotes": 285
+              },
+              "0": {
+                "first_minute_change_pips": 1.1,
+                "five_minute_change_pips": -6.05,
+                "five_minute_range_pips": 7.7,
+                "five_minute_quotes": 486
+              },
+              "60": {
+                "first_minute_change_pips": -29.4,
+                "five_minute_change_pips": -18.2,
+                "five_minute_range_pips": 42.45,
+                "five_minute_quotes": 2883
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 67,
+            "largest_close_move_pips": 5.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.6,
+                "five_minute_change_pips": -2.2,
+                "five_minute_range_pips": 3.65,
+                "five_minute_quotes": 253
+              },
+              "0": {
+                "first_minute_change_pips": 0.7,
+                "five_minute_change_pips": -0.4,
+                "five_minute_range_pips": 2.15,
+                "five_minute_quotes": 249
+              },
+              "60": {
+                "first_minute_change_pips": 0.8,
+                "five_minute_change_pips": 1.05,
+                "five_minute_range_pips": 4.35,
+                "five_minute_quotes": 524
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.5
+        },
+        {
+          "date": "2022-07-13",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.3,
+          "from_prerelease_mid_pips": {
+            "1": -0.8,
+            "5": -0.35,
+            "15": 6.45
+          },
+          "entry_spread_pips": 0.4,
+          "prospective_round_trip_cost_pips": 1.65,
+          "from_decision_mid_pips": {
+            "5": -6.8,
+            "15": 7.0,
+            "30": 6.0,
+            "60": -54.25
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": -51.8,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -2.55,
+                "five_minute_change_pips": 2.45,
+                "five_minute_range_pips": 7.4,
+                "five_minute_quotes": 626
+              },
+              "0": {
+                "first_minute_change_pips": -0.8,
+                "five_minute_change_pips": -0.35,
+                "five_minute_range_pips": 4.4,
+                "five_minute_quotes": 456
+              },
+              "60": {
+                "first_minute_change_pips": -51.8,
+                "five_minute_change_pips": -63.7,
+                "five_minute_range_pips": 65.1,
+                "five_minute_quotes": 2752
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -36,
+            "largest_close_move_pips": -11.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.1,
+                "five_minute_change_pips": 0.4,
+                "five_minute_range_pips": 4.1,
+                "five_minute_quotes": 418
+              },
+              "0": {
+                "first_minute_change_pips": -1.1,
+                "five_minute_change_pips": -3.95,
+                "five_minute_range_pips": 6.3,
+                "five_minute_quotes": 464
+              },
+              "60": {
+                "first_minute_change_pips": 0.3,
+                "five_minute_change_pips": -1.65,
+                "five_minute_range_pips": 6.2,
+                "five_minute_quotes": 779
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.55
+        },
+        {
+          "date": "2022-08-10",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": -0.2,
+          "from_prerelease_mid_pips": {
+            "1": -2.65,
+            "5": -1.55,
+            "15": -2.4
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.65,
+          "from_decision_mid_pips": {
+            "5": 1.8,
+            "15": 11.7,
+            "30": 4.75,
+            "60": 90.9
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 71.35,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.4,
+                "five_minute_change_pips": 4.6,
+                "five_minute_range_pips": 5.9,
+                "five_minute_quotes": 415
+              },
+              "0": {
+                "first_minute_change_pips": -2.65,
+                "five_minute_change_pips": -1.55,
+                "five_minute_range_pips": 6.15,
+                "five_minute_quotes": 485
+              },
+              "60": {
+                "first_minute_change_pips": 71.35,
+                "five_minute_change_pips": 62.55,
+                "five_minute_range_pips": 81.95,
+                "five_minute_quotes": 3393
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -28,
+            "largest_close_move_pips": 6.65,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.75,
+                "five_minute_change_pips": 2.0,
+                "five_minute_range_pips": 6.2,
+                "five_minute_quotes": 966
+              },
+              "0": {
+                "first_minute_change_pips": -1.6,
+                "five_minute_change_pips": -8.2,
+                "five_minute_range_pips": 12.3,
+                "five_minute_quotes": 1022
+              },
+              "60": {
+                "first_minute_change_pips": 0.0,
+                "five_minute_change_pips": -0.2,
+                "five_minute_range_pips": 6.85,
+                "five_minute_quotes": 992
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.6
+        },
+        {
+          "date": "2022-09-13",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.2,
+          "from_prerelease_mid_pips": {
+            "1": -0.1,
+            "5": 2.0,
+            "15": -1.2
+          },
+          "entry_spread_pips": 0.5,
+          "prospective_round_trip_cost_pips": 1.75,
+          "from_decision_mid_pips": {
+            "5": -0.4,
+            "15": -2.75,
+            "30": -4.85,
+            "60": -128.85
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": -70.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.1,
+                "five_minute_change_pips": 3.85,
+                "five_minute_range_pips": 7.5,
+                "five_minute_quotes": 523
+              },
+              "0": {
+                "first_minute_change_pips": -0.1,
+                "five_minute_change_pips": 2.0,
+                "five_minute_range_pips": 3.45,
+                "five_minute_quotes": 550
+              },
+              "60": {
+                "first_minute_change_pips": -70.75,
+                "five_minute_change_pips": -87.95,
+                "five_minute_range_pips": 104.95,
+                "five_minute_quotes": 3738
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -74,
+            "largest_close_move_pips": -8.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -3.45,
+                "five_minute_change_pips": -9.45,
+                "five_minute_range_pips": 12.7,
+                "five_minute_quotes": 892
+              },
+              "0": {
+                "first_minute_change_pips": 0.5,
+                "five_minute_change_pips": -8.1,
+                "five_minute_range_pips": 12.2,
+                "five_minute_quotes": 897
+              },
+              "60": {
+                "first_minute_change_pips": -0.5,
+                "five_minute_change_pips": -3.35,
+                "five_minute_range_pips": 6.0,
+                "five_minute_quotes": 850
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.65
+        },
+        {
+          "date": "2022-10-13",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": -1.65,
+            "5": 1.3,
+            "15": 8.0
+          },
+          "entry_spread_pips": 0.5,
+          "prospective_round_trip_cost_pips": 1.75,
+          "from_decision_mid_pips": {
+            "5": -0.7,
+            "15": -1.15,
+            "30": -7.45,
+            "60": -97.15
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": -86.15,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -1.1,
+                "five_minute_change_pips": -7.2,
+                "five_minute_range_pips": 7.45,
+                "five_minute_quotes": 633
+              },
+              "0": {
+                "first_minute_change_pips": -1.65,
+                "five_minute_change_pips": 1.3,
+                "five_minute_range_pips": 11.4,
+                "five_minute_quotes": 1867
+              },
+              "60": {
+                "first_minute_change_pips": -86.15,
+                "five_minute_change_pips": -96.3,
+                "five_minute_range_pips": 103.5,
+                "five_minute_quotes": 3445
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 177,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 7.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 1.5,
+                "five_minute_change_pips": 4.8,
+                "five_minute_range_pips": 5.3,
+                "five_minute_quotes": 1144
+              },
+              "0": {
+                "first_minute_change_pips": -0.65,
+                "five_minute_change_pips": -6.0,
+                "five_minute_range_pips": 7.95,
+                "five_minute_quotes": 1167
+              },
+              "60": {
+                "first_minute_change_pips": 7.75,
+                "five_minute_change_pips": 12.45,
+                "five_minute_range_pips": 13.45,
+                "five_minute_quotes": 1446
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.65
+        },
+        {
+          "date": "2022-11-10",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": -0.2,
+          "from_prerelease_mid_pips": {
+            "1": 102.65,
+            "5": 126.6,
+            "15": 161.35
+          },
+          "entry_spread_pips": 0.4,
+          "prospective_round_trip_cost_pips": 1.7,
+          "from_decision_mid_pips": {
+            "5": 18.2,
+            "15": 2.6,
+            "30": 16.85,
+            "60": 27.2
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": 102.65,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.85,
+                "five_minute_change_pips": -1.55,
+                "five_minute_range_pips": 4.7,
+                "five_minute_quotes": 643
+              },
+              "0": {
+                "first_minute_change_pips": 102.65,
+                "five_minute_change_pips": 126.6,
+                "five_minute_range_pips": 133.0,
+                "five_minute_quotes": 3568
+              },
+              "60": {
+                "first_minute_change_pips": 2.6,
+                "five_minute_change_pips": -5.55,
+                "five_minute_range_pips": 15.3,
+                "five_minute_quotes": 2294
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 55,
+            "largest_close_move_pips": 11.7,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -4.4,
+                "five_minute_change_pips": -3.2,
+                "five_minute_range_pips": 6.65,
+                "five_minute_quotes": 1753
+              },
+              "0": {
+                "first_minute_change_pips": 0.95,
+                "five_minute_change_pips": 1.2,
+                "five_minute_range_pips": 8.1,
+                "five_minute_quotes": 1537
+              },
+              "60": {
+                "first_minute_change_pips": -3.2,
+                "five_minute_change_pips": -10.9,
+                "five_minute_range_pips": 12.55,
+                "five_minute_quotes": 1434
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.6
+        },
+        {
+          "date": "2022-12-13",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": -0.2,
+          "from_prerelease_mid_pips": {
+            "1": 67.55,
+            "5": 56.25,
+            "15": 86.8
+          },
+          "entry_spread_pips": 0.6,
+          "prospective_round_trip_cost_pips": 1.8,
+          "from_decision_mid_pips": {
+            "5": 14.35,
+            "15": 3.2,
+            "30": 16.65,
+            "60": 5.0
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": 67.55,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.2,
+                "five_minute_change_pips": -8.2,
+                "five_minute_range_pips": 10.65,
+                "five_minute_quotes": 628
+              },
+              "0": {
+                "first_minute_change_pips": 67.55,
+                "five_minute_change_pips": 56.25,
+                "five_minute_range_pips": 93.1,
+                "five_minute_quotes": 3420
+              },
+              "60": {
+                "first_minute_change_pips": -2.35,
+                "five_minute_change_pips": -19.5,
+                "five_minute_range_pips": 24.45,
+                "five_minute_quotes": 2123
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 6,
+            "largest_close_move_pips": -5.0,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.1,
+                "five_minute_change_pips": 0.65,
+                "five_minute_range_pips": 2.7,
+                "five_minute_quotes": 795
+              },
+              "0": {
+                "first_minute_change_pips": 0.6,
+                "five_minute_change_pips": -2.45,
+                "five_minute_range_pips": 4.7,
+                "five_minute_quotes": 895
+              },
+              "60": {
+                "first_minute_change_pips": -4.35,
+                "five_minute_change_pips": 1.35,
+                "five_minute_range_pips": 8.05,
+                "five_minute_quotes": 1307
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.7
+        },
+        {
+          "date": "2023-01-12",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.0,
+          "from_prerelease_mid_pips": {
+            "1": -38.2,
+            "5": 26.8,
+            "15": -8.6
+          },
+          "entry_spread_pips": 0.6,
+          "prospective_round_trip_cost_pips": 1.8,
+          "from_decision_mid_pips": {
+            "5": 37.15,
+            "15": 58.95,
+            "30": 27.15,
+            "60": 15.35
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 3,
+            "largest_close_move_pips": 38.85,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.55,
+                "five_minute_change_pips": 0.4,
+                "five_minute_range_pips": 1.7,
+                "five_minute_quotes": 388
+              },
+              "0": {
+                "first_minute_change_pips": -38.2,
+                "five_minute_change_pips": 26.8,
+                "five_minute_range_pips": 77.1,
+                "five_minute_quotes": 3473
+              },
+              "60": {
+                "first_minute_change_pips": 3.2,
+                "five_minute_change_pips": -6.3,
+                "five_minute_range_pips": 16.95,
+                "five_minute_quotes": 2410
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -15,
+            "largest_close_move_pips": -12.1,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.6,
+                "five_minute_change_pips": 0.2,
+                "five_minute_range_pips": 4.0,
+                "five_minute_quotes": 555
+              },
+              "0": {
+                "first_minute_change_pips": -4.2,
+                "five_minute_change_pips": -12.15,
+                "five_minute_range_pips": 12.4,
+                "five_minute_quotes": 2095
+              },
+              "60": {
+                "first_minute_change_pips": 4.65,
+                "five_minute_change_pips": 0.1,
+                "five_minute_range_pips": 10.55,
+                "five_minute_quotes": 1666
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.85
+        },
+        {
+          "date": "2023-02-14",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.2,
+          "from_prerelease_mid_pips": {
+            "1": -22.9,
+            "5": 30.15,
+            "15": 4.5
+          },
+          "entry_spread_pips": 0.6,
+          "prospective_round_trip_cost_pips": 1.8,
+          "from_decision_mid_pips": {
+            "5": 22.55,
+            "15": -0.7,
+            "30": -20.1,
+            "60": -29.15
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 2,
+            "largest_close_move_pips": 44.9,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.1,
+                "five_minute_change_pips": -0.95,
+                "five_minute_range_pips": 2.15,
+                "five_minute_quotes": 463
+              },
+              "0": {
+                "first_minute_change_pips": -22.9,
+                "five_minute_change_pips": 30.15,
+                "five_minute_range_pips": 86.1,
+                "five_minute_quotes": 3639
+              },
+              "60": {
+                "first_minute_change_pips": -7.15,
+                "five_minute_change_pips": -8.4,
+                "five_minute_range_pips": 17.9,
+                "five_minute_quotes": 2621
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -6,
+            "largest_close_move_pips": -5.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.1,
+                "five_minute_change_pips": -6.05,
+                "five_minute_range_pips": 6.05,
+                "five_minute_quotes": 582
+              },
+              "0": {
+                "first_minute_change_pips": -0.15,
+                "five_minute_change_pips": -1.6,
+                "five_minute_range_pips": 5.5,
+                "five_minute_quotes": 925
+              },
+              "60": {
+                "first_minute_change_pips": -0.15,
+                "five_minute_change_pips": -0.05,
+                "five_minute_range_pips": 5.75,
+                "five_minute_quotes": 1114
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.65
+        },
+        {
+          "date": "2023-08-10",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": -0.55,
+            "5": 1.0,
+            "15": -2.65
+          },
+          "entry_spread_pips": 0.2,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": -3.4,
+            "15": -6.05,
+            "30": 0.1,
+            "60": -4.5
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 21.6,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.2,
+                "five_minute_change_pips": 2.65,
+                "five_minute_range_pips": 3.35,
+                "five_minute_quotes": 186
+              },
+              "0": {
+                "first_minute_change_pips": -0.55,
+                "five_minute_change_pips": 1.0,
+                "five_minute_range_pips": 1.95,
+                "five_minute_quotes": 204
+              },
+              "60": {
+                "first_minute_change_pips": 21.6,
+                "five_minute_change_pips": 10.75,
+                "five_minute_range_pips": 37.7,
+                "five_minute_quotes": 2842
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 61,
+            "largest_close_move_pips": -8.45,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.1,
+                "five_minute_change_pips": -0.2,
+                "five_minute_range_pips": 2.5,
+                "five_minute_quotes": 328
+              },
+              "0": {
+                "first_minute_change_pips": 0.05,
+                "five_minute_change_pips": 1.15,
+                "five_minute_range_pips": 4.75,
+                "five_minute_quotes": 648
+              },
+              "60": {
+                "first_minute_change_pips": 3.2,
+                "five_minute_change_pips": -1.15,
+                "five_minute_range_pips": 17.75,
+                "five_minute_quotes": 2091
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.4
+        },
+        {
+          "date": "2023-09-13",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": 0.85,
+            "5": 2.45,
+            "15": 0.8
+          },
+          "entry_spread_pips": 0.2,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": 0.85,
+            "15": -0.1,
+            "30": -4.95,
+            "60": 6.15
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 65,
+            "largest_close_move_pips": 15.25,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.8,
+                "five_minute_change_pips": -1.15,
+                "five_minute_range_pips": 2.8,
+                "five_minute_quotes": 268
+              },
+              "0": {
+                "first_minute_change_pips": 0.85,
+                "five_minute_change_pips": 2.45,
+                "five_minute_range_pips": 3.0,
+                "five_minute_quotes": 309
+              },
+              "60": {
+                "first_minute_change_pips": -12.1,
+                "five_minute_change_pips": -3.75,
+                "five_minute_range_pips": 36.85,
+                "five_minute_quotes": 2693
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 30,
+            "largest_close_move_pips": -3.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.05,
+                "five_minute_change_pips": 1.1,
+                "five_minute_range_pips": 2.5,
+                "five_minute_quotes": 185
+              },
+              "0": {
+                "first_minute_change_pips": 0.1,
+                "five_minute_change_pips": -1.85,
+                "five_minute_range_pips": 3.4,
+                "five_minute_quotes": 328
+              },
+              "60": {
+                "first_minute_change_pips": 0.4,
+                "five_minute_change_pips": 0.15,
+                "five_minute_range_pips": 3.9,
+                "five_minute_quotes": 565
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.35
+        },
+        {
+          "date": "2023-10-12",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": -0.7,
+            "5": -2.4,
+            "15": -0.85
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": -0.75,
+            "15": 1.1,
+            "30": 0.45,
+            "60": -35.15
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": -22.25,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.35,
+                "five_minute_change_pips": 0.1,
+                "five_minute_range_pips": 0.85,
+                "five_minute_quotes": 98
+              },
+              "0": {
+                "first_minute_change_pips": -0.7,
+                "five_minute_change_pips": -2.4,
+                "five_minute_range_pips": 3.55,
+                "five_minute_quotes": 354
+              },
+              "60": {
+                "first_minute_change_pips": -22.25,
+                "five_minute_change_pips": -35.25,
+                "five_minute_range_pips": 43.2,
+                "five_minute_quotes": 2795
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 85,
+            "largest_close_move_pips": 5.45,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.4,
+                "five_minute_change_pips": 2.5,
+                "five_minute_range_pips": 3.5,
+                "five_minute_quotes": 406
+              },
+              "0": {
+                "first_minute_change_pips": 2.45,
+                "five_minute_change_pips": -0.5,
+                "five_minute_range_pips": 4.3,
+                "five_minute_quotes": 243
+              },
+              "60": {
+                "first_minute_change_pips": -2.35,
+                "five_minute_change_pips": -7.55,
+                "five_minute_range_pips": 9.55,
+                "five_minute_quotes": 1360
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.45
+        },
+        {
+          "date": "2023-11-14",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": 52.8,
+            "5": 62.8,
+            "15": 71.5
+          },
+          "entry_spread_pips": 0.2,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": 1.85,
+            "15": -6.55,
+            "30": 25.05,
+            "60": 32.85
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": 52.8,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.65,
+                "five_minute_change_pips": -0.55,
+                "five_minute_range_pips": 2.85,
+                "five_minute_quotes": 193
+              },
+              "0": {
+                "first_minute_change_pips": 52.8,
+                "five_minute_change_pips": 62.8,
+                "five_minute_range_pips": 82.4,
+                "five_minute_quotes": 2607
+              },
+              "60": {
+                "first_minute_change_pips": 3.2,
+                "five_minute_change_pips": 10.65,
+                "five_minute_range_pips": 11.5,
+                "five_minute_quotes": 1584
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 70,
+            "largest_close_move_pips": 4.8,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.95,
+                "five_minute_change_pips": 2.45,
+                "five_minute_range_pips": 3.2,
+                "five_minute_quotes": 315
+              },
+              "0": {
+                "first_minute_change_pips": 1.3,
+                "five_minute_change_pips": -0.55,
+                "five_minute_range_pips": 3.55,
+                "five_minute_quotes": 543
+              },
+              "60": {
+                "first_minute_change_pips": 0.0,
+                "five_minute_change_pips": -3.5,
+                "five_minute_range_pips": 5.9,
+                "five_minute_quotes": 791
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.45
+        },
+        {
+          "date": "2023-12-12",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.0,
+          "from_prerelease_mid_pips": {
+            "1": 6.75,
+            "5": -8.1,
+            "15": -24.3
+          },
+          "entry_spread_pips": 0.2,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": 3.5,
+            "15": -8.7,
+            "30": 13.95,
+            "60": -15.1
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 3,
+            "largest_close_move_pips": -11.05,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.4,
+                "five_minute_change_pips": -0.9,
+                "five_minute_range_pips": 1.95,
+                "five_minute_quotes": 226
+              },
+              "0": {
+                "first_minute_change_pips": 6.75,
+                "five_minute_change_pips": -8.1,
+                "five_minute_range_pips": 42.85,
+                "five_minute_quotes": 2740
+              },
+              "60": {
+                "first_minute_change_pips": -2.9,
+                "five_minute_change_pips": -14.9,
+                "five_minute_range_pips": 15.35,
+                "five_minute_quotes": 1283
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 75,
+            "largest_close_move_pips": -8.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.35,
+                "five_minute_change_pips": 0.2,
+                "five_minute_range_pips": 1.45,
+                "five_minute_quotes": 314
+              },
+              "0": {
+                "first_minute_change_pips": -0.35,
+                "five_minute_change_pips": 4.65,
+                "five_minute_range_pips": 6.45,
+                "five_minute_quotes": 869
+              },
+              "60": {
+                "first_minute_change_pips": 1.65,
+                "five_minute_change_pips": 0.1,
+                "five_minute_range_pips": 4.35,
+                "five_minute_quotes": 810
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.4
+        }
+      ]
+    },
+    "primary": {
+      "study_sha256": "d6af776f854c26932cbd57fea9a0267633c874242d64451fb822459cd4832202",
+      "minute_sha256": "e99ce5a6978576dcd8e3899970d335764ecb80f877a68c74043ddb52c9d5e8b3",
+      "events": [
+        {
+          "date": "2024-12-11",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.0,
+          "from_prerelease_mid_pips": {
+            "1": -2.0,
+            "5": -0.7,
+            "15": 18.7
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.5,
+          "from_decision_mid_pips": {
+            "5": -3.9,
+            "15": -9.25,
+            "30": -15.65,
+            "60": -29.15
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 2,
+            "largest_close_move_pips": -8.25,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -2.05,
+                "five_minute_change_pips": -3.3,
+                "five_minute_range_pips": 5.1,
+                "five_minute_quotes": 461
+              },
+              "0": {
+                "first_minute_change_pips": -2.0,
+                "five_minute_change_pips": -0.7,
+                "five_minute_range_pips": 30.65,
+                "five_minute_quotes": 2448
+              },
+              "60": {
+                "first_minute_change_pips": -1.55,
+                "five_minute_change_pips": -1.55,
+                "five_minute_range_pips": 8.6,
+                "five_minute_quotes": 1073
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 12,
+            "largest_close_move_pips": -7.1,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.4,
+                "five_minute_change_pips": -2.25,
+                "five_minute_range_pips": 4.1,
+                "five_minute_quotes": 384
+              },
+              "0": {
+                "first_minute_change_pips": 5.9,
+                "five_minute_change_pips": -1.95,
+                "five_minute_range_pips": 10.85,
+                "five_minute_quotes": 943
+              },
+              "60": {
+                "first_minute_change_pips": -1.6,
+                "five_minute_change_pips": -2.65,
+                "five_minute_range_pips": 5.0,
+                "five_minute_quotes": 638
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.45
+        },
+        {
+          "date": "2025-01-15",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.0,
+          "from_prerelease_mid_pips": {
+            "1": 38.0,
+            "5": 37.35,
+            "15": 25.55
+          },
+          "entry_spread_pips": 0.3,
+          "prospective_round_trip_cost_pips": 1.55,
+          "from_decision_mid_pips": {
+            "5": 4.6,
+            "15": 14.95,
+            "30": 4.65,
+            "60": 4.2
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": 38.0,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.55,
+                "five_minute_change_pips": -0.1,
+                "five_minute_range_pips": 3.3,
+                "five_minute_quotes": 270
+              },
+              "0": {
+                "first_minute_change_pips": 38.0,
+                "five_minute_change_pips": 37.35,
+                "five_minute_range_pips": 52.15,
+                "five_minute_quotes": 2606
+              },
+              "60": {
+                "first_minute_change_pips": -0.6,
+                "five_minute_change_pips": -7.45,
+                "five_minute_range_pips": 12.05,
+                "five_minute_quotes": 856
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -1,
+            "largest_close_move_pips": -7.4,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.95,
+                "five_minute_change_pips": 0.05,
+                "five_minute_range_pips": 7.4,
+                "five_minute_quotes": 720
+              },
+              "0": {
+                "first_minute_change_pips": 5.7,
+                "five_minute_change_pips": -3.65,
+                "five_minute_range_pips": 10.8,
+                "five_minute_quotes": 1522
+              },
+              "60": {
+                "first_minute_change_pips": -0.1,
+                "five_minute_change_pips": 2.15,
+                "five_minute_range_pips": 5.4,
+                "five_minute_quotes": 650
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.4
+        },
+        {
+          "date": "2025-02-12",
+          "embargo_utc_hour": 13,
+          "london_summer": false,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": -39.1,
+            "5": -43.9,
+            "15": -40.3
+          },
+          "entry_spread_pips": 0.8,
+          "prospective_round_trip_cost_pips": 1.9,
+          "from_decision_mid_pips": {
+            "5": -1.0,
+            "15": 5.15,
+            "30": 11.65,
+            "60": 17.35
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": -39.1,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 1.35,
+                "five_minute_change_pips": 2.1,
+                "five_minute_range_pips": 4.1,
+                "five_minute_quotes": 310
+              },
+              "0": {
+                "first_minute_change_pips": -39.1,
+                "five_minute_change_pips": -43.9,
+                "five_minute_range_pips": 51.85,
+                "five_minute_quotes": 2646
+              },
+              "60": {
+                "first_minute_change_pips": -2.9,
+                "five_minute_change_pips": 1.55,
+                "five_minute_range_pips": 7.35,
+                "five_minute_quotes": 1005
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -15,
+            "largest_close_move_pips": -6.75,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.75,
+                "five_minute_change_pips": 0.5,
+                "five_minute_range_pips": 3.3,
+                "five_minute_quotes": 378
+              },
+              "0": {
+                "first_minute_change_pips": 2.5,
+                "five_minute_change_pips": -5.6,
+                "five_minute_range_pips": 12.0,
+                "five_minute_quotes": 845
+              },
+              "60": {
+                "first_minute_change_pips": -0.9,
+                "five_minute_change_pips": -1.4,
+                "five_minute_range_pips": 4.25,
+                "five_minute_quotes": 704
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.95
+        },
+        {
+          "date": "2025-03-12",
+          "embargo_utc_hour": 12,
+          "london_summer": false,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": 22.95,
+            "5": 13.05,
+            "15": -1.5
+          },
+          "entry_spread_pips": 0.5,
+          "prospective_round_trip_cost_pips": 1.8,
+          "from_decision_mid_pips": {
+            "5": 5.4,
+            "15": -13.1,
+            "30": 2.0,
+            "60": -5.75
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 0,
+            "largest_close_move_pips": 22.95,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.0,
+                "five_minute_change_pips": -2.15,
+                "five_minute_range_pips": 4.95,
+                "five_minute_quotes": 397
+              },
+              "0": {
+                "first_minute_change_pips": 22.95,
+                "five_minute_change_pips": 13.05,
+                "five_minute_range_pips": 41.45,
+                "five_minute_quotes": 2369
+              },
+              "60": {
+                "first_minute_change_pips": -0.35,
+                "five_minute_change_pips": -3.55,
+                "five_minute_range_pips": 8.3,
+                "five_minute_quotes": 909
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 45,
+            "largest_close_move_pips": 12.2,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.75,
+                "five_minute_change_pips": -2.25,
+                "five_minute_range_pips": 3.1,
+                "five_minute_quotes": 497
+              },
+              "0": {
+                "first_minute_change_pips": -0.6,
+                "five_minute_change_pips": 1.3,
+                "five_minute_range_pips": 7.55,
+                "five_minute_quotes": 589
+              },
+              "60": {
+                "first_minute_change_pips": 0.25,
+                "five_minute_change_pips": 7.4,
+                "five_minute_range_pips": 13.6,
+                "five_minute_quotes": 983
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.75
+        },
+        {
+          "date": "2025-04-10",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": -0.2,
+          "from_prerelease_mid_pips": {
+            "1": 5.35,
+            "5": 0.6,
+            "15": -0.2
+          },
+          "entry_spread_pips": 0.4,
+          "prospective_round_trip_cost_pips": 1.75,
+          "from_decision_mid_pips": {
+            "5": -2.25,
+            "15": -4.25,
+            "30": 16.6,
+            "60": 37.45
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 27.55,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 2.7,
+                "five_minute_change_pips": 9.5,
+                "five_minute_range_pips": 10.15,
+                "five_minute_quotes": 1121
+              },
+              "0": {
+                "first_minute_change_pips": 5.35,
+                "five_minute_change_pips": 0.6,
+                "five_minute_range_pips": 9.85,
+                "five_minute_quotes": 918
+              },
+              "60": {
+                "first_minute_change_pips": 27.55,
+                "five_minute_change_pips": 22.15,
+                "five_minute_range_pips": 29.2,
+                "five_minute_quotes": 2439
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -78,
+            "largest_close_move_pips": 48.6,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 1.95,
+                "five_minute_change_pips": -8.0,
+                "five_minute_range_pips": 11.45,
+                "five_minute_quotes": 1267
+              },
+              "0": {
+                "first_minute_change_pips": 3.2,
+                "five_minute_change_pips": 21.1,
+                "five_minute_range_pips": 21.95,
+                "five_minute_quotes": 1047
+              },
+              "60": {
+                "first_minute_change_pips": -1.15,
+                "five_minute_change_pips": 2.55,
+                "five_minute_range_pips": 14.3,
+                "five_minute_quotes": 1077
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.75
+        },
+        {
+          "date": "2025-05-13",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": 1.05,
+            "5": 2.1,
+            "15": -1.3
+          },
+          "entry_spread_pips": 0.5,
+          "prospective_round_trip_cost_pips": 1.9,
+          "from_decision_mid_pips": {
+            "5": -0.65,
+            "15": -1.55,
+            "30": 2.6,
+            "60": 22.25
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 7.45,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -2.45,
+                "five_minute_change_pips": -3.35,
+                "five_minute_range_pips": 6.3,
+                "five_minute_quotes": 337
+              },
+              "0": {
+                "first_minute_change_pips": 1.05,
+                "five_minute_change_pips": 2.1,
+                "five_minute_range_pips": 2.1,
+                "five_minute_quotes": 217
+              },
+              "60": {
+                "first_minute_change_pips": 7.45,
+                "five_minute_change_pips": -0.75,
+                "five_minute_range_pips": 21.7,
+                "five_minute_quotes": 1588
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": -47,
+            "largest_close_move_pips": 5.7,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.15,
+                "five_minute_change_pips": 3.45,
+                "five_minute_range_pips": 7.05,
+                "five_minute_quotes": 365
+              },
+              "0": {
+                "first_minute_change_pips": 0.55,
+                "five_minute_change_pips": 5.8,
+                "five_minute_range_pips": 6.45,
+                "five_minute_quotes": 380
+              },
+              "60": {
+                "first_minute_change_pips": 2.15,
+                "five_minute_change_pips": 5.15,
+                "five_minute_range_pips": 7.0,
+                "five_minute_quotes": 520
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.75
+        },
+        {
+          "date": "2025-06-11",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": -2.2,
+            "5": -0.65,
+            "15": -1.2
+          },
+          "entry_spread_pips": 0.4,
+          "prospective_round_trip_cost_pips": 1.75,
+          "from_decision_mid_pips": {
+            "5": 0.6,
+            "15": 3.95,
+            "30": 7.9,
+            "60": 42.25
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 31.95,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.9,
+                "five_minute_change_pips": 1.05,
+                "five_minute_range_pips": 3.7,
+                "five_minute_quotes": 238
+              },
+              "0": {
+                "first_minute_change_pips": -2.2,
+                "five_minute_change_pips": -0.65,
+                "five_minute_range_pips": 5.2,
+                "five_minute_quotes": 310
+              },
+              "60": {
+                "first_minute_change_pips": 31.95,
+                "five_minute_change_pips": 42.35,
+                "five_minute_range_pips": 46.6,
+                "five_minute_quotes": 2179
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 45,
+            "largest_close_move_pips": 15.5,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -1.8,
+                "five_minute_change_pips": -0.85,
+                "five_minute_range_pips": 3.8,
+                "five_minute_quotes": 369
+              },
+              "0": {
+                "first_minute_change_pips": -0.6,
+                "five_minute_change_pips": -0.2,
+                "five_minute_range_pips": 1.85,
+                "five_minute_quotes": 216
+              },
+              "60": {
+                "first_minute_change_pips": -1.65,
+                "five_minute_change_pips": -5.5,
+                "five_minute_range_pips": 7.45,
+                "five_minute_quotes": 990
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.55
+        },
+        {
+          "date": "2025-07-15",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.1,
+          "from_prerelease_mid_pips": {
+            "1": -1.8,
+            "5": 0.25,
+            "15": -3.6
+          },
+          "entry_spread_pips": 0.4,
+          "prospective_round_trip_cost_pips": 1.75,
+          "from_decision_mid_pips": {
+            "5": 1.15,
+            "15": 1.1,
+            "30": -0.4,
+            "60": 1.15
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 14.45,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.15,
+                "five_minute_change_pips": -1.55,
+                "five_minute_range_pips": 3.0,
+                "five_minute_quotes": 134
+              },
+              "0": {
+                "first_minute_change_pips": -1.8,
+                "five_minute_change_pips": 0.25,
+                "five_minute_range_pips": 2.65,
+                "five_minute_quotes": 195
+              },
+              "60": {
+                "first_minute_change_pips": 14.45,
+                "five_minute_change_pips": 23.15,
+                "five_minute_range_pips": 24.3,
+                "five_minute_quotes": 1481
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 33,
+            "largest_close_move_pips": -3.95,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.0,
+                "five_minute_change_pips": -3.0,
+                "five_minute_range_pips": 3.8,
+                "five_minute_quotes": 240
+              },
+              "0": {
+                "first_minute_change_pips": -0.45,
+                "five_minute_change_pips": -0.15,
+                "five_minute_range_pips": 3.0,
+                "five_minute_quotes": 210
+              },
+              "60": {
+                "first_minute_change_pips": 0.0,
+                "five_minute_change_pips": 1.55,
+                "five_minute_range_pips": 3.3,
+                "five_minute_quotes": 253
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.75
+        },
+        {
+          "date": "2025-08-12",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": -0.1,
+          "from_prerelease_mid_pips": {
+            "1": -0.5,
+            "5": -2.75,
+            "15": -3.25
+          },
+          "entry_spread_pips": 0.4,
+          "prospective_round_trip_cost_pips": 1.75,
+          "from_decision_mid_pips": {
+            "5": -2.35,
+            "15": 2.5,
+            "30": 3.9,
+            "60": 45.3
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 24.1,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 0.9,
+                "five_minute_change_pips": 2.05,
+                "five_minute_range_pips": 2.8,
+                "five_minute_quotes": 118
+              },
+              "0": {
+                "first_minute_change_pips": -0.5,
+                "five_minute_change_pips": -2.75,
+                "five_minute_range_pips": 3.45,
+                "five_minute_quotes": 206
+              },
+              "60": {
+                "first_minute_change_pips": 24.1,
+                "five_minute_change_pips": 37.0,
+                "five_minute_range_pips": 47.15,
+                "five_minute_quotes": 2919
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 6,
+            "largest_close_move_pips": -5.65,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": 2.05,
+                "five_minute_change_pips": 6.05,
+                "five_minute_range_pips": 7.65,
+                "five_minute_quotes": 196
+              },
+              "0": {
+                "first_minute_change_pips": -1.3,
+                "five_minute_change_pips": -2.35,
+                "five_minute_range_pips": 4.4,
+                "five_minute_quotes": 176
+              },
+              "60": {
+                "first_minute_change_pips": -1.85,
+                "five_minute_change_pips": -5.55,
+                "five_minute_range_pips": 6.55,
+                "five_minute_quotes": 363
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.6
+        },
+        {
+          "date": "2025-09-11",
+          "embargo_utc_hour": 12,
+          "london_summer": true,
+          "surprise_pp": 0.0,
+          "from_prerelease_mid_pips": {
+            "1": 0.75,
+            "5": -1.0,
+            "15": -3.4
+          },
+          "entry_spread_pips": 0.2,
+          "prospective_round_trip_cost_pips": 1.6,
+          "from_decision_mid_pips": {
+            "5": 2.35,
+            "15": 2.3,
+            "30": 3.15,
+            "60": 23.9
+          },
+          "event_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 60,
+            "largest_close_move_pips": 17.05,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.05,
+                "five_minute_change_pips": -2.2,
+                "five_minute_range_pips": 2.9,
+                "five_minute_quotes": 190
+              },
+              "0": {
+                "first_minute_change_pips": 0.75,
+                "five_minute_change_pips": -1.0,
+                "five_minute_range_pips": 2.35,
+                "five_minute_quotes": 272
+              },
+              "60": {
+                "first_minute_change_pips": 17.05,
+                "five_minute_change_pips": 30.3,
+                "five_minute_range_pips": 57.5,
+                "five_minute_quotes": 2981
+              }
+            }
+          },
+          "previous_week_same_utc_clocks": {
+            "resolved_minutes": 180,
+            "largest_close_move_interval_start_minutes": 87,
+            "largest_close_move_pips": 9.5,
+            "windows": {
+              "-60": {
+                "first_minute_change_pips": -0.7,
+                "five_minute_change_pips": 0.2,
+                "five_minute_range_pips": 3.4,
+                "five_minute_quotes": 188
+              },
+              "0": {
+                "first_minute_change_pips": 0.4,
+                "five_minute_change_pips": -0.8,
+                "five_minute_range_pips": 2.7,
+                "five_minute_quotes": 199
+              },
+              "60": {
+                "first_minute_change_pips": -3.5,
+                "five_minute_change_pips": -6.25,
+                "five_minute_range_pips": 17.1,
+                "five_minute_quotes": 1039
+              }
+            }
+          },
+          "realized_round_trip_cost_pips": 1.7
+        }
+      ]
+    }
+  },
+  "influential": {
+    "dates": 3,
+    "initial_absolute_median_pips": 1.2,
+    "remaining_absolute_median_pips": 90.9,
+    "median_entry_spread_pips": 0.4,
+    "median_realized_cost_pips": 1.6
+  },
+  "other_forward_dates": {
+    "dates": 35,
+    "initial_absolute_median_pips": 7.85,
+    "remaining_absolute_median_pips": 15.35,
+    "median_entry_spread_pips": 0.3,
+    "median_realized_cost_pips": 1.5
+  },
+  "season_checks": {
+    "us_daylight": {
+      "event_clocks": {
+        "dates": 19,
+        "peaks_at_zero": 1,
+        "peaks_at_plus_60": 16,
+        "peaks_at_plus_60_to_65": 18,
+        "windows": {
+          "-60": {
+            "count": 19,
+            "median_5m_range_pips": 3.1,
+            "median_quotes_per_5m": 268
+          },
+          "0": {
+            "count": 19,
+            "median_5m_range_pips": 3.5,
+            "median_quotes_per_5m": 309
+          },
+          "60": {
+            "count": 19,
+            "median_5m_range_pips": 42.45,
+            "median_quotes_per_5m": 2752
+          }
+        }
+      },
+      "previous_week_same_utc_clocks": {
+        "dates": 19,
+        "peaks_at_zero": 0,
+        "peaks_at_plus_60": 1,
+        "peaks_at_plus_60_to_65": 2,
+        "windows": {
+          "-60": {
+            "count": 19,
+            "median_5m_range_pips": 3.8,
+            "median_quotes_per_5m": 340
+          },
+          "0": {
+            "count": 19,
+            "median_5m_range_pips": 4.4,
+            "median_quotes_per_5m": 301
+          },
+          "60": {
+            "count": 19,
+            "median_5m_range_pips": 6.85,
+            "median_quotes_per_5m": 850
+          }
+        }
+      }
+    },
+    "us_standard": {
+      "event_clocks": {
+        "dates": 19,
+        "peaks_at_zero": 9,
+        "peaks_at_plus_60": 0,
+        "peaks_at_plus_60_to_65": 0,
+        "windows": {
+          "-60": {
+            "count": 19,
+            "median_5m_range_pips": 3.6,
+            "median_quotes_per_5m": 310
+          },
+          "0": {
+            "count": 19,
+            "median_5m_range_pips": 41.9,
+            "median_quotes_per_5m": 2448
+          },
+          "60": {
+            "count": 19,
+            "median_5m_range_pips": 10.65,
+            "median_quotes_per_5m": 1042
+          }
+        }
+      },
+      "previous_week_same_utc_clocks": {
+        "dates": 19,
+        "peaks_at_zero": 1,
+        "peaks_at_plus_60": 0,
+        "peaks_at_plus_60_to_65": 2,
+        "windows": {
+          "-60": {
+            "count": 19,
+            "median_5m_range_pips": 4.55,
+            "median_quotes_per_5m": 384
+          },
+          "0": {
+            "count": 19,
+            "median_5m_range_pips": 6.6,
+            "median_quotes_per_5m": 895
+          },
+          "60": {
+            "count": 19,
+            "median_5m_range_pips": 7.3,
+            "median_quotes_per_5m": 920
+          }
+        }
+      }
+    },
+    "london_summer": {
+      "event_clocks": {
+        "dates": 18,
+        "peaks_at_zero": 0,
+        "peaks_at_plus_60": 16,
+        "peaks_at_plus_60_to_65": 18,
+        "windows": {
+          "-60": {
+            "count": 18,
+            "median_5m_range_pips": 3.05,
+            "median_quotes_per_5m": 253.0
+          },
+          "0": {
+            "count": 18,
+            "median_5m_range_pips": 3.475,
+            "median_quotes_per_5m": 308.0
+          },
+          "60": {
+            "count": 18,
+            "median_5m_range_pips": 42.825,
+            "median_quotes_per_5m": 2773.5
+          }
+        }
+      },
+      "previous_week_same_utc_clocks": {
+        "dates": 18,
+        "peaks_at_zero": 0,
+        "peaks_at_plus_60": 1,
+        "peaks_at_plus_60_to_65": 2,
+        "windows": {
+          "-60": {
+            "count": 18,
+            "median_5m_range_pips": 3.8,
+            "median_quotes_per_5m": 334.0
+          },
+          "0": {
+            "count": 18,
+            "median_5m_range_pips": 4.35,
+            "median_quotes_per_5m": 293.5
+          },
+          "60": {
+            "count": 18,
+            "median_5m_range_pips": 6.75,
+            "median_quotes_per_5m": 814.5
+          }
+        }
+      }
+    },
+    "us_daylight_london_standard": {
+      "event_clocks": {
+        "dates": 1,
+        "peaks_at_zero": 1,
+        "peaks_at_plus_60": 0,
+        "peaks_at_plus_60_to_65": 0,
+        "windows": {
+          "-60": {
+            "count": 1,
+            "median_5m_range_pips": 4.95,
+            "median_quotes_per_5m": 397
+          },
+          "0": {
+            "count": 1,
+            "median_5m_range_pips": 41.45,
+            "median_quotes_per_5m": 2369
+          },
+          "60": {
+            "count": 1,
+            "median_5m_range_pips": 8.3,
+            "median_quotes_per_5m": 909
+          }
+        }
+      },
+      "previous_week_same_utc_clocks": {
+        "dates": 1,
+        "peaks_at_zero": 0,
+        "peaks_at_plus_60": 0,
+        "peaks_at_plus_60_to_65": 0,
+        "windows": {
+          "-60": {
+            "count": 1,
+            "median_5m_range_pips": 3.1,
+            "median_quotes_per_5m": 497
+          },
+          "0": {
+            "count": 1,
+            "median_5m_range_pips": 7.55,
+            "median_quotes_per_5m": 589
+          },
+          "60": {
+            "count": 1,
+            "median_5m_range_pips": 13.6,
+            "median_quotes_per_5m": 983
+          }
+        }
+      }
+    }
+  }
+}

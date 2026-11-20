@@ -1,5 +1,7 @@
 # EUR/USD and USD/JPY conditional-return study
 
+**Release-time qualification.** An independent audit found an hour of misalignment in the EUR/USD history on all 18 scored European-summer CPI dates it checked. EUR/USD conclusions that depend on the timing of quotes relative to news need reconstruction. The audit covered EUR/USD only. [Clock evidence and affected interpretation](cpi-release-gain-diagnosis.md)
+
 **Keep both pairs at WAIT.** The comparison used 108,709,820 quotes and 83
 forward weeks per pair. The full context model increased forecast error against
 each reference. EUR/USD lost after costs. The positive USD/JPY result rests on
