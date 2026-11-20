@@ -1,0 +1,108 @@
+{
+  "scope": "Descriptive measurement on exposed history. No event or session labels.",
+  "period_source_labels": "[2024-01-01T00:00Z, 2024-02-01T00:00Z)",
+  "method": "Use the last bid/ask midpoint observed by each minute cutoff (boundary minus 250 ms). Primary requires age at the boundary of at most 2,000 ms and resets on a stale sample. Sensitivity uses every actual in-window quote at bucket end, potentially up to 60,250 ms old, solely for descriptive measurement. Both reset at missing minutes. Highs/lows refer only to sampled midpoints. A threshold reversal confirms a pivot at the current boundary. Retain the earliest tied extreme and count a leg only after both pivots have confirmed. Drop both segment edges. Durations are differences between minute-grid labels.",
+  "limitations": "Includes release and non-release periods. Sampling misses intraminute moves and fragmentation favors periods with frequent fresh quotes. Absolute UTC, session stabilization, tradability and predictive value are unverified.",
+  "development_receipt": "docs/evidence/data-driven-context-history-20261119.json",
+  "reproduce": "python -m tools.research.session_swing_profile --write",
+  "pairs": {
+    "EURUSD": {
+      "prepared_file": ".local/context-history-20261119/prepared/EURUSD-minutes.csv.gz",
+      "verified_prepared_sha256": "e99ce5a6978576dcd8e3899970d335764ecb80f877a68c74043ddb52c9d5e8b3",
+      "pip_size": "0.0001",
+      "observed_minute_rows": 31405,
+      "missing_minute_discontinuities": 86,
+      "primary_age_at_most_2s": {
+        "accepted_minute_rows": 17826,
+        "rejected_minute_rows": 13579,
+        "contiguous_usable_segments": 6113,
+        "by_reversal_threshold_pips": {
+          "5": {
+            "confirmed_legs": 128,
+            "median_extreme_to_extreme_pips": 10.45,
+            "median_extreme_to_extreme_minutes": 7.0,
+            "median_confirmation_to_confirmation_minutes": 7.0,
+            "median_terminal_extreme_to_confirmation_minutes": 3.0
+          },
+          "10": {
+            "confirmed_legs": 31,
+            "median_extreme_to_extreme_pips": 18.55,
+            "median_extreme_to_extreme_minutes": 11.0,
+            "median_confirmation_to_confirmation_minutes": 11.0,
+            "median_terminal_extreme_to_confirmation_minutes": 6.0
+          }
+        }
+      },
+      "sensitivity_every_observed_bucket": {
+        "accepted_minute_rows": 31405,
+        "rejected_minute_rows": 0,
+        "contiguous_usable_segments": 87,
+        "by_reversal_threshold_pips": {
+          "5": {
+            "confirmed_legs": 810,
+            "median_extreme_to_extreme_pips": 10.275,
+            "median_extreme_to_extreme_minutes": 19.0,
+            "median_confirmation_to_confirmation_minutes": 19.0,
+            "median_terminal_extreme_to_confirmation_minutes": 7.0
+          },
+          "10": {
+            "confirmed_legs": 258,
+            "median_extreme_to_extreme_pips": 18.4,
+            "median_extreme_to_extreme_minutes": 37.0,
+            "median_confirmation_to_confirmation_minutes": 39.0,
+            "median_terminal_extreme_to_confirmation_minutes": 16.0
+          }
+        }
+      }
+    },
+    "USDJPY": {
+      "prepared_file": ".local/context-history-20261119/prepared/USDJPY-minutes.csv.gz",
+      "verified_prepared_sha256": "e4bc34f0a9d163b9196428045e0a98ed9bc8f064ae3006d3a1e50e915e7d3920",
+      "pip_size": "0.01",
+      "observed_minute_rows": 31748,
+      "missing_minute_discontinuities": 31,
+      "primary_age_at_most_2s": {
+        "accepted_minute_rows": 23565,
+        "rejected_minute_rows": 8183,
+        "contiguous_usable_segments": 4825,
+        "by_reversal_threshold_pips": {
+          "5": {
+            "confirmed_legs": 479,
+            "median_extreme_to_extreme_pips": 11.55,
+            "median_extreme_to_extreme_minutes": 5.0,
+            "median_confirmation_to_confirmation_minutes": 5.0,
+            "median_terminal_extreme_to_confirmation_minutes": 2.0
+          },
+          "10": {
+            "confirmed_legs": 131,
+            "median_extreme_to_extreme_pips": 20.45,
+            "median_extreme_to_extreme_minutes": 8.0,
+            "median_confirmation_to_confirmation_minutes": 8.0,
+            "median_terminal_extreme_to_confirmation_minutes": 4.0
+          }
+        }
+      },
+      "sensitivity_every_observed_bucket": {
+        "accepted_minute_rows": 31748,
+        "rejected_minute_rows": 0,
+        "contiguous_usable_segments": 32,
+        "by_reversal_threshold_pips": {
+          "5": {
+            "confirmed_legs": 2065,
+            "median_extreme_to_extreme_pips": 10.65,
+            "median_extreme_to_extreme_minutes": 10.0,
+            "median_confirmation_to_confirmation_minutes": 10.0,
+            "median_terminal_extreme_to_confirmation_minutes": 4.0
+          },
+          "10": {
+            "confirmed_legs": 758,
+            "median_extreme_to_extreme_pips": 19.475,
+            "median_extreme_to_extreme_minutes": 24.0,
+            "median_confirmation_to_confirmation_minutes": 25.0,
+            "median_terminal_extreme_to_confirmation_minutes": 10.0
+          }
+        }
+      }
+    }
+  }
+}

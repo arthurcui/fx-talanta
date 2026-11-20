@@ -1,6 +1,6 @@
 # Trading lifecycle roadmap
 
-Owner direction, revised November 18, 2026: build a real trading agent for
+Owner direction, revised November 19, 2026: build a real trading agent for
 **EUR/USD and USD/JPY**, with profit after costs as an evaluated objective.
 The sequence is **understand conditions → identify a setup at a known price level
 → wait for confirmation → validate economics and risk → execute under an approved
@@ -9,11 +9,28 @@ narrative is not evidence of an edge.
 
 Keep R0–R6 identifiers and reuse the M0–M5 foundation. R0 is not being restarted.
 This revision changes research priorities and future acceptance, not runtime code.
-**Trading stays disabled; PR #65 stays unmerged.** It starts no backtest, broker
+**Trading stays disabled. PRs #65 and #66 remain unmerged.** It starts no backtest, broker
 connection, model request, deployment or campaign. Existing risk limits, the
 two-second original/native entry quote ceiling and clock requirements remain intact.
 
-## Why the order changes
+## Current research priority
+
+Use scheduled announcements to determine **when to stand aside**. Research
+EUR/USD and USD/JPY price structure during sessions with verified calendars,
+reliable quote timestamps and normal trading conditions for the pair and time of
+day. Label a pre-existing box, an uptrend, a downtrend or an unclear market using
+only information then available. Measure swings in both price and time. Compare
+a simple retest with a control after costs before investigating Fibonacci depth.
+The [ordinary-session research plan](../engineering/stabilized-session-research.md)
+defines the event exclusions, setup families, evidence and first comparison.
+The [CPI clock investigation](../engineering/cpi-release-gain-diagnosis.md)
+preserves the withdrawn announcement result. Directional CPI research is parked.
+
+In the research UI, the review chart should show the blackout and reopening time,
+the regime visible at the cutoff, the swing extreme and when it became known,
+and the reason for each wait. These are R1/R2 acceptance requirements.
+
+## Basis of the earlier structural study
 
 The earlier route began with AI proposals and executable indicator rules. It did
 not separately require proof that a level was known before entry, that a pullback/
@@ -53,7 +70,7 @@ and carry the candidate/experiment context between them.
 | --- | --- | --- | --- |
 | **R0 — Reuse the foundation** | Is authority bounded and evidence traceable? Preserve storage, replay, risk, EA, advisor and negative results; expose remaining gates. | Overview distinguishes implemented capability, unqualified inputs and candidate eligibility. | Foundation/inspection available; preserve, do not rebuild. |
 | **R1 — Define an observable setup** | Why might the opportunity exist, where is it valid, and what disproves it? Freeze one setup's point-in-time definitions, inputs, costs, control and finite experiment plan. Unsupported rules remain drafts. | Market & data shows dated context/coverage. Review charts show the pre-existing level, confirmation and invalidation. Step through successful, failed, expired and absent setups without future bars. | Review branch implements one causal EUR/USD structural kernel, opportunity ledger and cutoff chart. Synthetic confirmation and actual invalidated/expired paths verified; broader setup validity remains unproven. |
-| **R2 — Demonstrate economic evidence** | Does the setup survive realistic costs, unchanged risk and independent evaluation? Complete the bounded stages below. Rejection finishes a study, not the promotion gate. | Backtest chooses/checks period and data. Results show opportunities, no-trade reasons, trades, costs, net expectancy, uncertainty, session attribution and risk halts, with cutoff-aware charts. | Restrictive lifecycle sizing and short matched development study implemented. Confirmation: zero trades; first touch: four, -$4.10. No economic acceptance; independent evaluation and qualified inputs remain open. |
+| **R2 — Demonstrate economic evidence** | Does the setup survive realistic costs, unchanged risk and independent evaluation? Complete the bounded stages below. Rejection finishes a study, not the promotion gate. | Backtest chooses/checks period and data. Results show opportunities, no-trade reasons, trades, costs, net expectancy, uncertainty, session attribution and risk halts, with cutoff-aware charts. | The [repaired EUR/USD development study](../engineering/structural-input-repair.md) had zero confirmed trades and five first-touch trades for −$7.62 net under modeled costs. Historical calendar clearance was assumed. Ordinary-session economics remain open. |
 | **R3 — Verify operational readiness** | Can this exact candidate use its required data and execute safely on the chosen account? Close applicable M1 inputs, M2 fault cases, cost and recovery requirements. | Readiness separates EA/Python/MCP health, quote age, event coverage and entry permission; inspect veto and reconciliation failures. | Reuse bounded demo evidence; source/execution gaps remain. |
 | **R4 — Verify prospective demo behavior** | Does the frozen candidate behave as expected prospectively? Use a separately authorized plan. Existing unattended floor remains **eight weeks AND 100 closed trades per candidate**, plus economic/operational gates; this floor does not prove edge. | Actual broker fills, protection, session, planned versus realized risk/costs and backtest divergence; distinguish demo from simulation. | No strategy campaign authorized or started here. |
 | **R5 — Validate capped live economics** | Does the qualified release survive real execution under separately authorized percentage limits? Suspend on mandate breach; scaling needs evidence and authorization. | Clearly labeled LIVE view, costs/exposure, qualification, suspension and approved pause/close controls. | Gated; no live activation. |
@@ -144,7 +161,7 @@ uncalibrated broker costs permit labeled exploration, not qualified performance.
 Optional news may be removed only through a registered variant, never silently
 after missing data blocks a run.
 
-## First implementation PR after this design
+## Earlier structural implementation scope
 
 Deliver **one offline trend-pullback workflow for EUR/USD** using the existing
 research/UI/storage stack. The [structural study](../engineering/structural-pullback-study.md)
