@@ -1,0 +1,295 @@
+{
+  "schema": "cpi-bls-first-release/1",
+  "scope": "2020-01-01 through 2023-12-31. US all-items CPI-U, 12-month percentage change before seasonal adjustment. Individual BLS archive headers and release paragraphs read via publisher-rendered HTML. No raw HTTP byte hash claimed. Clock verified against 08:30 New York local time for each publication. UTC date is the release date; reference period is the preceding calendar month.",
+  "archive_index": "https://www.bls.gov/bls/news-release/cpi.htm",
+  "events": [
+    {
+      "release_date": "2020-01-14",
+      "release_utc": "2020-01-14T13:30:00Z",
+      "actual_pct": 2.3,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_01142020.htm"
+    },
+    {
+      "release_date": "2020-02-13",
+      "release_utc": "2020-02-13T13:30:00Z",
+      "actual_pct": 2.5,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_02132020.htm"
+    },
+    {
+      "release_date": "2020-03-11",
+      "release_utc": "2020-03-11T12:30:00Z",
+      "actual_pct": 2.3,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_03112020.htm"
+    },
+    {
+      "release_date": "2020-04-10",
+      "release_utc": "2020-04-10T12:30:00Z",
+      "actual_pct": 1.5,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_04102020.htm"
+    },
+    {
+      "release_date": "2020-05-12",
+      "release_utc": "2020-05-12T12:30:00Z",
+      "actual_pct": 0.3,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_05122020.htm"
+    },
+    {
+      "release_date": "2020-06-10",
+      "release_utc": "2020-06-10T12:30:00Z",
+      "actual_pct": 0.1,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_06102020.htm"
+    },
+    {
+      "release_date": "2020-07-14",
+      "release_utc": "2020-07-14T12:30:00Z",
+      "actual_pct": 0.6,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_07142020.htm"
+    },
+    {
+      "release_date": "2020-08-12",
+      "release_utc": "2020-08-12T12:30:00Z",
+      "actual_pct": 1,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_08122020.htm"
+    },
+    {
+      "release_date": "2020-09-11",
+      "release_utc": "2020-09-11T12:30:00Z",
+      "actual_pct": 1.3,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_09112020.htm"
+    },
+    {
+      "release_date": "2020-10-13",
+      "release_utc": "2020-10-13T12:30:00Z",
+      "actual_pct": 1.4,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_10132020.htm"
+    },
+    {
+      "release_date": "2020-11-12",
+      "release_utc": "2020-11-12T13:30:00Z",
+      "actual_pct": 1.2,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_11122020.htm"
+    },
+    {
+      "release_date": "2020-12-10",
+      "release_utc": "2020-12-10T13:30:00Z",
+      "actual_pct": 1.2,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_12102020.htm"
+    },
+    {
+      "release_date": "2021-01-13",
+      "release_utc": "2021-01-13T13:30:00Z",
+      "actual_pct": 1.4,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_01132021.htm"
+    },
+    {
+      "release_date": "2021-02-10",
+      "release_utc": "2021-02-10T13:30:00Z",
+      "actual_pct": 1.4,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_02102021.htm"
+    },
+    {
+      "release_date": "2021-03-10",
+      "release_utc": "2021-03-10T13:30:00Z",
+      "actual_pct": 1.7,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_03102021.htm"
+    },
+    {
+      "release_date": "2021-04-13",
+      "release_utc": "2021-04-13T12:30:00Z",
+      "actual_pct": 2.6,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_04132021.htm"
+    },
+    {
+      "release_date": "2021-05-12",
+      "release_utc": "2021-05-12T12:30:00Z",
+      "actual_pct": 4.2,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_05122021.htm"
+    },
+    {
+      "release_date": "2021-06-10",
+      "release_utc": "2021-06-10T12:30:00Z",
+      "actual_pct": 5,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_06102021.htm"
+    },
+    {
+      "release_date": "2021-07-13",
+      "release_utc": "2021-07-13T12:30:00Z",
+      "actual_pct": 5.4,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_07132021.htm"
+    },
+    {
+      "release_date": "2021-08-11",
+      "release_utc": "2021-08-11T12:30:00Z",
+      "actual_pct": 5.4,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_08112021.htm"
+    },
+    {
+      "release_date": "2021-09-14",
+      "release_utc": "2021-09-14T12:30:00Z",
+      "actual_pct": 5.3,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_09142021.htm"
+    },
+    {
+      "release_date": "2021-10-13",
+      "release_utc": "2021-10-13T12:30:00Z",
+      "actual_pct": 5.4,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_10132021.htm"
+    },
+    {
+      "release_date": "2021-11-10",
+      "release_utc": "2021-11-10T13:30:00Z",
+      "actual_pct": 6.2,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_11102021.htm"
+    },
+    {
+      "release_date": "2021-12-10",
+      "release_utc": "2021-12-10T13:30:00Z",
+      "actual_pct": 6.8,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_12102021.htm"
+    },
+    {
+      "release_date": "2022-01-12",
+      "release_utc": "2022-01-12T13:30:00Z",
+      "actual_pct": 7,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_01122022.htm"
+    },
+    {
+      "release_date": "2022-02-10",
+      "release_utc": "2022-02-10T13:30:00Z",
+      "actual_pct": 7.5,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_02102022.htm"
+    },
+    {
+      "release_date": "2022-03-10",
+      "release_utc": "2022-03-10T13:30:00Z",
+      "actual_pct": 7.9,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_03102022.htm"
+    },
+    {
+      "release_date": "2022-04-12",
+      "release_utc": "2022-04-12T12:30:00Z",
+      "actual_pct": 8.5,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_04122022.htm"
+    },
+    {
+      "release_date": "2022-05-11",
+      "release_utc": "2022-05-11T12:30:00Z",
+      "actual_pct": 8.3,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_05112022.htm"
+    },
+    {
+      "release_date": "2022-06-10",
+      "release_utc": "2022-06-10T12:30:00Z",
+      "actual_pct": 8.6,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_06102022.htm"
+    },
+    {
+      "release_date": "2022-07-13",
+      "release_utc": "2022-07-13T12:30:00Z",
+      "actual_pct": 9.1,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_07132022.htm"
+    },
+    {
+      "release_date": "2022-08-10",
+      "release_utc": "2022-08-10T12:30:00Z",
+      "actual_pct": 8.5,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_08102022.htm"
+    },
+    {
+      "release_date": "2022-09-13",
+      "release_utc": "2022-09-13T12:30:00Z",
+      "actual_pct": 8.3,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_09132022.htm"
+    },
+    {
+      "release_date": "2022-10-13",
+      "release_utc": "2022-10-13T12:30:00Z",
+      "actual_pct": 8.2,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_10132022.htm"
+    },
+    {
+      "release_date": "2022-11-10",
+      "release_utc": "2022-11-10T13:30:00Z",
+      "actual_pct": 7.7,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_11102022.htm"
+    },
+    {
+      "release_date": "2022-12-13",
+      "release_utc": "2022-12-13T13:30:00Z",
+      "actual_pct": 7.1,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_12132022.htm"
+    },
+    {
+      "release_date": "2023-01-12",
+      "release_utc": "2023-01-12T13:30:00Z",
+      "actual_pct": 6.5,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_01122023.htm"
+    },
+    {
+      "release_date": "2023-02-14",
+      "release_utc": "2023-02-14T13:30:00Z",
+      "actual_pct": 6.4,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_02142023.htm"
+    },
+    {
+      "release_date": "2023-03-14",
+      "release_utc": "2023-03-14T12:30:00Z",
+      "actual_pct": 6,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_03142023.htm"
+    },
+    {
+      "release_date": "2023-04-12",
+      "release_utc": "2023-04-12T12:30:00Z",
+      "actual_pct": 5,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_04122023.htm"
+    },
+    {
+      "release_date": "2023-05-10",
+      "release_utc": "2023-05-10T12:30:00Z",
+      "actual_pct": 4.9,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_05102023.htm"
+    },
+    {
+      "release_date": "2023-06-13",
+      "release_utc": "2023-06-13T12:30:00Z",
+      "actual_pct": 4,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_06132023.htm"
+    },
+    {
+      "release_date": "2023-07-12",
+      "release_utc": "2023-07-12T12:30:00Z",
+      "actual_pct": 3,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_07122023.htm"
+    },
+    {
+      "release_date": "2023-08-10",
+      "release_utc": "2023-08-10T12:30:00Z",
+      "actual_pct": 3.2,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_08102023.htm"
+    },
+    {
+      "release_date": "2023-09-13",
+      "release_utc": "2023-09-13T12:30:00Z",
+      "actual_pct": 3.7,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_09132023.htm"
+    },
+    {
+      "release_date": "2023-10-12",
+      "release_utc": "2023-10-12T12:30:00Z",
+      "actual_pct": 3.7,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_10122023.htm"
+    },
+    {
+      "release_date": "2023-11-14",
+      "release_utc": "2023-11-14T13:30:00Z",
+      "actual_pct": 3.2,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_11142023.htm"
+    },
+    {
+      "release_date": "2023-12-12",
+      "release_utc": "2023-12-12T13:30:00Z",
+      "actual_pct": 3.1,
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_12122023.htm"
+    }
+  ]
+}

@@ -1,0 +1,1769 @@
+{
+  "schema": "cpi-replication-history/1",
+  "start": "2020-01-01T00:00:00+00:00",
+  "end": "2024-01-01T00:00:00+00:00",
+  "clock": "UTC from fixed EST",
+  "program_sha256": "f42ed1a22f8fb5b5598cc6d23c967613de074a55cf4f1e5d1672c059efadd9b4",
+  "sources": {
+    "EURUSD": {
+      "symbol": "EURUSD",
+      "months": [
+        "202001",
+        "202002",
+        "202003",
+        "202004",
+        "202005",
+        "202006",
+        "202007",
+        "202008",
+        "202009",
+        "202010",
+        "202011",
+        "202012",
+        "202101",
+        "202102",
+        "202103",
+        "202104",
+        "202105",
+        "202106",
+        "202107",
+        "202108",
+        "202109",
+        "202110",
+        "202111",
+        "202112",
+        "202201",
+        "202202",
+        "202203",
+        "202204",
+        "202205",
+        "202206",
+        "202207",
+        "202208",
+        "202209",
+        "202210",
+        "202211",
+        "202212",
+        "202301",
+        "202302",
+        "202303",
+        "202304",
+        "202305",
+        "202306",
+        "202307",
+        "202308",
+        "202309",
+        "202310",
+        "202311",
+        "202312"
+      ],
+      "archives": [
+        {
+          "month": "202001",
+          "ticks": 1637769,
+          "first_ms": 1577916000065,
+          "last_ms": 1580507996198,
+          "archive_sha256": "1eefb6b984ef4db9f8f0d9f1c26968ab1a47508ca4b825f7608cea3e03b70b72",
+          "bytes": 9523776,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/1",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202002",
+          "ticks": 1562097,
+          "first_ms": 1580680814503,
+          "last_ms": 1582927196292,
+          "archive_sha256": "8047d1dd9f7f139dd744ee3470decbba3a9ecb2fc6bb2b11cfa94fbe6ef011cf",
+          "bytes": 9256044,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/2",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202003",
+          "ticks": 5726260,
+          "first_ms": 1583100001729,
+          "last_ms": 1585717199903,
+          "archive_sha256": "2c4442ec10a32e75e3a3cda3a683a3fe8ad893664befb6dc6f797e2d8fdcac58",
+          "bytes": 35312547,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/3",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202004",
+          "ticks": 2687014,
+          "first_ms": 1585717201429,
+          "last_ms": 1588309198634,
+          "archive_sha256": "f04003bd7c1f818a8b50c7e6bea4e64a42f20d77022cfe0ab9941cc07df9ba0d",
+          "bytes": 16490207,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/4",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202005",
+          "ticks": 2043415,
+          "first_ms": 1588309200208,
+          "last_ms": 1590987598609,
+          "archive_sha256": "c53fd7b5cde54627c28720ca858dd99afb3875f67e35608885f88838ffc52213",
+          "bytes": 12516573,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/5",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202006",
+          "ticks": 2934887,
+          "first_ms": 1590987611284,
+          "last_ms": 1593579598967,
+          "archive_sha256": "5167934135f11df062fa2079630ff5fca5b4c5efc910a8d133a7fbb598201e03",
+          "bytes": 17871127,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/6",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202007",
+          "ticks": 2739340,
+          "first_ms": 1593579600067,
+          "last_ms": 1596232799876,
+          "archive_sha256": "a1f43cfe57f9d9524feb548c3d72499b5f35541293ff5b0ad5918fa77ddb3d64",
+          "bytes": 16622500,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/7",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202008",
+          "ticks": 2729740,
+          "first_ms": 1596405605116,
+          "last_ms": 1598936396883,
+          "archive_sha256": "c263fc7e8d60e397a02d7cf432b74da4e627cbefef8638ed84640937bf2ff74f",
+          "bytes": 16671623,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/8",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202009",
+          "ticks": 3309501,
+          "first_ms": 1598936400243,
+          "last_ms": 1601528398127,
+          "archive_sha256": "f3c0724d599e289ec18f1d3a8c5b442b9ccaf4cefef9e5a05b636d2a075942c4",
+          "bytes": 19963988,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/9",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202010",
+          "ticks": 2882573,
+          "first_ms": 1601528400320,
+          "last_ms": 1604091599449,
+          "archive_sha256": "a0ce92be1401e33638a39881ae3a215e6dd594a8ddf92bd83752d7f88d83685f",
+          "bytes": 17054834,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/10",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 1
+        },
+        {
+          "month": "202011",
+          "ticks": 2367852,
+          "first_ms": 1604268000021,
+          "last_ms": 1606798799956,
+          "archive_sha256": "73eb03d9b9e5271557009f7537cb74475bea20a7b3e9838f8e24a523fd4506a5",
+          "bytes": 14293087,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/11",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202012",
+          "ticks": 2051099,
+          "first_ms": 1606798800414,
+          "last_ms": 1609451999120,
+          "archive_sha256": "377d2cd4e4eb19d4acec5307bb637d292dd28f2ee4203e12c33c291c5130d55d",
+          "bytes": 12629074,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2020/12",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202101",
+          "ticks": 1942271,
+          "first_ms": 1609711200040,
+          "last_ms": 1612155583362,
+          "archive_sha256": "9c4da01b58ba12f485a4b7bf1d9541e619c7a9c6c5d07857d67460a53d2b68da",
+          "bytes": 12066589,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/1",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202102",
+          "ticks": 1595861,
+          "first_ms": 1612155601294,
+          "last_ms": 1614574795920,
+          "archive_sha256": "74e8bfd3682d48abce22ee50dce73468d794c0eecf832f7656bcbbd6a4264b57",
+          "bytes": 9844995,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/2",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202103",
+          "ticks": 1870073,
+          "first_ms": 1614574800593,
+          "last_ms": 1617253198485,
+          "archive_sha256": "e0d1df4c108e441b0a1f2736380d75f1d687a8aac5a569850f919fc806f165a5",
+          "bytes": 11538140,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/3",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202104",
+          "ticks": 1187450,
+          "first_ms": 1617253200478,
+          "last_ms": 1619819999434,
+          "archive_sha256": "db93091c6e0ebba8fe9a5cef8df50b110962a5f154bd78900659ff7c58e91702",
+          "bytes": 7463785,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/4",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202105",
+          "ticks": 1298683,
+          "first_ms": 1619992800692,
+          "last_ms": 1622523598955,
+          "archive_sha256": "88b5e037ad765352a7d574fedc943d4f378552ade141a06c79b89adb0563005f",
+          "bytes": 8113182,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/5",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202106",
+          "ticks": 1299674,
+          "first_ms": 1622523600730,
+          "last_ms": 1625115594920,
+          "archive_sha256": "c817e211232cbf99ef92f3f835e34d035df2d998c135217db56ce10a57f874fb",
+          "bytes": 8116899,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/6",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202107",
+          "ticks": 1337060,
+          "first_ms": 1625115601256,
+          "last_ms": 1627682396206,
+          "archive_sha256": "74bc435e48b1f158dfc2c42f0d87c3489a5c781ca0363897c6817680bfdbf2fd",
+          "bytes": 8310289,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/7",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202108",
+          "ticks": 958983,
+          "first_ms": 1627855454474,
+          "last_ms": 1630472393642,
+          "archive_sha256": "0a55b5984ac836f4f818dd7328db808745873a6ec9e3ef3b2bcd486b8e5b1a78",
+          "bytes": 6039350,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/8",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202109",
+          "ticks": 1228809,
+          "first_ms": 1630472400331,
+          "last_ms": 1633064399369,
+          "archive_sha256": "a9f46df8730fc777316ff6a1f8e08966708b9ac8aa7e09d91661158f53f0d2ba",
+          "bytes": 7592032,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/9",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202110",
+          "ticks": 1156272,
+          "first_ms": 1633064401478,
+          "last_ms": 1635742792459,
+          "archive_sha256": "6cf09762ca1605d4ca0307678412d049ae9aab825198b1a94c555cbb8cc0005d",
+          "bytes": 7152951,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/10",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 1
+        },
+        {
+          "month": "202111",
+          "ticks": 1496361,
+          "first_ms": 1635742800296,
+          "last_ms": 1638334792132,
+          "archive_sha256": "d413d93c169a396f8679ad7cc52540efe21e7233d34918f1e88dcd801fd8aed7",
+          "bytes": 9323360,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/11",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202112",
+          "ticks": 1395340,
+          "first_ms": 1638334800441,
+          "last_ms": 1640987996170,
+          "archive_sha256": "963b8889790e8ad03c13a0b9de199d1575dd9a57ce23a0854399f14d9ccb93a3",
+          "bytes": 8653042,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2021/12",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202201",
+          "ticks": 1405943,
+          "first_ms": 1641161034650,
+          "last_ms": 1643691564913,
+          "archive_sha256": "7317b7f57d87b8506b9fd19d2232588fbefd4c9362082eadec10b97742198105",
+          "bytes": 8775477,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/1",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202202",
+          "ticks": 1738863,
+          "first_ms": 1643691606460,
+          "last_ms": 1646110797403,
+          "archive_sha256": "26724eed3afc3e3e61f5954b4e3d86bc34ed3222cd26b1ea2b200b85233c9f85",
+          "bytes": 10930132,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/2",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202203",
+          "ticks": 2703982,
+          "first_ms": 1646110801451,
+          "last_ms": 1648789188931,
+          "archive_sha256": "09720a5c40e625cb7df6c877e200f122fd0b6fd417651adb933a7849d14e504e",
+          "bytes": 16874192,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/3",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202204",
+          "ticks": 2072552,
+          "first_ms": 1648789200096,
+          "last_ms": 1651269589462,
+          "archive_sha256": "5bc28e2218e72d619c263df99a0a0dfa9a19aaac71b3c71ef1c126489bcf9960",
+          "bytes": 12842008,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/4",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202205",
+          "ticks": 2644082,
+          "first_ms": 1651442642192,
+          "last_ms": 1654059590109,
+          "archive_sha256": "29f994b98fd6191f303acee1879acb92dbdf55bfa526a69ae6cbbe537e877857",
+          "bytes": 16294985,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/5",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202206",
+          "ticks": 2535438,
+          "first_ms": 1654059604444,
+          "last_ms": 1656651599952,
+          "archive_sha256": "79d3c5544fcb1c41ca18ef926db7e8b360cb0ea3a7db7287803e77d7189bc60e",
+          "bytes": 15727545,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/6",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202207",
+          "ticks": 2993113,
+          "first_ms": 1656651600533,
+          "last_ms": 1659329999314,
+          "archive_sha256": "204b0009e7a0564a750d6f5e13e28f21d8012db19dcf64c23d653f4eb85c6308",
+          "bytes": 18433824,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/7",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202208",
+          "ticks": 3539349,
+          "first_ms": 1659330000993,
+          "last_ms": 1662008399155,
+          "archive_sha256": "8bc8587d239929357869dd0e14a59f8219ae71a898df1347086c5da0f0c90900",
+          "bytes": 21191558,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/8",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202209",
+          "ticks": 4494304,
+          "first_ms": 1662008400050,
+          "last_ms": 1664575198203,
+          "archive_sha256": "e41270e3911ae9121472bddff9353b6646fec6d4e70f9491f3db324fd95dc671",
+          "bytes": 26950208,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/9",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202210",
+          "ticks": 4890316,
+          "first_ms": 1664748242059,
+          "last_ms": 1667278799696,
+          "archive_sha256": "c62394f255595c07c51a17042f62ef1bab5002f845b89cc93f8933fafa2cf72a",
+          "bytes": 29098409,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/10",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 1
+        },
+        {
+          "month": "202211",
+          "ticks": 4438606,
+          "first_ms": 1667278800234,
+          "last_ms": 1669870799579,
+          "archive_sha256": "b5759ba75c04983afa41cac5e228efb880b1677f68164134b356407b12358811",
+          "bytes": 26684812,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/11",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202212",
+          "ticks": 3493032,
+          "first_ms": 1669870800257,
+          "last_ms": 1672437597894,
+          "archive_sha256": "f1bb9ee51d242c286dbbacac98a6a6c36cbd6a17422b6d308c5c8668c48ed801",
+          "bytes": 21051166,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2022/12",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202301",
+          "ticks": 2977382,
+          "first_ms": 1672610641067,
+          "last_ms": 1675227594919,
+          "archive_sha256": "ad18725ce707f67889adbb7e63cc13daf53dbd31a1c7fca562e96775e31b322a",
+          "bytes": 18175512,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/1",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202302",
+          "ticks": 2401122,
+          "first_ms": 1675227600917,
+          "last_ms": 1677646799969,
+          "archive_sha256": "05eee0b585d3fdbe4c783302a8cbcb7dd54ceb477a35fa1050ee7a1e9d7a222b",
+          "bytes": 14514201,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/2",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202303",
+          "ticks": 2269166,
+          "first_ms": 1677646800366,
+          "last_ms": 1680299996463,
+          "archive_sha256": "5610fdaa6070c1cf56830889eda70ef751a211e886bdb0912c7cc8a8d19a41af",
+          "bytes": 13610560,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/3",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202304",
+          "ticks": 1303430,
+          "first_ms": 1680472800164,
+          "last_ms": 1682917194871,
+          "archive_sha256": "5d984d13ee8a2692094a7b73450c79f9a353a5bcefdc701fe0b675fd9a3b2e27",
+          "bytes": 7787764,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/4",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202305",
+          "ticks": 1566300,
+          "first_ms": 1682917200497,
+          "last_ms": 1685595593651,
+          "archive_sha256": "26ff261f29b939925b72fcb0346ceb11bcf6e753766a28c795160807e8312e34",
+          "bytes": 9266495,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/5",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202306",
+          "ticks": 1413820,
+          "first_ms": 1685595600236,
+          "last_ms": 1688162397926,
+          "archive_sha256": "1cdc6319178806603766da0fce1e0af49bc9352fca20e0df6e3f6a36c544ca30",
+          "bytes": 8392028,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/6",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202307",
+          "ticks": 1535263,
+          "first_ms": 1688338800184,
+          "last_ms": 1690865997466,
+          "archive_sha256": "e2eceddfa96f3cce9cf3c05749fa7692dab829b318d56625fa59fae80e3593b7",
+          "bytes": 9129673,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/7",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202308",
+          "ticks": 2237719,
+          "first_ms": 1690866000064,
+          "last_ms": 1693544390046,
+          "archive_sha256": "8ec98242126ad63744665bff7a81abc1c91a12ceb601f0fe7490f3d5d1a2aabf",
+          "bytes": 13307821,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/8",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202309",
+          "ticks": 1721099,
+          "first_ms": 1693544403613,
+          "last_ms": 1696024796147,
+          "archive_sha256": "98b2e55a03aed39d302532e146fd7e712136a6332df4ab720e17d61194cb78a5",
+          "bytes": 10302936,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/9",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202310",
+          "ticks": 2212747,
+          "first_ms": 1696197629625,
+          "last_ms": 1698814799408,
+          "archive_sha256": "04ce16bbe3ea2b183d982ba85e3b40f670a7a9ecb9276835cb505ab51bdd5a99",
+          "bytes": 13190360,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/10",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 1
+        },
+        {
+          "month": "202311",
+          "ticks": 1940836,
+          "first_ms": 1698814800096,
+          "last_ms": 1701406798867,
+          "archive_sha256": "f0728f0441b6994fdd8d9a9867963e174c4f419f77e3c8808ab28b99fb6564a0",
+          "bytes": 11598307,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/11",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202312",
+          "ticks": 2102540,
+          "first_ms": 1701406800077,
+          "last_ms": 1703887199385,
+          "archive_sha256": "0f641a897b87e5b28a197622aa14fa4bd1d51a2466077bb7698cf13c8e5c6cc1",
+          "bytes": 12424208,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2023/12",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        }
+      ],
+      "minute_rows": 1437352,
+      "observed_path_windows": 96634,
+      "valid_paths": 87399,
+      "ticks": 110069388,
+      "minute_sha256": "fc049fad556c29d9dda4d246902f047f3e6c3d61827fd278691ad761ce237e75",
+      "path_sha256": "52a3053f726d8e7e6c5aea2fd9dec7a2f5c67fb2d0a65a8d5b8fd06d3efdf31e"
+    },
+    "USDJPY": {
+      "symbol": "USDJPY",
+      "months": [
+        "202001",
+        "202002",
+        "202003",
+        "202004",
+        "202005",
+        "202006",
+        "202007",
+        "202008",
+        "202009",
+        "202010",
+        "202011",
+        "202012",
+        "202101",
+        "202102",
+        "202103",
+        "202104",
+        "202105",
+        "202106",
+        "202107",
+        "202108",
+        "202109",
+        "202110",
+        "202111",
+        "202112",
+        "202201",
+        "202202",
+        "202203",
+        "202204",
+        "202205",
+        "202206",
+        "202207",
+        "202208",
+        "202209",
+        "202210",
+        "202211",
+        "202212",
+        "202301",
+        "202302",
+        "202303",
+        "202304",
+        "202305",
+        "202306",
+        "202307",
+        "202308",
+        "202309",
+        "202310",
+        "202311",
+        "202312"
+      ],
+      "archives": [
+        {
+          "month": "202001",
+          "ticks": 1398198,
+          "first_ms": 1577916000219,
+          "last_ms": 1580507996194,
+          "archive_sha256": "8efb3fa873ddb5bf228876a0f3d6055ab69053c55d8e7dde4c240365e4facea7",
+          "bytes": 8292077,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/1",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202002",
+          "ticks": 2190752,
+          "first_ms": 1580680801871,
+          "last_ms": 1582927196155,
+          "archive_sha256": "b17516135158d3032938a184d9e05f8d9503b67774dcef740084ca02c6fc6fa5",
+          "bytes": 12701865,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/2",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202003",
+          "ticks": 6654866,
+          "first_ms": 1583100001673,
+          "last_ms": 1585717199898,
+          "archive_sha256": "428091850d6cc05a25f902d60d391c26ead411fd75c04de493177111a1e12905",
+          "bytes": 40590429,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/3",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202004",
+          "ticks": 2464940,
+          "first_ms": 1585717201336,
+          "last_ms": 1588309196627,
+          "archive_sha256": "929ee1459606a86f78e41c72f5c0b9ced9b7c9f7ed1f4a3985c11c83185f42e6",
+          "bytes": 14707002,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/4",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202005",
+          "ticks": 1445818,
+          "first_ms": 1588309200373,
+          "last_ms": 1590987598845,
+          "archive_sha256": "b227a08ead08c7488726d34883aafbc416ef11f7d9407023d8349a87aac2fef3",
+          "bytes": 8691447,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/5",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202006",
+          "ticks": 1796497,
+          "first_ms": 1590987600366,
+          "last_ms": 1593579598553,
+          "archive_sha256": "c2a9787ab6cc8d76b1294d357fbe0384e346a24bf298a630fe63e4c6be980cc7",
+          "bytes": 10923062,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/6",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202007",
+          "ticks": 1325243,
+          "first_ms": 1593579600249,
+          "last_ms": 1596232790102,
+          "archive_sha256": "4e315a2ada4573d77ccd6acef799643e85de1b3b77f2924e76001f8c067da636",
+          "bytes": 8075986,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/7",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202008",
+          "ticks": 1636020,
+          "first_ms": 1596405603531,
+          "last_ms": 1598936399977,
+          "archive_sha256": "11cd18a1a4c75dc63af7c88bbf79b779c7101241fb41219cb7b491ba656b4a3c",
+          "bytes": 10020360,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/8",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202009",
+          "ticks": 1349638,
+          "first_ms": 1598936400801,
+          "last_ms": 1601528396857,
+          "archive_sha256": "27fb979234c83bb3bd73547af7732a8d9e49779c6cc7eba22d6e089024af16e0",
+          "bytes": 8281178,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/9",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202010",
+          "ticks": 1196974,
+          "first_ms": 1601528400050,
+          "last_ms": 1604091599203,
+          "archive_sha256": "77da44314a9aa68d2a3869876cd1b0609294d2039d93b09b0eaf2021e4746999",
+          "bytes": 7185199,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/10",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 1
+        },
+        {
+          "month": "202011",
+          "ticks": 1524439,
+          "first_ms": 1604268000280,
+          "last_ms": 1606798777216,
+          "archive_sha256": "79c4b7939ba03ba67ad0d1ff782b51c1e120763a183e7f9d00f706f7c3b41b6c",
+          "bytes": 9343936,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/11",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202012",
+          "ticks": 1277973,
+          "first_ms": 1606798803323,
+          "last_ms": 1609451999591,
+          "archive_sha256": "a412e1cde8b677183f62a2d9949589ead8a948b06e61d1c78f0b1b37700c5f76",
+          "bytes": 7783368,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2020/12",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202101",
+          "ticks": 1238167,
+          "first_ms": 1609711200227,
+          "last_ms": 1612155597465,
+          "archive_sha256": "374edded480062435e3c0a7376a97be416f649a6e4075c6ba81bf78a43567de8",
+          "bytes": 7525051,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/1",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202102",
+          "ticks": 1015454,
+          "first_ms": 1612155600691,
+          "last_ms": 1614574797290,
+          "archive_sha256": "e0664578d24d5704d4fec7b169dceaf68fc5e7fecf389739ac6453ab29d130ce",
+          "bytes": 6312398,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/2",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202103",
+          "ticks": 1327824,
+          "first_ms": 1614574800372,
+          "last_ms": 1617253197272,
+          "archive_sha256": "ea43b27efb9135916887f7e3579a3ef2d1f027371f825ede8b0cf8d29563d900",
+          "bytes": 8307726,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/3",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202104",
+          "ticks": 1096046,
+          "first_ms": 1617253200376,
+          "last_ms": 1619819999034,
+          "archive_sha256": "f942289f9c2259f5b4d4d6d21c4400d9f649e93b62b54f1250816f08f0cbaab4",
+          "bytes": 6926226,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/4",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202105",
+          "ticks": 1043326,
+          "first_ms": 1619992800178,
+          "last_ms": 1622523599994,
+          "archive_sha256": "2c6727a1217069265581480da5bd898f4f2756f1928729754cc027313ef33b1e",
+          "bytes": 6577330,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/5",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202106",
+          "ticks": 1032524,
+          "first_ms": 1622523600870,
+          "last_ms": 1625115596237,
+          "archive_sha256": "858e30f74ae411e3c7bd706b19ad8086c3e3c9c43b1ab642c90dc558d893a4bd",
+          "bytes": 6442226,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/6",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202107",
+          "ticks": 1204428,
+          "first_ms": 1625115611221,
+          "last_ms": 1627682399022,
+          "archive_sha256": "8998a4763f426a48776fe5eba5a65396b47d99ace46188c58d7c94d677961796",
+          "bytes": 7456603,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/7",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202108",
+          "ticks": 1042269,
+          "first_ms": 1627855252027,
+          "last_ms": 1630472398484,
+          "archive_sha256": "2a68b2a9610b6a23b6aa1d4ee890d16fb597c3564c3585c70e61915b97600c1c",
+          "bytes": 6422406,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/8",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202109",
+          "ticks": 1089250,
+          "first_ms": 1630472400866,
+          "last_ms": 1633064398121,
+          "archive_sha256": "103964426de949e2ec6c0d720add350224de97420cc153a1b94e4dc580493e17",
+          "bytes": 6661118,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/9",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202110",
+          "ticks": 1422867,
+          "first_ms": 1633064400279,
+          "last_ms": 1635742798197,
+          "archive_sha256": "fa8489e598097e5e2a9c942a5b1dcd7df98e7e8f578c5d58ef3f4b8029e30f0c",
+          "bytes": 8775414,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/10",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 1
+        },
+        {
+          "month": "202111",
+          "ticks": 1789049,
+          "first_ms": 1635742801361,
+          "last_ms": 1638334799372,
+          "archive_sha256": "c4812da92dbb735f16cc6c1bb0d97963e75cb0fdf4b408e1532ed0cde057ace4",
+          "bytes": 11062760,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/11",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202112",
+          "ticks": 1496113,
+          "first_ms": 1638334800839,
+          "last_ms": 1640987996151,
+          "archive_sha256": "01b34b00ca2aa88f38a922f1a892a8689c3f68d2b034943948787d328431e0ff",
+          "bytes": 9082658,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2021/12",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202201",
+          "ticks": 1471188,
+          "first_ms": 1641160805513,
+          "last_ms": 1643691597826,
+          "archive_sha256": "c83a8c6b0b6a4d17d5f1a0e9e4b7ef30c68763eb048a7091efba95e89b6e703f",
+          "bytes": 9111699,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/1",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202202",
+          "ticks": 1643783,
+          "first_ms": 1643691600130,
+          "last_ms": 1646110799832,
+          "archive_sha256": "5ac615e7c8c8ca2a7eb4f943047e2a428aa59a4161214f107351b8ce0b73e1c9",
+          "bytes": 10065366,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/2",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202203",
+          "ticks": 2176050,
+          "first_ms": 1646110800036,
+          "last_ms": 1648789199981,
+          "archive_sha256": "a65dce8d2e7c4eddb746f9b0148c7f3275ce767ae80b7f590f5c8ccf90c247ae",
+          "bytes": 13630643,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/3",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202204",
+          "ticks": 2670711,
+          "first_ms": 1648789200033,
+          "last_ms": 1651269597594,
+          "archive_sha256": "dc1cf83245d4575fb755263cb5894031a7709f1ab3c8ca6a38e1753632237bcf",
+          "bytes": 16690734,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/4",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202205",
+          "ticks": 2998335,
+          "first_ms": 1651442405582,
+          "last_ms": 1654059599651,
+          "archive_sha256": "a3e74da2d2d46e240326b5220ac634f10b8ed2379347d2a1626c71d768da040d",
+          "bytes": 18376204,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/5",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202206",
+          "ticks": 3382448,
+          "first_ms": 1654059600609,
+          "last_ms": 1656651599900,
+          "archive_sha256": "d9fba372910bccf5fefb83fa30d79c617f65623291425333fdef654bb298e604",
+          "bytes": 20810007,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/6",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202207",
+          "ticks": 3112941,
+          "first_ms": 1656651600002,
+          "last_ms": 1659329996929,
+          "archive_sha256": "20ca5a907c1b91f85f11808e13eb9362959c56c31d30f8d3e0cc88e25694ee74",
+          "bytes": 18963903,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/7",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202208",
+          "ticks": 3523268,
+          "first_ms": 1659330003196,
+          "last_ms": 1662004799632,
+          "archive_sha256": "28efca6688c2589bf71a7b3c35203716e7795c6f3ba32ebddd502ac47cc17123",
+          "bytes": 21941516,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/8",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202209",
+          "ticks": 4667504,
+          "first_ms": 1662008400007,
+          "last_ms": 1664575199203,
+          "archive_sha256": "257b6e589e22d625709a28be61329cb67cf7d9d307cc23a139c0bd04e1565899",
+          "bytes": 28558721,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/9",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202210",
+          "ticks": 4256317,
+          "first_ms": 1664748315564,
+          "last_ms": 1667278792077,
+          "archive_sha256": "3b00a68705ef687c2fdf7498db5066178d1cee52fee30887a0ea94671666fd72",
+          "bytes": 25591860,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/10",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 1
+        },
+        {
+          "month": "202211",
+          "ticks": 5087406,
+          "first_ms": 1667278800052,
+          "last_ms": 1669870796358,
+          "archive_sha256": "114dcd00c13b121b8cc5cfca7dac65e9197d906159927e041d7da0e842114592",
+          "bytes": 31410845,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/11",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202212",
+          "ticks": 4599123,
+          "first_ms": 1669870800162,
+          "last_ms": 1672437597168,
+          "archive_sha256": "4ac50b00a79c728af37d5732cc1ce07f91169ebadb1f41ff2bed96c7a98ce5ab",
+          "bytes": 28476781,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2022/12",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202301",
+          "ticks": 4708874,
+          "first_ms": 1672610400064,
+          "last_ms": 1675227599846,
+          "archive_sha256": "dd608925b8a58cd6baf20d90e016145df47fc1fe4c0da699da603f13601f66de",
+          "bytes": 29420375,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/1",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202302",
+          "ticks": 3699387,
+          "first_ms": 1675227600097,
+          "last_ms": 1677646787864,
+          "archive_sha256": "0fe1a6da2044ca60bed4a94f9c92f96bd59abb21d130597feb70918d645b14d1",
+          "bytes": 22652846,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/2",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202303",
+          "ticks": 3929823,
+          "first_ms": 1677646802097,
+          "last_ms": 1680296399411,
+          "archive_sha256": "8380bcfd2253c6cc664f49566fe3ae4c1a090f25833394f48e44cc5c496057ad",
+          "bytes": 24389958,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/3",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202304",
+          "ticks": 2593062,
+          "first_ms": 1680480000152,
+          "last_ms": 1682917199018,
+          "archive_sha256": "8ae9381641c0acd1eb0d2ce81a47d2f97fbe9276eec70329c0cbb72c965c013b",
+          "bytes": 15640278,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/4",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202305",
+          "ticks": 2900534,
+          "first_ms": 1682917200201,
+          "last_ms": 1685595596671,
+          "archive_sha256": "ea9dfb81fbbeccc8d802f12c512a2a00a09dac9679fa738dc1a10e7078da407a",
+          "bytes": 17288879,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/5",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202306",
+          "ticks": 2359994,
+          "first_ms": 1685595603019,
+          "last_ms": 1688162397946,
+          "archive_sha256": "7adcccc243ac12adcef673dd2dedf7e99b5a754748c591c9ada0f65fc9d225b7",
+          "bytes": 14443554,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/6",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202307",
+          "ticks": 2508474,
+          "first_ms": 1688338800167,
+          "last_ms": 1690865999567,
+          "archive_sha256": "3dce984d01d51dfbdeb854e27be4e617b0de561c4d662bc931ac3b35af075dee",
+          "bytes": 15642361,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/7",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202308",
+          "ticks": 3486327,
+          "first_ms": 1690866000074,
+          "last_ms": 1693544399840,
+          "archive_sha256": "0c923467ed4d28d19e7914ae21d24021bdc114b0834bef0514ad9cb5ee38bcf7",
+          "bytes": 21035601,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/8",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202309",
+          "ticks": 2540598,
+          "first_ms": 1693544400200,
+          "last_ms": 1696024799069,
+          "archive_sha256": "374177014613ae8ba62860d90279d8dfb93c558e6a4e670c224d9f5cf6edce03",
+          "bytes": 15409877,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/9",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202310",
+          "ticks": 2463383,
+          "first_ms": 1696197600835,
+          "last_ms": 1698814796754,
+          "archive_sha256": "88e3b275e73c8e24992788dd6068c69f2673ac29b371797de4c7fb48406034c9",
+          "bytes": 14853756,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/10",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 1
+        },
+        {
+          "month": "202311",
+          "ticks": 2492773,
+          "first_ms": 1698814800205,
+          "last_ms": 1701406796597,
+          "archive_sha256": "1abb5837e63e52179d34d948bb1738652ba645aa66dc97b86cd8c8b85008b707",
+          "bytes": 15380209,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/11",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        },
+        {
+          "month": "202312",
+          "ticks": 3807556,
+          "first_ms": 1701406800125,
+          "last_ms": 1703887199068,
+          "archive_sha256": "f5d4291aa0d37a95f12df9ce42182b05a381381d3a660ee06c861bfd5d8824a0",
+          "bytes": 23608748,
+          "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/usdjpy/2023/12",
+          "excluded_before_price_parse": 0,
+          "stably_sorted_reversals": 0
+        }
+      ],
+      "minute_rows": 1437203,
+      "observed_path_windows": 96621,
+      "valid_paths": 86645,
+      "ticks": 116138534,
+      "minute_sha256": "5eeb303bd62efaa39d780741f3ae6efa22fbbf12319eba2f31f94106039feec3",
+      "path_sha256": "3321f9ad9ddd831a38024a9f6417c67c5092ac1ca8ff6a7fe654581680a38341"
+    }
+  },
+  "raw_monthly_checks": {
+    "EURUSD": [
+      {
+        "month": "202001",
+        "utc": "2020-01-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202002",
+        "utc": "2020-02-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202003",
+        "utc": "2020-03-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202004",
+        "utc": "2020-04-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202005",
+        "utc": "2020-05-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202006",
+        "utc": "2020-06-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202007",
+        "utc": "2020-07-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202008",
+        "utc": "2020-08-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202009",
+        "utc": "2020-09-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202010",
+        "utc": "2020-10-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202011",
+        "utc": "2020-11-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202012",
+        "utc": "2020-12-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202101",
+        "utc": "2021-01-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202102",
+        "utc": "2021-02-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202103",
+        "utc": "2021-03-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202104",
+        "utc": "2021-04-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202105",
+        "utc": "2021-05-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202106",
+        "utc": "2021-06-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202107",
+        "utc": "2021-07-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202108",
+        "utc": "2021-08-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202109",
+        "utc": "2021-09-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202110",
+        "utc": "2021-10-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202111",
+        "utc": "2021-11-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202112",
+        "utc": "2021-12-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202201",
+        "utc": "2022-01-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202202",
+        "utc": "2022-02-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202203",
+        "utc": "2022-03-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202204",
+        "utc": "2022-04-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202205",
+        "utc": "2022-05-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202206",
+        "utc": "2022-06-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202207",
+        "utc": "2022-07-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202208",
+        "utc": "2022-08-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202209",
+        "utc": "2022-09-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202210",
+        "utc": "2022-10-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202211",
+        "utc": "2022-11-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202212",
+        "utc": "2022-12-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202301",
+        "utc": "2023-01-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202302",
+        "utc": "2023-02-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202303",
+        "utc": "2023-03-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202304",
+        "utc": "2023-04-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202305",
+        "utc": "2023-05-02T14:00:00+00:00",
+        "path_state": "too_few_quotes",
+        "minute_present": false
+      },
+      {
+        "month": "202306",
+        "utc": "2023-06-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202307",
+        "utc": "2023-07-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202308",
+        "utc": "2023-08-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202309",
+        "utc": "2023-09-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202310",
+        "utc": "2023-10-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202311",
+        "utc": "2023-11-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202312",
+        "utc": "2023-12-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      }
+    ],
+    "USDJPY": [
+      {
+        "month": "202001",
+        "utc": "2020-01-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202002",
+        "utc": "2020-02-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202003",
+        "utc": "2020-03-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202004",
+        "utc": "2020-04-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202005",
+        "utc": "2020-05-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202006",
+        "utc": "2020-06-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202007",
+        "utc": "2020-07-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202008",
+        "utc": "2020-08-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202009",
+        "utc": "2020-09-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202010",
+        "utc": "2020-10-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202011",
+        "utc": "2020-11-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202012",
+        "utc": "2020-12-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202101",
+        "utc": "2021-01-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202102",
+        "utc": "2021-02-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202103",
+        "utc": "2021-03-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202104",
+        "utc": "2021-04-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202105",
+        "utc": "2021-05-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202106",
+        "utc": "2021-06-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202107",
+        "utc": "2021-07-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202108",
+        "utc": "2021-08-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202109",
+        "utc": "2021-09-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202110",
+        "utc": "2021-10-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202111",
+        "utc": "2021-11-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202112",
+        "utc": "2021-12-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202201",
+        "utc": "2022-01-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202202",
+        "utc": "2022-02-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202203",
+        "utc": "2022-03-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202204",
+        "utc": "2022-04-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202205",
+        "utc": "2022-05-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202206",
+        "utc": "2022-06-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202207",
+        "utc": "2022-07-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202208",
+        "utc": "2022-08-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202209",
+        "utc": "2022-09-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202210",
+        "utc": "2022-10-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202211",
+        "utc": "2022-11-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202212",
+        "utc": "2022-12-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202301",
+        "utc": "2023-01-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202302",
+        "utc": "2023-02-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202303",
+        "utc": "2023-03-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202304",
+        "utc": "2023-04-04T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202305",
+        "utc": "2023-05-02T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202306",
+        "utc": "2023-06-06T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202307",
+        "utc": "2023-07-04T14:00:00+00:00",
+        "path_state": "too_few_quotes",
+        "minute_present": false
+      },
+      {
+        "month": "202308",
+        "utc": "2023-08-01T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202309",
+        "utc": "2023-09-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202310",
+        "utc": "2023-10-03T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202311",
+        "utc": "2023-11-07T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      },
+      {
+        "month": "202312",
+        "utc": "2023-12-05T14:00:00+00:00",
+        "path_state": "valid",
+        "minute_present": true
+      }
+    ]
+  }
+}

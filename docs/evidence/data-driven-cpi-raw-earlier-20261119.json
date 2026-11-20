@@ -1,0 +1,60 @@
+{
+  "schema": "cpi-raw-tick-audit/1",
+  "panel": "earlier_replication",
+  "study_sha256": "ea7a1a4056a977fd47a8059cf532395f7e4415f7f5126d8591c065296554b116",
+  "raw_acquisition_receipt_sha256": "8255975d80ed534a74e645f4e17b5d81f5f7a99282a970f4ff302c75fc6417ad",
+  "verifier_sha256": "0c463f5309aacbfe1bdd510cfc7af8106bbc958278eb8be2e4cbe96cb966992e",
+  "rule": "First, middle and last resolved forward forecast by release date for each pair.",
+  "checked": "Reconstruct pre-release and entry quotes, 60-minute scale and first exit from raw ticks. Verify both directions at base and doubled costs, projected fees and both models' realized actions.",
+  "samples": [
+    {
+      "symbol": "EURUSD",
+      "release_utc": "2020-11-12T13:30:00Z",
+      "quote_age_ms": 1797,
+      "archive_sha256": "73eb03d9b9e5271557009f7537cb74475bea20a7b3e9838f8e24a523fd4506a5",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 2.220446049250313e-12
+    },
+    {
+      "symbol": "EURUSD",
+      "release_utc": "2022-05-11T12:30:00Z",
+      "quote_age_ms": 1558,
+      "archive_sha256": "29f994b98fd6191f303acee1879acb92dbdf55bfa526a69ae6cbbe537e877857",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 1.1119993814645568e-12
+    },
+    {
+      "symbol": "EURUSD",
+      "release_utc": "2023-12-12T13:30:00Z",
+      "quote_age_ms": 342,
+      "archive_sha256": "0f641a897b87e5b28a197622aa14fa4bd1d51a2466077bb7698cf13c8e5c6cc1",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 2.220446049250313e-12
+    },
+    {
+      "symbol": "USDJPY",
+      "release_utc": "2021-02-10T13:30:00Z",
+      "quote_age_ms": 340,
+      "archive_sha256": "e0664578d24d5704d4fec7b169dceaf68fc5e7fecf389739ac6453ab29d130ce",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 7.105427357601002e-13
+    },
+    {
+      "symbol": "USDJPY",
+      "release_utc": "2022-08-10T12:30:00Z",
+      "quote_age_ms": 287,
+      "archive_sha256": "28efca6688c2589bf71a7b3c35203716e7795c6f3ba32ebddd502ac47cc17123",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 0.0
+    },
+    {
+      "symbol": "USDJPY",
+      "release_utc": "2023-12-12T13:30:00Z",
+      "quote_age_ms": 312,
+      "archive_sha256": "f5d4291aa0d37a95f12df9ce42182b05a381381d3a660ee06c861bfd5d8824a0",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 0.0
+    }
+  ],
+  "verified": true
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "cpi-event-scalar-verification/1",
+  "program_sha256": "071c1a6e2f4fa01266885b5c83ee6241c3fd9cccf32f67c47076123cce9cf7da",
+  "checks": "Prior resolved targets and feature moments, fixed ridge, action versus prospective spread and fees, paired realized base and doubled costs, quarter means and leave-one-date ranges. Reconstructs forecasts from saved development observations.",
+  "primary": {
+    "source_sha256": "d6af776f854c26932cbd57fea9a0267633c874242d64451fb822459cd4832202",
+    "scoring_program_sha256": "e13f45700e3e43df7e948e97cfc22bea4f037e59b8f49a08349b32d08eb31a70",
+    "plan_sha256": "f6cf58275608bbc6573658626b7ae67dc0e680aabdbff12805d6b46a135a32d6",
+    "risk_invariants": {
+      "per_trade_fraction": 0.001,
+      "aggregate_fraction": 0.001,
+      "daily_loss_fraction": 0.01,
+      "drawdown_fraction": 0.05,
+      "maximum_positions": 1,
+      "quote_age_seconds": 2
+    },
+    "start": "2024-01-01T00:00:00Z",
+    "end": "2025-10-01T00:00:00Z",
+    "checks": [
+      {
+        "symbol": "EURUSD",
+        "dates_checked": 21,
+        "common_forecasts": 10,
+        "independent_refits": 20,
+        "realized_cost_checks": 16,
+        "prospective_cost_component_checks": 15
+      },
+      {
+        "symbol": "USDJPY",
+        "dates_checked": 21,
+        "common_forecasts": 13,
+        "independent_refits": 26,
+        "realized_cost_checks": 19,
+        "prospective_cost_component_checks": 18
+      }
+    ]
+  },
+  "earlier": {
+    "source_sha256": "ea7a1a4056a977fd47a8059cf532395f7e4415f7f5126d8591c065296554b116",
+    "scoring_program_sha256": "e13f45700e3e43df7e948e97cfc22bea4f037e59b8f49a08349b32d08eb31a70",
+    "plan_sha256": "f6cf58275608bbc6573658626b7ae67dc0e680aabdbff12805d6b46a135a32d6",
+    "risk_invariants": {
+      "per_trade_fraction": 0.001,
+      "aggregate_fraction": 0.001,
+      "daily_loss_fraction": 0.01,
+      "drawdown_fraction": 0.05,
+      "maximum_positions": 1,
+      "quote_age_seconds": 2
+    },
+    "start": "2020-01-01T00:00:00Z",
+    "end": "2024-01-01T00:00:00Z",
+    "checks": [
+      {
+        "symbol": "EURUSD",
+        "dates_checked": 48,
+        "common_forecasts": 28,
+        "independent_refits": 56,
+        "realized_cost_checks": 34,
+        "prospective_cost_component_checks": 33
+      },
+      {
+        "symbol": "USDJPY",
+        "dates_checked": 48,
+        "common_forecasts": 21,
+        "independent_refits": 42,
+        "realized_cost_checks": 27,
+        "prospective_cost_component_checks": 26
+      }
+    ]
+  }
+}

@@ -44,3 +44,5 @@ Start with **US headline CPI year-over-year** on both pairs. It is a common, tim
 3. Require improved forward forecasting and positive net expectancy under the existing base and stressed costs, the existing minimum of 30 resolved opportunities and multiple forward blocks. Report uncertainty by announcement date and how much the largest dates contributed. If costs erase the advantage, one or two dates explain it, or the observations are insufficient, keep WAIT. A qualifying research result would still need the existing risk replay before promotion.
 
 This diagnosis used development observations and the seven previously exposed replication weeks. Both reserved holdouts stayed sealed. It changed no model, risk setting or trading authority.
+
+The [US CPI surprise study](cpi-surprise-study.md) reports the subsequent test using dated consensus forecasts and first-release values.

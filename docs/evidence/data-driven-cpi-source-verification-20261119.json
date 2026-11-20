@@ -1,0 +1,33 @@
+{
+  "schema": "cpi-survey-source-validation/1",
+  "checker_sha256": "bcac7816e1fd0d34540f73e612c18309c02b762cf875464f37bb6e9194f42c26",
+  "panels": [
+    {
+      "panel": "primary",
+      "source_catalog_sha256": "93267383c87331bf99aac88be6471f96919dccbdfecf69acb24b721acadde0d4",
+      "surveyed_dates": 21,
+      "missing": [],
+      "rows_verified": {
+        "Scotiabank weekly": 19,
+        "ALM First daily": 21
+      },
+      "cross_source_value_disagreements": [
+        "2024-09-11",
+        "2025-04-10"
+      ]
+    },
+    {
+      "panel": "earlier_replication",
+      "source_catalog_sha256": "d6e158cfbc21a734cad53bd5c10e85feecd4c196c5ec35578f5170a3aa5989a4",
+      "surveyed_dates": 47,
+      "missing": [
+        "2020-08-12"
+      ],
+      "rows_verified": {
+        "Scotiabank weekly": 44,
+        "Scotiabank daily": 3
+      },
+      "cross_source_value_disagreements": []
+    }
+  ]
+}

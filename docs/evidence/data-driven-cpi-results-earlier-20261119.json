@@ -1,0 +1,5067 @@
+{
+  "schema": "cpi-surprise-diagnostic/1",
+  "program_sha256": "e13f45700e3e43df7e948e97cfc22bea4f037e59b8f49a08349b32d08eb31a70",
+  "plan_sha256": "f6cf58275608bbc6573658626b7ae67dc0e680aabdbff12805d6b46a135a32d6",
+  "events_sha256": "d6e158cfbc21a734cad53bd5c10e85feecd4c196c5ec35578f5170a3aa5989a4",
+  "official_actuals_sha256": "fc46ee563cf45f08533a6d2ced124afb1c50d67313650810d2d45d3efbbf1425",
+  "quote_receipt_sha256": "8255975d80ed534a74e645f4e17b5d81f5f7a99282a970f4ff302c75fc6417ad",
+  "panel": "earlier_replication",
+  "development": {
+    "start": "2020-01-01T00:00:00Z",
+    "end": "2024-01-01T00:00:00Z"
+  },
+  "risk_invariants": {
+    "per_trade_fraction": 0.001,
+    "aggregate_fraction": 0.001,
+    "daily_loss_fraction": 0.01,
+    "drawdown_fraction": 0.05,
+    "maximum_positions": 1,
+    "quote_age_seconds": 2
+  },
+  "trading_enabled": false,
+  "pair_results": [
+    {
+      "symbol": "EURUSD",
+      "horizon_minutes": 60,
+      "input_sha256": {
+        "EURUSD-minutes.csv.gz": "fc049fad556c29d9dda4d246902f047f3e6c3d61827fd278691ad761ce237e75",
+        "EURUSD-path.csv.gz": "52a3053f726d8e7e6c5aea2fd9dec7a2f5c67fb2d0a65a8d5b8fd06d3efdf31e"
+      },
+      "state_counts": {
+        "FIT_WARMUP": 6,
+        "INELIGIBLE_FIRST_DECISION": 9,
+        "NO_VERIFIED_CONSENSUS": 1,
+        "FORECAST": 28,
+        "MISSING_PRE_RELEASE_REFERENCE": 4
+      },
+      "audit": [
+        {
+          "release_utc": "2020-01-14T13:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 0,
+          "decision_utc": "2020-01-14T13:45:00+00:00",
+          "target_end_ms": 1579013160000,
+          "initial_reaction_pips": 0.44999999999850715,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 12.015094672952172,
+          "remaining_mid_pips": 6.150000000000322,
+          "observed_net_pips": [
+            4.600000000000249,
+            -7.7000000000003945
+          ],
+          "observed_stressed_net_pips": [
+            3.0500000000001766,
+            -9.250000000000467
+          ],
+          "prior_exit_spread_allowance_pips": null,
+          "cost_fit_end_max_ms": null,
+          "prospective_cost_pips": null,
+          "prospective_entry_half_spread_pips": null,
+          "prospective_fee_slippage_pips": null
+        },
+        {
+          "release_utc": "2020-02-13T13:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2020-03-11T12:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 1,
+          "decision_utc": "2020-03-11T12:45:00+00:00",
+          "target_end_ms": 1583934360000,
+          "initial_reaction_pips": 1.1999999999989797,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 19.985870008580427,
+          "remaining_mid_pips": -11.950000000000571,
+          "observed_net_pips": [
+            -13.600000000001298,
+            10.299999999999844
+          ],
+          "observed_stressed_net_pips": [
+            -15.250000000002025,
+            8.649999999999118
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1583878501680,
+          "prospective_cost_pips": 1.6000000000004,
+          "prospective_entry_half_spread_pips": 0.20000000000020002,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2020-04-10T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2020-05-12T12:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 2,
+          "decision_utc": "2020-05-12T12:45:00+00:00",
+          "target_end_ms": 1589291160000,
+          "initial_reaction_pips": -0.5000000000010552,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 10.677897733169118,
+          "remaining_mid_pips": 18.000000000000238,
+          "observed_net_pips": [
+            16.59999999999893,
+            -19.400000000001548
+          ],
+          "observed_stressed_net_pips": [
+            15.199999999997619,
+            -20.800000000002857
+          ],
+          "prior_exit_spread_allowance_pips": 0.5000000000010552,
+          "cost_fit_end_max_ms": 1589229001575,
+          "prospective_cost_pips": 1.5500000000011827,
+          "prospective_entry_half_spread_pips": 0.10000000000065512,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2020-06-10T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2020-07-14T12:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 3,
+          "decision_utc": "2020-07-14T12:45:00+00:00",
+          "target_end_ms": 1594734360000,
+          "initial_reaction_pips": 0.9000000000014552,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 10.001624867987312,
+          "remaining_mid_pips": -11.149999999999771,
+          "observed_net_pips": [
+            -12.699999999999843,
+            9.5999999999997
+          ],
+          "observed_stressed_net_pips": [
+            -14.249999999999915,
+            8.049999999999628
+          ],
+          "prior_exit_spread_allowance_pips": 0.4999999999988347,
+          "cost_fit_end_max_ms": 1594683000385,
+          "prospective_cost_pips": 1.6499999999996173,
+          "prospective_entry_half_spread_pips": 0.20000000000020002,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2020-08-12T12:30:00Z",
+          "state": "NO_VERIFIED_CONSENSUS"
+        },
+        {
+          "release_utc": "2020-09-11T12:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 4,
+          "decision_utc": "2020-09-11T12:45:00+00:00",
+          "target_end_ms": 1599831960000,
+          "initial_reaction_pips": -3.0499999999977767,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 10.35724384187255,
+          "remaining_mid_pips": -9.400000000000519,
+          "observed_net_pips": [
+            -10.999999999999808,
+            7.800000000001229
+          ],
+          "observed_stressed_net_pips": [
+            -12.599999999999097,
+            6.200000000001939
+          ],
+          "prior_exit_spread_allowance_pips": 0.5000000000010552,
+          "cost_fit_end_max_ms": 1599777000078,
+          "prospective_cost_pips": 1.6499999999996173,
+          "prospective_entry_half_spread_pips": 0.1999999999990898,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2020-10-13T12:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 5,
+          "decision_utc": "2020-10-13T12:45:00+00:00",
+          "target_end_ms": 1602596760000,
+          "initial_reaction_pips": -5.249999999998867,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 7.903322086316003,
+          "remaining_mid_pips": 8.650000000001157,
+          "observed_net_pips": [
+            7.100000000001084,
+            -10.200000000001229
+          ],
+          "observed_stressed_net_pips": [
+            5.5500000000010115,
+            -11.7500000000013
+          ],
+          "prior_exit_spread_allowance_pips": 0.4999999999988347,
+          "cost_fit_end_max_ms": 1602540937378,
+          "prospective_cost_pips": 1.6499999999996173,
+          "prospective_entry_half_spread_pips": 0.20000000000020002,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2020-11-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 6,
+          "decision_utc": "2020-11-12T13:45:00+00:00",
+          "target_end_ms": 1605192360000,
+          "initial_reaction_pips": -2.20000000000109,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 14.46288352991787,
+          "remaining_mid_pips": -5.249999999998867,
+          "observed_net_pips": [
+            -6.699999999998284,
+            3.799999999999449
+          ],
+          "observed_stressed_net_pips": [
+            -8.149999999997702,
+            2.3500000000000316
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1605130218077,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.0999999999995449,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2020-12-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 7,
+          "decision_utc": "2020-12-10T13:45:00+00:00",
+          "target_end_ms": 1607611560000,
+          "initial_reaction_pips": 21.34999999999998,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 28.927538782275008,
+          "remaining_mid_pips": -0.7000000000001451,
+          "observed_net_pips": [
+            -2.19999999999989,
+            -0.7999999999995999
+          ],
+          "observed_stressed_net_pips": [
+            -3.699999999999635,
+            -2.299999999999345
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1607548501406,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-01-13T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 8,
+          "decision_utc": "2021-01-13T13:45:00+00:00",
+          "target_end_ms": 1610549160000,
+          "initial_reaction_pips": -2.849999999998687,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 15.107283011845228,
+          "remaining_mid_pips": 1.2499999999993072,
+          "observed_net_pips": [
+            -0.2000000000001101,
+            -2.6999999999987248
+          ],
+          "observed_stressed_net_pips": [
+            -1.6499999999995274,
+            -4.149999999998142
+          ],
+          "prior_exit_spread_allowance_pips": 0.4999999999988347,
+          "cost_fit_end_max_ms": 1610487000037,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.05000000000032756,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-02-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 9,
+          "decision_utc": "2021-02-10T13:45:00+00:00",
+          "target_end_ms": 1612968360000,
+          "initial_reaction_pips": 9.149999999999991,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 14.85858337796709,
+          "remaining_mid_pips": -2.0999999999993246,
+          "observed_net_pips": [
+            -3.499999999999525,
+            0.6999999999991247
+          ],
+          "observed_stressed_net_pips": [
+            -4.899999999999725,
+            -0.7000000000010753
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1612905306767,
+          "prospective_cost_pips": 1.4500000000005275,
+          "prospective_entry_half_spread_pips": 0.05000000000032756,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-03-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 10,
+          "decision_utc": "2021-03-10T13:45:00+00:00",
+          "target_end_ms": 1615387560000,
+          "initial_reaction_pips": 13.650000000000606,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 21.190504949151368,
+          "remaining_mid_pips": 19.349999999999092,
+          "observed_net_pips": [
+            17.99999999999922,
+            -20.699999999998962
+          ],
+          "observed_stressed_net_pips": [
+            16.649999999999345,
+            -22.049999999998832
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1615331700531,
+          "prospective_cost_pips": 1.4500000000005275,
+          "prospective_entry_half_spread_pips": 0.05000000000032756,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-04-13T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-05-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 11,
+          "decision_utc": "2021-05-12T12:45:00+00:00",
+          "target_end_ms": 1620827160000,
+          "initial_reaction_pips": -3.649999999999487,
+          "surprise_percentage_points": 0.6,
+          "scale_pips": 8.998194263295,
+          "remaining_mid_pips": -9.299999999999864,
+          "observed_net_pips": [
+            -10.700000000000063,
+            7.899999999999664
+          ],
+          "observed_stressed_net_pips": [
+            -12.100000000000263,
+            6.4999999999994635
+          ],
+          "prior_exit_spread_allowance_pips": 0.3999999999981796,
+          "cost_fit_end_max_ms": 1620765900103,
+          "prospective_cost_pips": 1.5499999999989622,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-06-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 12,
+          "decision_utc": "2021-06-10T12:45:00+00:00",
+          "target_end_ms": 1623332760000,
+          "initial_reaction_pips": -1.500000000000945,
+          "surprise_percentage_points": 0.5,
+          "scale_pips": 7.0343798589525965,
+          "remaining_mid_pips": 8.20000000000043,
+          "observed_net_pips": [
+            6.400000000000939,
+            -9.999999999999918
+          ],
+          "observed_stressed_net_pips": [
+            4.600000000001449,
+            -11.799999999999407
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1623270605012,
+          "prospective_cost_pips": 1.900000000000145,
+          "prospective_entry_half_spread_pips": 0.49999999999994493,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-07-13T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-08-11T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 13,
+          "decision_utc": "2021-08-11T12:45:00+00:00",
+          "target_end_ms": 1628689560000,
+          "initial_reaction_pips": 2.300000000001745,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 5.6289430624208805,
+          "remaining_mid_pips": 29.200000000000337,
+          "observed_net_pips": [
+            27.700000000000593,
+            -30.70000000000008
+          ],
+          "observed_stressed_net_pips": [
+            26.20000000000085,
+            -32.199999999999825
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1628633701125,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-09-14T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-10-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 14,
+          "decision_utc": "2021-10-13T12:45:00+00:00",
+          "target_end_ms": 1634132760000,
+          "initial_reaction_pips": 2.6999999999999247,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 5.121035051626955,
+          "remaining_mid_pips": -20.450000000000745,
+          "observed_net_pips": [
+            -21.900000000000162,
+            19.00000000000133
+          ],
+          "observed_stressed_net_pips": [
+            -23.34999999999958,
+            17.550000000001912
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1634068800034,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-11-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 15,
+          "decision_utc": "2021-11-10T13:45:00+00:00",
+          "target_end_ms": 1636555560000,
+          "initial_reaction_pips": -7.850000000000357,
+          "surprise_percentage_points": 0.4,
+          "scale_pips": 25.357641846198444,
+          "remaining_mid_pips": 12.099999999999334,
+          "observed_net_pips": [
+            10.59999999999959,
+            -13.599999999999078
+          ],
+          "observed_stressed_net_pips": [
+            9.099999999999845,
+            -15.099999999998822
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1636489810091,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2021-12-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 16,
+          "decision_utc": "2021-12-10T13:45:00+00:00",
+          "target_end_ms": 1639147560000,
+          "initial_reaction_pips": 11.700000000001154,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 27.212818670619466,
+          "remaining_mid_pips": -1.2999999999996348,
+          "observed_net_pips": [
+            -2.79999999999938,
+            -0.2000000000001101
+          ],
+          "observed_stressed_net_pips": [
+            -4.299999999999125,
+            -1.699999999999855
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1639084502687,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-01-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 17,
+          "decision_utc": "2022-01-12T13:45:00+00:00",
+          "target_end_ms": 1641998760000,
+          "initial_reaction_pips": 35.50000000000164,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 23.72330078214099,
+          "remaining_mid_pips": 10.099999999999554,
+          "observed_net_pips": [
+            8.59999999999981,
+            -11.599999999999298
+          ],
+          "observed_stressed_net_pips": [
+            7.1000000000000645,
+            -13.099999999999042
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1641934800091,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-02-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 18,
+          "decision_utc": "2022-02-10T13:45:00+00:00",
+          "target_end_ms": 1644504360000,
+          "initial_reaction_pips": -38.000000000000256,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 36.41133065407029,
+          "remaining_mid_pips": 1.7500000000003624,
+          "observed_net_pips": [
+            0.39999999999937974,
+            -3.1000000000013452
+          ],
+          "observed_stressed_net_pips": [
+            -0.9500000000016029,
+            -4.450000000002328
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1644440400082,
+          "prospective_cost_pips": 1.500000000000855,
+          "prospective_entry_half_spread_pips": 0.10000000000065512,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-03-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 19,
+          "decision_utc": "2022-03-10T13:45:00+00:00",
+          "target_end_ms": 1646923560000,
+          "initial_reaction_pips": -19.700000000000273,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 63.74570573772026,
+          "remaining_mid_pips": -55.749999999999964,
+          "observed_net_pips": [
+            -57.50000000000024,
+            53.99999999999969
+          ],
+          "observed_stressed_net_pips": [
+            -59.25000000000052,
+            52.24999999999941
+          ],
+          "prior_exit_spread_allowance_pips": 0.4999999999988347,
+          "cost_fit_end_max_ms": 1646862301271,
+          "prospective_cost_pips": 1.8499999999998173,
+          "prospective_entry_half_spread_pips": 0.40000000000040004,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-04-12T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2022-05-11T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 20,
+          "decision_utc": "2022-05-11T12:45:00+00:00",
+          "target_end_ms": 1652276760000,
+          "initial_reaction_pips": -9.099999999997443,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 14.396701010997015,
+          "remaining_mid_pips": -16.69999999999949,
+          "observed_net_pips": [
+            -18.199999999998127,
+            15.200000000000859
+          ],
+          "observed_stressed_net_pips": [
+            -19.699999999996763,
+            13.700000000002225
+          ],
+          "prior_exit_spread_allowance_pips": 0.5000000000010552,
+          "cost_fit_end_max_ms": 1652223600018,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.04999999999921734,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-06-10T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2022-07-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 21,
+          "decision_utc": "2022-07-13T12:45:00+00:00",
+          "target_end_ms": 1657719960000,
+          "initial_reaction_pips": 6.450000000000067,
+          "surprise_percentage_points": 0.3,
+          "scale_pips": 10.51784198398033,
+          "remaining_mid_pips": -54.25000000000013,
+          "observed_net_pips": [
+            -55.8000000000002,
+            52.70000000000005
+          ],
+          "observed_stressed_net_pips": [
+            -57.35000000000028,
+            51.14999999999998
+          ],
+          "prior_exit_spread_allowance_pips": 0.5000000000010552,
+          "cost_fit_end_max_ms": 1657664124515,
+          "prospective_cost_pips": 1.6499999999996173,
+          "prospective_entry_half_spread_pips": 0.1999999999990898,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-08-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 22,
+          "decision_utc": "2022-08-10T12:45:00+00:00",
+          "target_end_ms": 1660139160000,
+          "initial_reaction_pips": -2.3999999999979593,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 11.275748312197173,
+          "remaining_mid_pips": 90.89999999999931,
+          "observed_net_pips": [
+            89.30000000000001,
+            -92.49999999999861
+          ],
+          "observed_stressed_net_pips": [
+            87.70000000000071,
+            -94.0999999999979
+          ],
+          "prior_exit_spread_allowance_pips": 0.5999999999994898,
+          "cost_fit_end_max_ms": 1660083305245,
+          "prospective_cost_pips": 1.6499999999996173,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-09-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 23,
+          "decision_utc": "2022-09-13T12:45:00+00:00",
+          "target_end_ms": 1663076760000,
+          "initial_reaction_pips": -1.2000000000012,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 9.178235124465473,
+          "remaining_mid_pips": -128.85000000000034,
+          "observed_net_pips": [
+            -130.50000000000105,
+            127.1999999999996
+          ],
+          "observed_stressed_net_pips": [
+            -132.15000000000177,
+            125.54999999999887
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000006,
+          "cost_fit_end_max_ms": 1663023600081,
+          "prospective_cost_pips": 1.7500000000008276,
+          "prospective_entry_half_spread_pips": 0.2500000000005276,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-10-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 24,
+          "decision_utc": "2022-10-13T12:45:00+00:00",
+          "target_end_ms": 1665668760000,
+          "initial_reaction_pips": 7.999999999999119,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 18.77931042397506,
+          "remaining_mid_pips": -97.14999999999974,
+          "observed_net_pips": [
+            -98.79999999999991,
+            95.49999999999956
+          ],
+          "observed_stressed_net_pips": [
+            -100.45000000000009,
+            93.84999999999938
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000006,
+          "cost_fit_end_max_ms": 1665615600117,
+          "prospective_cost_pips": 1.7500000000002724,
+          "prospective_entry_half_spread_pips": 0.24999999999997247,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-11-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 25,
+          "decision_utc": "2022-11-10T13:45:00+00:00",
+          "target_end_ms": 1668091560000,
+          "initial_reaction_pips": 161.3500000000001,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 110.54013976832388,
+          "remaining_mid_pips": 27.19999999999945,
+          "observed_net_pips": [
+            25.600000000000158,
+            -28.799999999998736
+          ],
+          "observed_stressed_net_pips": [
+            24.000000000000867,
+            -30.399999999998023
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000006,
+          "cost_fit_end_max_ms": 1668030300186,
+          "prospective_cost_pips": 1.7000000000005,
+          "prospective_entry_half_spread_pips": 0.20000000000020002,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2022-12-13T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 26,
+          "decision_utc": "2022-12-13T13:45:00+00:00",
+          "target_end_ms": 1670942760000,
+          "initial_reaction_pips": 86.80000000000021,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 79.89519697704034,
+          "remaining_mid_pips": 5.0000000000005596,
+          "observed_net_pips": [
+            3.3000000000006144,
+            -6.700000000000505
+          ],
+          "observed_stressed_net_pips": [
+            1.6000000000006693,
+            -8.40000000000045
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000017103,
+          "cost_fit_end_max_ms": 1670881500038,
+          "prospective_cost_pips": 1.8000000000006,
+          "prospective_entry_half_spread_pips": 0.2999999999997449,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2023-01-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 27,
+          "decision_utc": "2023-01-12T13:45:00+00:00",
+          "target_end_ms": 1673534760000,
+          "initial_reaction_pips": -8.60000000000083,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 76.7502117260914,
+          "remaining_mid_pips": 15.350000000000641,
+          "observed_net_pips": [
+            13.500000000000824,
+            -17.200000000000458
+          ],
+          "observed_stressed_net_pips": [
+            11.650000000001008,
+            -19.050000000000274
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000017103,
+          "cost_fit_end_max_ms": 1673473505897,
+          "prospective_cost_pips": 1.8000000000006,
+          "prospective_entry_half_spread_pips": 0.2999999999997449,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2023-02-14T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 28,
+          "decision_utc": "2023-02-14T13:45:00+00:00",
+          "target_end_ms": 1676385960000,
+          "initial_reaction_pips": 4.500000000000615,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 61.85420357582606,
+          "remaining_mid_pips": -29.15000000000112,
+          "observed_net_pips": [
+            -30.800000000000736,
+            27.500000000001503
+          ],
+          "observed_stressed_net_pips": [
+            -32.45000000000036,
+            25.850000000001884
+          ],
+          "prior_exit_spread_allowance_pips": 0.5999999999997119,
+          "cost_fit_end_max_ms": 1676323800578,
+          "prospective_cost_pips": 1.7999999999996008,
+          "prospective_entry_half_spread_pips": 0.2999999999997449,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2023-03-14T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2023-04-12T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-05-10T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-06-13T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-07-12T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-08-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 29,
+          "decision_utc": "2023-08-10T12:45:00+00:00",
+          "target_end_ms": 1691675160000,
+          "initial_reaction_pips": -2.6500000000018176,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 5.88727441181539,
+          "remaining_mid_pips": -4.499999999999504,
+          "observed_net_pips": [
+            -5.899999999999705,
+            3.099999999999304
+          ],
+          "observed_stressed_net_pips": [
+            -7.299999999999905,
+            1.6999999999991042
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1691622000168,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.0999999999995449,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2023-09-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 30,
+          "decision_utc": "2023-09-13T12:45:00+00:00",
+          "target_end_ms": 1694612760000,
+          "initial_reaction_pips": 0.8000000000008001,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 7.396620850091454,
+          "remaining_mid_pips": 6.150000000000322,
+          "observed_net_pips": [
+            4.799999999999339,
+            -7.500000000001305
+          ],
+          "observed_stressed_net_pips": [
+            3.449999999998356,
+            -8.850000000002288
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1694562322446,
+          "prospective_cost_pips": 1.500000000000855,
+          "prospective_entry_half_spread_pips": 0.10000000000065512,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2023-10-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 31,
+          "decision_utc": "2023-10-12T12:45:00+00:00",
+          "target_end_ms": 1697118360000,
+          "initial_reaction_pips": -0.8499999999989072,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 7.046275611982605,
+          "remaining_mid_pips": -35.15000000000046,
+          "observed_net_pips": [
+            -36.60000000000099,
+            33.699999999999925
+          ],
+          "observed_stressed_net_pips": [
+            -38.05000000000152,
+            32.249999999999396
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1697057102541,
+          "prospective_cost_pips": 1.5500000000011827,
+          "prospective_entry_half_spread_pips": 0.15000000000098268,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2023-11-14T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 32,
+          "decision_utc": "2023-11-14T13:45:00+00:00",
+          "target_end_ms": 1699973160000,
+          "initial_reaction_pips": 71.4999999999999,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 55.57382477389814,
+          "remaining_mid_pips": 32.849999999999824,
+          "observed_net_pips": [
+            31.400000000000407,
+            -34.299999999999244
+          ],
+          "observed_stressed_net_pips": [
+            29.95000000000099,
+            -35.749999999998664
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1699909200085,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.0999999999995449,
+          "prospective_fee_slippage_pips": 1.2
+        },
+        {
+          "release_utc": "2023-12-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 33,
+          "decision_utc": "2023-12-12T13:45:00+00:00",
+          "target_end_ms": 1702392360000,
+          "initial_reaction_pips": -24.300000000001543,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 18.816149978144374,
+          "remaining_mid_pips": -15.099999999999003,
+          "observed_net_pips": [
+            -16.499999999998092,
+            13.699999999999914
+          ],
+          "observed_stressed_net_pips": [
+            -17.89999999999718,
+            12.300000000000825
+          ],
+          "prior_exit_spread_allowance_pips": 0.3999999999981796,
+          "cost_fit_end_max_ms": 1702336500047,
+          "prospective_cost_pips": 1.4999999999986346,
+          "prospective_entry_half_spread_pips": 0.0999999999995449,
+          "prospective_fee_slippage_pips": 1.2
+        }
+      ],
+      "forecasts": [
+        {
+          "release_utc": "2020-11-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 6,
+          "decision_utc": "2020-11-12T13:45:00+00:00",
+          "target_end_ms": 1605192360000,
+          "initial_reaction_pips": -2.20000000000109,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 14.46288352991787,
+          "remaining_mid_pips": -5.249999999998867,
+          "observed_net_pips": [
+            -6.699999999998284,
+            3.799999999999449
+          ],
+          "observed_stressed_net_pips": [
+            -8.149999999997702,
+            2.3500000000000316
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1605130218077,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.0999999999995449,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 1.7681695608725445,
+            "forecast_error_squared": 0.23547127517700098,
+            "net_pips": -6.699999999998284,
+            "stressed_net_pips": -8.149999999997702,
+            "fit_mean": [
+              -0.1363504198190811
+            ],
+            "fit_sd": [
+              0.26824502675536777
+            ],
+            "weights": [
+              0.11195650613920878,
+              -0.17526386154915613
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 11.716937909778062,
+            "forecast_error_squared": 1.3762494659221585,
+            "net_pips": -6.699999999998284,
+            "stressed_net_pips": -8.149999999997702,
+            "fit_mean": [
+              -0.1363504198190811,
+              0.016666666666666666
+            ],
+            "fit_sd": [
+              0.26824502675536777,
+              0.06871842709362767
+            ],
+            "weights": [
+              0.11195650613920878,
+              -0.1846458856802911,
+              -0.4048485921069594
+            ]
+          }
+        },
+        {
+          "release_utc": "2020-12-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 7,
+          "decision_utc": "2020-12-10T13:45:00+00:00",
+          "target_end_ms": 1607611560000,
+          "initial_reaction_pips": 21.34999999999998,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 28.927538782275008,
+          "remaining_mid_pips": -0.7000000000001451,
+          "observed_net_pips": [
+            -2.19999999999989,
+            -0.7999999999995999
+          ],
+          "observed_stressed_net_pips": [
+            -3.699999999999635,
+            -2.299999999999345
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1607548501406,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -15.096723898624546,
+            "forecast_error_squared": 0.24768766705789824,
+            "net_pips": -0.7999999999995999,
+            "stressed_net_pips": -2.299999999999345,
+            "fit_mean": [
+              -0.13860229005772845
+            ],
+            "fit_sd": [
+              0.24840788603077207
+            ],
+            "weights": [
+              0.04410584063101675,
+              -0.1603775554438213
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -25.77962698351559,
+            "forecast_error_squared": 0.7516560832839978,
+            "net_pips": -0.7999999999995999,
+            "stressed_net_pips": -2.299999999999345,
+            "fit_mean": [
+              -0.13860229005772845,
+              0.0
+            ],
+            "fit_sd": [
+              0.24840788603077207,
+              0.07559289460184546
+            ],
+            "weights": [
+              0.04410584063101675,
+              -0.16401605376937986,
+              -0.2694570261073212
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-01-13T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 8,
+          "decision_utc": "2021-01-13T13:45:00+00:00",
+          "target_end_ms": 1610549160000,
+          "initial_reaction_pips": -2.849999999998687,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 15.107283011845228,
+          "remaining_mid_pips": 1.2499999999993072,
+          "observed_net_pips": [
+            -0.2000000000001101,
+            -2.6999999999987248
+          ],
+          "observed_stressed_net_pips": [
+            -1.6499999999995274,
+            -4.149999999998142
+          ],
+          "prior_exit_spread_allowance_pips": 0.4999999999988347,
+          "cost_fit_end_max_ms": 1610487000037,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.05000000000032756,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": 1.2034866896056318,
+            "forecast_error_squared": 9.479420075268441e-06,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.029020624158728272
+            ],
+            "fit_sd": [
+              0.3715510175203308
+            ],
+            "weights": [
+              0.035567811219621534,
+              -0.10263411141259182
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -2.756464915041622,
+            "forecast_error_squared": 0.07033151257702673,
+            "net_pips": -2.6999999999987248,
+            "stressed_net_pips": -4.149999999998142,
+            "fit_mean": [
+              -0.029020624158728248,
+              0.0125
+            ],
+            "fit_sd": [
+              0.3715510175203308,
+              0.07806247497997998
+            ],
+            "weights": [
+              0.03556781121962154,
+              -0.06786965215189307,
+              -0.2205252511874132
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-02-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 9,
+          "decision_utc": "2021-02-10T13:45:00+00:00",
+          "target_end_ms": 1612968360000,
+          "initial_reaction_pips": 9.149999999999991,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 14.85858337796709,
+          "remaining_mid_pips": -2.0999999999993246,
+          "observed_net_pips": [
+            -3.499999999999525,
+            0.6999999999991247
+          ],
+          "observed_stressed_net_pips": [
+            -4.899999999999725,
+            -0.7000000000010753
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1612905306767,
+          "prospective_cost_pips": 1.4500000000005275,
+          "prospective_entry_half_spread_pips": 0.05000000000032756,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -2.087642508465647,
+            "forecast_error_squared": 6.916809774769208e-07,
+            "net_pips": 0.6999999999991247,
+            "stressed_net_pips": -0.7000000000010753,
+            "fit_mean": [
+              -0.04675730281719409
+            ],
+            "fit_sd": [
+              0.3538756423741052
+            ],
+            "weights": [
+              0.04080933765744638,
+              -0.09683793872266941
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 3.0172656502459887,
+            "forecast_error_squared": 0.11860994773099887,
+            "net_pips": -3.499999999999525,
+            "stressed_net_pips": -4.899999999999725,
+            "fit_mean": [
+              -0.04675730281719407,
+              0.022222222222222223
+            ],
+            "fit_sd": [
+              0.3538756423741051,
+              0.07856742013183862
+            ],
+            "weights": [
+              0.04080933765744637,
+              -0.07344907878956913,
+              -0.1927028014679265
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-03-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 10,
+          "decision_utc": "2021-03-10T13:45:00+00:00",
+          "target_end_ms": 1615387560000,
+          "initial_reaction_pips": 13.650000000000606,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 21.190504949151368,
+          "remaining_mid_pips": 19.349999999999092,
+          "observed_net_pips": [
+            17.99999999999922,
+            -20.699999999998962
+          ],
+          "observed_stressed_net_pips": [
+            16.649999999999345,
+            -22.049999999998832
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1615331700531,
+          "prospective_cost_pips": 1.4500000000005275,
+          "prospective_entry_half_spread_pips": 0.05000000000032756,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -2.675501395293368,
+            "forecast_error_squared": 1.0803612431345282,
+            "net_pips": -20.699999999998962,
+            "stressed_net_pips": -22.049999999998832,
+            "fit_mean": [
+              0.01949899518922498
+            ],
+            "fit_sd": [
+              0.390146442337689
+            ],
+            "weights": [
+              0.02259515884013586,
+              -0.09297110860640721
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -2.3663951243430463,
+            "forecast_error_squared": 1.0502504071409227,
+            "net_pips": -20.699999999998962,
+            "stressed_net_pips": -22.049999999998832,
+            "fit_mean": [
+              0.019498995189225,
+              0.01
+            ],
+            "fit_sd": [
+              0.390146442337689,
+              0.08306623862918075
+            ],
+            "weights": [
+              0.022595158840135864,
+              -0.09599355413024392,
+              -0.1613662069688665
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-05-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 11,
+          "decision_utc": "2021-05-12T12:45:00+00:00",
+          "target_end_ms": 1620827160000,
+          "initial_reaction_pips": -3.649999999999487,
+          "surprise_percentage_points": 0.6,
+          "scale_pips": 8.998194263295,
+          "remaining_mid_pips": -9.299999999999864,
+          "observed_net_pips": [
+            -10.700000000000063,
+            7.899999999999664
+          ],
+          "observed_stressed_net_pips": [
+            -12.100000000000263,
+            6.4999999999994635
+          ],
+          "prior_exit_spread_allowance_pips": 0.3999999999981796,
+          "cost_fit_end_max_ms": 1620765900103,
+          "prospective_cost_pips": 1.5499999999989622,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": 1.1856404706993697,
+            "forecast_error_squared": 1.3579356665424078,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.07628603464050424
+            ],
+            "fit_sd": [
+              0.4130669028078627
+            ],
+            "weights": [
+              0.10355421968560571,
+              -0.024179458991801527
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -9.332212468449617,
+            "forecast_error_squared": 1.281555097571746e-05,
+            "net_pips": 7.899999999999664,
+            "stressed_net_pips": 6.4999999999994635,
+            "fit_mean": [
+              0.07628603464050425,
+              0.009090909090909092
+            ],
+            "fit_sd": [
+              0.4130669028078627,
+              0.07925270806437588
+            ],
+            "weights": [
+              0.10355421968560571,
+              -0.028073272202735457,
+              -0.15738009033570594
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-06-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 12,
+          "decision_utc": "2021-06-10T12:45:00+00:00",
+          "target_end_ms": 1623332760000,
+          "initial_reaction_pips": -1.500000000000945,
+          "surprise_percentage_points": 0.5,
+          "scale_pips": 7.0343798589525965,
+          "remaining_mid_pips": 8.20000000000043,
+          "observed_net_pips": [
+            6.400000000000939,
+            -9.999999999999918
+          ],
+          "observed_stressed_net_pips": [
+            4.600000000001449,
+            -11.799999999999407
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1623270605012,
+          "prospective_cost_pips": 1.900000000000145,
+          "prospective_entry_half_spread_pips": 0.49999999999994493,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": -0.056727323728364865,
+            "forecast_error_squared": 1.377730431937703,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.03612578662866907
+            ],
+            "fit_sd": [
+              0.41730909176504505
+            ],
+            "weights": [
+              0.008796309689782613,
+              0.0282160959282283
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -3.481536804372453,
+            "forecast_error_squared": 2.757708323383288,
+            "net_pips": -9.999999999999918,
+            "stressed_net_pips": -11.799999999999407,
+            "fit_mean": [
+              0.036125786628669075,
+              0.05833333333333333
+            ],
+            "fit_sd": [
+              0.41730909176504505,
+              0.18008485654145256
+            ],
+            "weights": [
+              0.008796309689782613,
+              -0.003677989007075113,
+              -0.2062857862567368
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-08-11T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 13,
+          "decision_utc": "2021-08-11T12:45:00+00:00",
+          "target_end_ms": 1628689560000,
+          "initial_reaction_pips": 2.300000000001745,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 5.6289430624208805,
+          "remaining_mid_pips": 29.200000000000337,
+          "observed_net_pips": [
+            27.700000000000593,
+            -30.70000000000008
+          ],
+          "observed_stressed_net_pips": [
+            26.20000000000085,
+            -32.199999999999825
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1628633701125,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": 0.5588158774430871,
+            "forecast_error_squared": 25.88977206699835,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.016943925092103202
+            ],
+            "fit_sd": [
+              0.4064065576687811
+            ],
+            "weights": [
+              0.09778915712091855,
+              0.0015422637195064912
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": 0.4689465926834545,
+            "forecast_error_squared": 26.052498970955217,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.01694392509210321,
+              0.0923076923076923
+            ],
+            "fit_sd": [
+              0.4064065576687811,
+              0.20925339244208374
+            ],
+            "weights": [
+              0.09778915712091855,
+              -0.012018742509917024,
+              -0.07879813105817166
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-10-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 14,
+          "decision_utc": "2021-10-13T12:45:00+00:00",
+          "target_end_ms": 1634132760000,
+          "initial_reaction_pips": 2.6999999999999247,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 5.121035051626955,
+          "remaining_mid_pips": -20.450000000000745,
+          "observed_net_pips": [
+            -21.900000000000162,
+            19.00000000000133
+          ],
+          "observed_stressed_net_pips": [
+            -23.34999999999958,
+            17.550000000001912
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1634068800034,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 3.36974255869409,
+            "forecast_error_squared": 21.635086198767333,
+            "net_pips": -21.900000000000162,
+            "stressed_net_pips": -23.34999999999958,
+            "fit_mean": [
+              0.04491953495040546
+            ],
+            "fit_sd": [
+              0.40440443824876987
+            ],
+            "weights": [
+              0.4613381279711158,
+              0.16490989334071277
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 3.320466324382627,
+            "forecast_error_squared": 21.545665177457334,
+            "net_pips": -21.900000000000162,
+            "stressed_net_pips": -23.34999999999958,
+            "fit_mean": [
+              0.04491953495040547,
+              0.09285714285714286
+            ],
+            "fit_sd": [
+              0.40440443824876987,
+              0.20165134590704434
+            ],
+            "weights": [
+              0.4613381279711158,
+              0.1580699665301566,
+              -0.04134744026093488
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-11-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 15,
+          "decision_utc": "2021-11-10T13:45:00+00:00",
+          "target_end_ms": 1636555560000,
+          "initial_reaction_pips": -7.850000000000357,
+          "surprise_percentage_points": 0.4,
+          "scale_pips": 25.357641846198444,
+          "remaining_mid_pips": 12.099999999999334,
+          "observed_net_pips": [
+            10.59999999999959,
+            -13.599999999999078
+          ],
+          "observed_stressed_net_pips": [
+            9.099999999999845,
+            -15.099999999998822
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1636489810091,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 4.437660117804052,
+            "forecast_error_squared": 0.09130721523813566,
+            "net_pips": 10.59999999999959,
+            "stressed_net_pips": 9.099999999999845,
+            "fit_mean": [
+              0.0770740435880217
+            ],
+            "fit_sd": [
+              0.40879684480654666
+            ],
+            "weights": [
+              0.16436003019710893,
+              -0.011252582962088063
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 1.7670236077615593,
+            "forecast_error_squared": 0.16604780815621967,
+            "net_pips": 10.59999999999959,
+            "stressed_net_pips": 9.099999999999845,
+            "fit_mean": [
+              0.0770740435880217,
+              0.09333333333333334
+            ],
+            "fit_sd": [
+              0.40879684480654666,
+              0.19482185594936607
+            ],
+            "weights": [
+              0.16436003019710893,
+              -0.02283063326253997,
+              -0.07386467952563261
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-12-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 16,
+          "decision_utc": "2021-12-10T13:45:00+00:00",
+          "target_end_ms": 1639147560000,
+          "initial_reaction_pips": 11.700000000001154,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 27.212818670619466,
+          "remaining_mid_pips": -1.2999999999996348,
+          "observed_net_pips": [
+            -2.79999999999938,
+            -0.2000000000001101
+          ],
+          "observed_stressed_net_pips": [
+            -4.299999999999125,
+            -1.699999999999855
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1639084502687,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 4.517497305003635,
+            "forecast_error_squared": 0.045700960307505846,
+            "net_pips": -2.79999999999938,
+            "stressed_net_pips": -4.299999999999125,
+            "fit_mean": [
+              0.052908705057110664
+            ],
+            "fit_sd": [
+              0.4067304209771554
+            ],
+            "weights": [
+              0.18391088509457415,
+              -0.01931480025521601
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 5.091446404446034,
+            "forecast_error_squared": 0.055163428105802374,
+            "net_pips": -2.79999999999938,
+            "stressed_net_pips": -4.299999999999125,
+            "fit_mean": [
+              0.052908705057110664,
+              0.11250000000000002
+            ],
+            "fit_sd": [
+              0.4067304209771554,
+              0.20271593425283566
+            ],
+            "weights": [
+              0.18391088509457415,
+              -0.029416588741076048,
+              -0.05487818446955786
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-01-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 17,
+          "decision_utc": "2022-01-12T13:45:00+00:00",
+          "target_end_ms": 1641998760000,
+          "initial_reaction_pips": 35.50000000000164,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 23.72330078214099,
+          "remaining_mid_pips": 10.099999999999554,
+          "observed_net_pips": [
+            8.59999999999981,
+            -11.599999999999298
+          ],
+          "observed_stressed_net_pips": [
+            7.1000000000000645,
+            -13.099999999999042
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1641934800091,
+          "prospective_cost_pips": 1.5500000000000724,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 2.017006744501389,
+            "forecast_error_squared": 0.11608983727367302,
+            "net_pips": 8.59999999999981,
+            "stressed_net_pips": 7.1000000000000645,
+            "fit_mean": [
+              0.07508727751888912
+            ],
+            "fit_sd": [
+              0.4044362811999515
+            ],
+            "weights": [
+              0.17028250337719933,
+              -0.024260604083782236
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 2.448722604714985,
+            "forecast_error_squared": 0.10402019523911864,
+            "net_pips": 8.59999999999981,
+            "stressed_net_pips": 7.1000000000000645,
+            "fit_mean": [
+              0.07508727751888912,
+              0.10588235294117648
+            ],
+            "fit_sd": [
+              0.40443628119995145,
+              0.1984367975698
+            ],
+            "weights": [
+              0.17028250337719933,
+              -0.033981519944917056,
+              -0.050467117382982526
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-02-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 18,
+          "decision_utc": "2022-02-10T13:45:00+00:00",
+          "target_end_ms": 1644504360000,
+          "initial_reaction_pips": -38.000000000000256,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 36.41133065407029,
+          "remaining_mid_pips": 1.7500000000003624,
+          "observed_net_pips": [
+            0.39999999999937974,
+            -3.1000000000013452
+          ],
+          "observed_stressed_net_pips": [
+            -0.9500000000016029,
+            -4.450000000002328
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1644440400082,
+          "prospective_cost_pips": 1.500000000000855,
+          "prospective_entry_half_spread_pips": 0.10000000000065512,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 6.673639487066945,
+            "forecast_error_squared": 0.018285186360232294,
+            "net_pips": 0.39999999999937974,
+            "stressed_net_pips": -0.9500000000016029,
+            "fit_mean": [
+              0.15405015559615465
+            ],
+            "fit_sd": [
+              0.5103713052128153
+            ],
+            "weights": [
+              0.1844746847034837,
+              0.0005070953616395572
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 6.644530964242585,
+            "forecast_error_squared": 0.01806962166559827,
+            "net_pips": 0.39999999999937974,
+            "stressed_net_pips": -0.9500000000016029,
+            "fit_mean": [
+              0.15405015559615465,
+              0.09444444444444446
+            ],
+            "fit_sd": [
+              0.5103713052128153,
+              0.19852853761339598
+            ],
+            "weights": [
+              0.1844746847034837,
+              -0.010651670238535966,
+              -0.050754347502787824
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-03-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 19,
+          "decision_utc": "2022-03-10T13:45:00+00:00",
+          "target_end_ms": 1646923560000,
+          "initial_reaction_pips": -19.700000000000273,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 63.74570573772026,
+          "remaining_mid_pips": -55.749999999999964,
+          "observed_net_pips": [
+            -57.50000000000024,
+            53.99999999999969
+          ],
+          "observed_stressed_net_pips": [
+            -59.25000000000052,
+            52.24999999999941
+          ],
+          "prior_exit_spread_allowance_pips": 0.4999999999988347,
+          "cost_fit_end_max_ms": 1646862301271,
+          "prospective_cost_pips": 1.8499999999998173,
+          "prospective_entry_half_spread_pips": 0.40000000000040004,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 10.955811333001256,
+            "forecast_error_squared": 1.0950286305314318,
+            "net_pips": -57.50000000000024,
+            "stressed_net_pips": -59.25000000000052,
+            "fit_mean": [
+              0.09101429579306726
+            ],
+            "fit_sd": [
+              0.5641744483730906
+            ],
+            "weights": [
+              0.1772950677331615,
+              0.007654273383249417
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 13.063859150933443,
+            "forecast_error_squared": 1.1653327750099303,
+            "net_pips": -57.50000000000024,
+            "stressed_net_pips": -59.25000000000052,
+            "fit_mean": [
+              0.09101429579306726,
+              0.1
+            ],
+            "fit_sd": [
+              0.5641744483730906,
+              0.19466570535691508
+            ],
+            "weights": [
+              0.1772950677331615,
+              -0.0032418006158552444,
+              -0.049334645462789914
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-05-11T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 20,
+          "decision_utc": "2022-05-11T12:45:00+00:00",
+          "target_end_ms": 1652276760000,
+          "initial_reaction_pips": -9.099999999997443,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 14.396701010997015,
+          "remaining_mid_pips": -16.69999999999949,
+          "observed_net_pips": [
+            -18.199999999998127,
+            15.200000000000859
+          ],
+          "observed_stressed_net_pips": [
+            -19.699999999996763,
+            13.700000000002225
+          ],
+          "prior_exit_spread_allowance_pips": 0.5000000000010552,
+          "cost_fit_end_max_ms": 1652223600018,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.04999999999921734,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": 1.3349777256380797,
+            "forecast_error_squared": 1.5692973804751245,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.0710115597480094
+            ],
+            "fit_sd": [
+              0.5567586975734676
+            ],
+            "weights": [
+              0.12470187856027051,
+              0.02531887013077444
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": 1.2107129461866737,
+            "forecast_error_squared": 1.5477463066152755,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.0710115597480094,
+              0.095
+            ],
+            "fit_sd": [
+              0.5567586975734676,
+              0.1909842925478428
+            ],
+            "weights": [
+              0.12470187856027051,
+              0.019078674199535236,
+              -0.03003343693962903
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-07-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 21,
+          "decision_utc": "2022-07-13T12:45:00+00:00",
+          "target_end_ms": 1657719960000,
+          "initial_reaction_pips": 6.450000000000067,
+          "surprise_percentage_points": 0.3,
+          "scale_pips": 10.51784198398033,
+          "remaining_mid_pips": -54.25000000000013,
+          "observed_net_pips": [
+            -55.8000000000002,
+            52.70000000000005
+          ],
+          "observed_stressed_net_pips": [
+            -57.35000000000028,
+            51.14999999999998
+          ],
+          "prior_exit_spread_allowance_pips": 0.5000000000010552,
+          "cost_fit_end_max_ms": 1657664124515,
+          "prospective_cost_pips": 1.6499999999996173,
+          "prospective_entry_half_spread_pips": 0.1999999999990898,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": 1.314548184572798,
+            "forecast_error_squared": 27.908872451582415,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.03753056862411342
+            ],
+            "fit_sd": [
+              0.5635945515157155
+            ],
+            "weights": [
+              0.0635261714212874,
+              0.06016288160367898
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": 0.8000570408899594,
+            "forecast_error_squared": 27.39442965157803,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.03753056862411342,
+              0.1
+            ],
+            "fit_sd": [
+              0.5635945515157155,
+              0.1877181270897812
+            ],
+            "weights": [
+              0.0635261714212874,
+              0.051988109813636184,
+              -0.038074387992465784
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-08-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 22,
+          "decision_utc": "2022-08-10T12:45:00+00:00",
+          "target_end_ms": 1660139160000,
+          "initial_reaction_pips": -2.3999999999979593,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 11.275748312197173,
+          "remaining_mid_pips": 90.89999999999931,
+          "observed_net_pips": [
+            89.30000000000001,
+            -92.49999999999861
+          ],
+          "observed_stressed_net_pips": [
+            87.70000000000071,
+            -94.0999999999979
+          ],
+          "prior_exit_spread_allowance_pips": 0.5999999999994898,
+          "cost_fit_end_max_ms": 1660083305245,
+          "prospective_cost_pips": 1.6499999999996173,
+          "prospective_entry_half_spread_pips": 0.14999999999987246,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": -1.6373322029579551,
+            "forecast_error_squared": 67.35086891668246,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.06369934587840986
+            ],
+            "fit_sd": [
+              0.5635437812160918
+            ],
+            "weights": [
+              -0.1738114804922292,
+              -0.05828749620287282
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 1.9556021624231625,
+            "forecast_error_squared": 62.222356070455895,
+            "net_pips": 89.30000000000001,
+            "stressed_net_pips": 87.70000000000071,
+            "fit_mean": [
+              0.06369934587840986,
+              0.10909090909090909
+            ],
+            "fit_sd": [
+              0.5635437812160918,
+              0.18807418968706546
+            ],
+            "weights": [
+              -0.1738114804922292,
+              -0.09158295696806182,
+              -0.18394434580657784
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-09-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 23,
+          "decision_utc": "2022-09-13T12:45:00+00:00",
+          "target_end_ms": 1663076760000,
+          "initial_reaction_pips": -1.2000000000012,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 9.178235124465473,
+          "remaining_mid_pips": -128.85000000000034,
+          "observed_net_pips": [
+            -130.50000000000105,
+            127.1999999999996
+          ],
+          "observed_stressed_net_pips": [
+            -132.15000000000177,
+            125.54999999999887
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000006,
+          "cost_fit_end_max_ms": 1663023600081,
+          "prospective_cost_pips": 1.7500000000008276,
+          "prospective_entry_half_spread_pips": 0.2500000000005276,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 2.1207580192793025,
+            "forecast_error_squared": 203.6246374186901,
+            "net_pips": -130.50000000000105,
+            "stressed_net_pips": -132.15000000000177,
+            "fit_mean": [
+              0.05167562718803515
+            ],
+            "fit_sd": [
+              0.554034505991819
+            ],
+            "weights": [
+              0.18424768035589767,
+              -0.1421872273600937
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": 0.06964166453856699,
+            "forecast_error_squared": 197.296699987164,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.05167562718803515,
+              0.09565217391304347
+            ],
+            "fit_sd": [
+              0.554034505991819,
+              0.19444069369563388
+            ],
+            "weights": [
+              0.1842476803558977,
+              -0.2129288510781114,
+              -0.45982555905006783
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-10-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 24,
+          "decision_utc": "2022-10-13T12:45:00+00:00",
+          "target_end_ms": 1665668760000,
+          "initial_reaction_pips": 7.999999999999119,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 18.77931042397506,
+          "remaining_mid_pips": -97.14999999999974,
+          "observed_net_pips": [
+            -98.79999999999991,
+            95.49999999999956
+          ],
+          "observed_stressed_net_pips": [
+            -100.45000000000009,
+            93.84999999999938
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000006,
+          "cost_fit_end_max_ms": 1665615600117,
+          "prospective_cost_pips": 1.7500000000002724,
+          "prospective_entry_half_spread_pips": 0.24999999999997247,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -8.244061116514235,
+            "forecast_error_squared": 22.413117268645376,
+            "net_pips": 95.49999999999956,
+            "stressed_net_pips": 93.84999999999938,
+            "fit_mean": [
+              0.04407480563468887
+            ],
+            "fit_sd": [
+              0.5435929003558386
+            ],
+            "weights": [
+              -0.40837291772743406,
+              -0.043587087667558304
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -9.463564817481537,
+            "forecast_error_squared": 21.8024624535287,
+            "net_pips": 95.49999999999956,
+            "stressed_net_pips": 93.84999999999938,
+            "fit_mean": [
+              0.04407480563468888,
+              0.09999999999999999
+            ],
+            "fit_sd": [
+              0.5435929003558386,
+              0.19148542155126763
+            ],
+            "weights": [
+              -0.40837291772743406,
+              -0.1360139300293445,
+              -0.591582969498726
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-11-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 25,
+          "decision_utc": "2022-11-10T13:45:00+00:00",
+          "target_end_ms": 1668091560000,
+          "initial_reaction_pips": 161.3500000000001,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 110.54013976832388,
+          "remaining_mid_pips": 27.19999999999945,
+          "observed_net_pips": [
+            25.600000000000158,
+            -28.799999999998736
+          ],
+          "observed_stressed_net_pips": [
+            24.000000000000867,
+            -30.399999999998023
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000006,
+          "cost_fit_end_max_ms": 1668030300186,
+          "prospective_cost_pips": 1.7000000000005,
+          "prospective_entry_half_spread_pips": 0.20000000000020002,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -97.07774651989683,
+            "forecast_error_squared": 1.2639989721080922,
+            "net_pips": -28.799999999998736,
+            "stressed_net_pips": -30.399999999998023,
+            "fit_mean": [
+              0.05935184271684336
+            ],
+            "fit_sd": [
+              0.5378427468626962
+            ],
+            "weights": [
+              -0.5989678569218226,
+              -0.1072555090285372
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -19.12768222075542,
+            "forecast_error_squared": 0.1756471579646693,
+            "net_pips": -28.799999999998736,
+            "stressed_net_pips": -30.399999999998023,
+            "fit_mean": [
+              0.05935184271684337,
+              0.1
+            ],
+            "fit_sd": [
+              0.5378427468626962,
+              0.18761663039293722
+            ],
+            "weights": [
+              -0.5989678569218226,
+              -0.19846319988740285,
+              -0.589515096704339
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-12-13T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 26,
+          "decision_utc": "2022-12-13T13:45:00+00:00",
+          "target_end_ms": 1670942760000,
+          "initial_reaction_pips": 86.80000000000021,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 79.89519697704034,
+          "remaining_mid_pips": 5.0000000000005596,
+          "observed_net_pips": [
+            3.3000000000006144,
+            -6.700000000000505
+          ],
+          "observed_stressed_net_pips": [
+            1.6000000000006693,
+            -8.40000000000045
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000017103,
+          "cost_fit_end_max_ms": 1670881500038,
+          "prospective_cost_pips": 1.8000000000006,
+          "prospective_entry_half_spread_pips": 0.2999999999997449,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -52.70549604927743,
+            "forecast_error_squared": 0.5216665784345805,
+            "net_pips": -6.700000000000505,
+            "stressed_net_pips": -8.40000000000045,
+            "fit_mean": [
+              0.11320949372140099
+            ],
+            "fit_sd": [
+              0.5921697645245613
+            ],
+            "weights": [
+              -0.566466613893848,
+              -0.05671916527913582
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": 1.5812740143877748,
+            "forecast_error_squared": 0.0018309953545872595,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.113209493721401,
+              0.08846153846153845
+            ],
+            "fit_sd": [
+              0.5921697645245612,
+              0.1928070439922197
+            ],
+            "weights": [
+              -0.5664666138938479,
+              -0.17276444888847603,
+              -0.5816342482822637
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-01-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 27,
+          "decision_utc": "2023-01-12T13:45:00+00:00",
+          "target_end_ms": 1673534760000,
+          "initial_reaction_pips": -8.60000000000083,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 76.7502117260914,
+          "remaining_mid_pips": 15.350000000000641,
+          "observed_net_pips": [
+            13.500000000000824,
+            -17.200000000000458
+          ],
+          "observed_stressed_net_pips": [
+            11.650000000001008,
+            -19.050000000000274
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000017103,
+          "cost_fit_end_max_ms": 1673473505897,
+          "prospective_cost_pips": 1.8000000000006,
+          "prospective_entry_half_spread_pips": 0.2999999999997449,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -40.531476217792786,
+            "forecast_error_squared": 0.5301229136071802,
+            "net_pips": -17.200000000000458,
+            "stressed_net_pips": -19.050000000000274,
+            "fit_mean": [
+              0.14925444786199357
+            ],
+            "fit_sd": [
+              0.6094732504439151
+            ],
+            "weights": [
+              -0.5431685176472301,
+              -0.03515539582620272
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -19.076808840061222,
+            "forecast_error_squared": 0.20120296284334446,
+            "net_pips": -17.200000000000458,
+            "stressed_net_pips": -19.050000000000274,
+            "fit_mean": [
+              0.1492544478619936,
+              0.07777777777777777
+            ],
+            "fit_sd": [
+              0.609473250443915,
+              0.19688939051854834
+            ],
+            "weights": [
+              -0.5431685176472301,
+              -0.16290411911770583,
+              -0.5689849178126369
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-02-14T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 28,
+          "decision_utc": "2023-02-14T13:45:00+00:00",
+          "target_end_ms": 1676385960000,
+          "initial_reaction_pips": 4.500000000000615,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 61.85420357582606,
+          "remaining_mid_pips": -29.15000000000112,
+          "observed_net_pips": [
+            -30.800000000000736,
+            27.500000000001503
+          ],
+          "observed_stressed_net_pips": [
+            -32.45000000000036,
+            25.850000000001884
+          ],
+          "prior_exit_spread_allowance_pips": 0.5999999999997119,
+          "cost_fit_end_max_ms": 1676323800578,
+          "prospective_cost_pips": 1.7999999999996008,
+          "prospective_entry_half_spread_pips": 0.2999999999997449,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -31.678914817840447,
+            "forecast_error_squared": 0.0016715907664288615,
+            "net_pips": 27.500000000001503,
+            "stressed_net_pips": 25.850000000001884,
+            "fit_mean": [
+              0.1399220815757593
+            ],
+            "fit_sd": [
+              0.600452172322732
+            ],
+            "weights": [
+              -0.5166268045786754,
+              -0.03997813608401806
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -53.25672084451026,
+            "forecast_error_squared": 0.1518930276330948,
+            "net_pips": 27.500000000001503,
+            "stressed_net_pips": 25.850000000001884,
+            "fit_mean": [
+              0.13992208157575933,
+              0.07499999999999998
+            ],
+            "fit_sd": [
+              0.600452172322732,
+              0.1938795649734281
+            ],
+            "weights": [
+              -0.5166268045786753,
+              -0.1638330599894684,
+              -0.5625681721042209
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-08-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 29,
+          "decision_utc": "2023-08-10T12:45:00+00:00",
+          "target_end_ms": 1691675160000,
+          "initial_reaction_pips": -2.6500000000018176,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 5.88727441181539,
+          "remaining_mid_pips": -4.499999999999504,
+          "observed_net_pips": [
+            -5.899999999999705,
+            3.099999999999304
+          ],
+          "observed_stressed_net_pips": [
+            -7.299999999999905,
+            1.6999999999991042
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1691622000168,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.0999999999995449,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -2.801536078772517,
+            "forecast_error_squared": 0.08323080472326606,
+            "net_pips": 3.099999999999304,
+            "stressed_net_pips": 1.6999999999991042,
+            "fit_mean": [
+              0.137605862378674
+            ],
+            "fit_sd": [
+              0.5901360156038268
+            ],
+            "weights": [
+              -0.5150627598206147,
+              -0.03936028006210844
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": 0.9218911215118997,
+            "forecast_error_squared": 0.848150702063197,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              0.13760586237867403,
+              0.0793103448275862
+            ],
+            "fit_sd": [
+              0.5901360156038268,
+              0.19186796887232496
+            ],
+            "weights": [
+              -0.5150627598206147,
+              -0.15987317859390507,
+              -0.5483191761552947
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-09-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 30,
+          "decision_utc": "2023-09-13T12:45:00+00:00",
+          "target_end_ms": 1694612760000,
+          "initial_reaction_pips": 0.8000000000008001,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 7.396620850091454,
+          "remaining_mid_pips": 6.150000000000322,
+          "observed_net_pips": [
+            4.799999999999339,
+            -7.500000000001305
+          ],
+          "observed_stressed_net_pips": [
+            3.449999999998356,
+            -8.850000000002288
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1694562322446,
+          "prospective_cost_pips": 1.500000000000855,
+          "prospective_entry_half_spread_pips": 0.10000000000065512,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -3.866976867105703,
+            "forecast_error_squared": 1.8340308089220112,
+            "net_pips": -7.500000000001305,
+            "stressed_net_pips": -8.850000000002288,
+            "fit_mean": [
+              0.11801488682437605
+            ],
+            "fit_sd": [
+              0.5897306303623477
+            ],
+            "weights": [
+              -0.5233726844193562,
+              -0.034071592473810426
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -4.391001390341078,
+            "forecast_error_squared": 2.0309396876469354,
+            "net_pips": -7.500000000001305,
+            "stressed_net_pips": -8.850000000002288,
+            "fit_mean": [
+              0.11801488682437608,
+              0.07333333333333332
+            ],
+            "fit_sd": [
+              0.5897306303623477,
+              0.19136933459209765
+            ],
+            "weights": [
+              -0.5233726844193561,
+              -0.13724911393279166,
+              -0.5207955871048711
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-10-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 31,
+          "decision_utc": "2023-10-12T12:45:00+00:00",
+          "target_end_ms": 1697118360000,
+          "initial_reaction_pips": -0.8499999999989072,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 7.046275611982605,
+          "remaining_mid_pips": -35.15000000000046,
+          "observed_net_pips": [
+            -36.60000000000099,
+            33.699999999999925
+          ],
+          "observed_stressed_net_pips": [
+            -38.05000000000152,
+            32.249999999999396
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1697057102541,
+          "prospective_cost_pips": 1.5500000000011827,
+          "prospective_entry_half_spread_pips": 0.15000000000098268,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -3.2818136465849634,
+            "forecast_error_squared": 20.45480969699077,
+            "net_pips": 33.699999999999925,
+            "stressed_net_pips": 32.249999999999396,
+            "fit_mean": [
+              0.11769690651878625
+            ],
+            "fit_sd": [
+              0.5801434896282313
+            ],
+            "weights": [
+              -0.47966837973209525,
+              -0.03387671395080606
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -3.481490663842485,
+            "forecast_error_squared": 20.199284664126967,
+            "net_pips": 33.699999999999925,
+            "stressed_net_pips": 32.249999999999396,
+            "fit_mean": [
+              0.11769690651878628,
+              0.07419354838709677
+            ],
+            "fit_sd": [
+              0.5801434896282313,
+              0.1883163808945345
+            ],
+            "weights": [
+              -0.47966837973209525,
+              -0.13472812194611541,
+              -0.5091195267964677
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-11-14T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 32,
+          "decision_utc": "2023-11-14T13:45:00+00:00",
+          "target_end_ms": 1699973160000,
+          "initial_reaction_pips": 71.4999999999999,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 55.57382477389814,
+          "remaining_mid_pips": 32.849999999999824,
+          "observed_net_pips": [
+            31.400000000000407,
+            -34.299999999999244
+          ],
+          "observed_stressed_net_pips": [
+            29.95000000000099,
+            -35.749999999998664
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000040004,
+          "cost_fit_end_max_ms": 1699909200085,
+          "prospective_cost_pips": 1.4999999999997449,
+          "prospective_entry_half_spread_pips": 0.0999999999995449,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -35.040546783426244,
+            "forecast_error_squared": 1.4923752505472518,
+            "net_pips": -34.299999999999244,
+            "stressed_net_pips": -35.749999999998664,
+            "fit_mean": [
+              0.11024915621740615
+            ],
+            "fit_sd": [
+              0.5725105282321771
+            ],
+            "weights": [
+              -0.6205678338530604,
+              -0.004844865399249333
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -19.989747705973407,
+            "forecast_error_squared": 0.9040259475241504,
+            "net_pips": -34.299999999999244,
+            "stressed_net_pips": -35.749999999998664,
+            "fit_mean": [
+              0.11024915621740616,
+              0.075
+            ],
+            "fit_sd": [
+              0.572510528232177,
+              0.18540496217739158
+            ],
+            "weights": [
+              -0.6205678338530604,
+              -0.10503746091446518,
+              -0.5050318499767602
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-12-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 33,
+          "decision_utc": "2023-12-12T13:45:00+00:00",
+          "target_end_ms": 1702392360000,
+          "initial_reaction_pips": -24.300000000001543,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 18.816149978144374,
+          "remaining_mid_pips": -15.099999999999003,
+          "observed_net_pips": [
+            -16.499999999998092,
+            13.699999999999914
+          ],
+          "observed_stressed_net_pips": [
+            -17.89999999999718,
+            12.300000000000825
+          ],
+          "prior_exit_spread_allowance_pips": 0.3999999999981796,
+          "cost_fit_end_max_ms": 1702336500047,
+          "prospective_cost_pips": 1.4999999999986346,
+          "prospective_entry_half_spread_pips": 0.0999999999995449,
+          "prospective_fee_slippage_pips": 1.2,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -12.362737426464273,
+            "forecast_error_squared": 0.021162715162438648,
+            "net_pips": 13.699999999999914,
+            "stressed_net_pips": 12.300000000000825,
+            "fit_mean": [
+              0.14589545192044978
+            ],
+            "fit_sd": [
+              0.5987461906141697
+            ],
+            "weights": [
+              -0.5838504565446815,
+              0.03048325363974344
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -3.982102130750952,
+            "forecast_error_squared": 0.3491273149253208,
+            "net_pips": 13.699999999999914,
+            "stressed_net_pips": 12.300000000000825,
+            "fit_mean": [
+              0.14589545192044978,
+              0.06969696969696969
+            ],
+            "fit_sd": [
+              0.5987461906141697,
+              0.18502227299968182
+            ],
+            "weights": [
+              -0.5838504565446815,
+              -0.07605664786945153,
+              -0.5034260955977857
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "reaction": {
+          "forecasts": 28,
+          "resolved_forecasts": 28,
+          "mse": 14.366440332777312,
+          "zero_movement_mse": 13.98998105046611,
+          "selected": 21,
+          "actions": {
+            "LONG": 8,
+            "SHORT": 13,
+            "WAIT": 7
+          },
+          "resolved_signals": 21,
+          "unresolved_signals": 0,
+          "net_per_resolved_signal_pips": -6.742857142857134,
+          "stress_per_resolved_signal_pips": -8.261904761904702,
+          "net_per_resolved_forecast_pips": -5.057142857142851,
+          "stress_per_resolved_forecast_pips": -6.196428571428527,
+          "total_observed_net_pips": -141.59999999999982,
+          "total_observed_stressed_pips": -173.49999999999875
+        },
+        "reaction_plus_surprise": {
+          "forecasts": 28,
+          "resolved_forecasts": 28,
+          "mse": 13.941336195057241,
+          "zero_movement_mse": 13.98998105046611,
+          "selected": 22,
+          "actions": {
+            "LONG": 9,
+            "SHORT": 13,
+            "WAIT": 6
+          },
+          "resolved_signals": 22,
+          "unresolved_signals": 0,
+          "net_per_resolved_signal_pips": 3.309090909091128,
+          "stress_per_resolved_signal_pips": 1.7909090909094703,
+          "net_per_resolved_forecast_pips": 2.600000000000172,
+          "stress_per_resolved_forecast_pips": 1.4071428571431552,
+          "total_observed_net_pips": 72.80000000000481,
+          "total_observed_stressed_pips": 39.40000000000835
+        }
+      },
+      "surprise_minus_reaction": {
+        "forecast_error_squared": {
+          "n": 28,
+          "mean": -0.42510413772007083,
+          "by_quarter": {
+            "2020-Q4": {
+              "events": 2,
+              "mean": 0.8223733034856285
+            },
+            "2021-Q1": {
+              "events": 3,
+              "mean": 0.05294015107112244
+            },
+            "2021-Q2": {
+              "events": 2,
+              "mean": 0.011027520227076537
+            },
+            "2021-Q3": {
+              "events": 1,
+              "mean": 0.16272690395686595
+            },
+            "2021-Q4": {
+              "events": 3,
+              "mean": -0.0017393201978727717
+            },
+            "2022-Q1": {
+              "events": 3,
+              "mean": 0.019339645916436672
+            },
+            "2022-Q2": {
+              "events": 1,
+              "mean": -0.021551073859849
+            },
+            "2022-Q3": {
+              "events": 3,
+              "mean": -3.9902976925856812
+            },
+            "2022-Q4": {
+              "events": 3,
+              "mean": -0.7396140707800304
+            },
+            "2023-Q1": {
+              "events": 2,
+              "mean": -0.0893492569485849
+            },
+            "2023-Q3": {
+              "events": 2,
+              "mean": 0.4809143880324276
+            },
+            "2023-Q4": {
+              "events": 3,
+              "mean": -0.1719699120413401
+            }
+          },
+          "leave_one_date_out_mean_range": [
+            -0.49195902768916927,
+            -0.2064806823939218
+          ]
+        },
+        "net_pips": {
+          "n": 28,
+          "mean": 7.657142857143023,
+          "by_quarter": {
+            "2020-Q4": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2021-Q1": {
+              "events": 3,
+              "mean": -2.2999999999991245
+            },
+            "2021-Q2": {
+              "events": 2,
+              "mean": -1.0500000000001273
+            },
+            "2021-Q3": {
+              "events": 1,
+              "mean": 0.0
+            },
+            "2021-Q4": {
+              "events": 3,
+              "mean": 0.0
+            },
+            "2022-Q1": {
+              "events": 3,
+              "mean": 0.0
+            },
+            "2022-Q2": {
+              "events": 1,
+              "mean": 0.0
+            },
+            "2022-Q3": {
+              "events": 3,
+              "mean": 73.26666666666702
+            },
+            "2022-Q4": {
+              "events": 3,
+              "mean": 2.2333333333335017
+            },
+            "2023-Q1": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2023-Q3": {
+              "events": 2,
+              "mean": -1.549999999999652
+            },
+            "2023-Q4": {
+              "events": 3,
+              "mean": 0.0
+            }
+          },
+          "leave_one_date_out_mean_range": [
+            3.1074074074075404,
+            8.31111111111128
+          ]
+        },
+        "stressed_net_pips": {
+          "n": 28,
+          "mean": 7.603571428571682,
+          "by_quarter": {
+            "2020-Q4": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2021-Q1": {
+              "events": 3,
+              "mean": -2.783333333332264
+            },
+            "2021-Q2": {
+              "events": 2,
+              "mean": -2.649999999999972
+            },
+            "2021-Q3": {
+              "events": 1,
+              "mean": 0.0
+            },
+            "2021-Q4": {
+              "events": 3,
+              "mean": 0.0
+            },
+            "2022-Q1": {
+              "events": 3,
+              "mean": 0.0
+            },
+            "2022-Q2": {
+              "events": 1,
+              "mean": 0.0
+            },
+            "2022-Q3": {
+              "events": 3,
+              "mean": 73.28333333333416
+            },
+            "2022-Q4": {
+              "events": 3,
+              "mean": 2.80000000000015
+            },
+            "2023-Q1": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2023-Q3": {
+              "events": 2,
+              "mean": -0.8499999999995521
+            },
+            "2023-Q4": {
+              "events": 3,
+              "mean": 0.0
+            }
+          },
+          "leave_one_date_out_mean_range": [
+            2.9907407407409377,
+            8.322222222222463
+          ]
+        }
+      }
+    },
+    {
+      "symbol": "USDJPY",
+      "horizon_minutes": 30,
+      "input_sha256": {
+        "USDJPY-minutes.csv.gz": "5eeb303bd62efaa39d780741f3ae6efa22fbbf12319eba2f31f94106039feec3",
+        "USDJPY-path.csv.gz": "3321f9ad9ddd831a38024a9f6417c67c5092ac1ca8ff6a7fe654581680a38341"
+      },
+      "state_counts": {
+        "FIT_WARMUP": 6,
+        "INELIGIBLE_FIRST_DECISION": 15,
+        "NO_VERIFIED_CONSENSUS": 1,
+        "FORECAST": 21,
+        "MISSING_PRE_RELEASE_REFERENCE": 5
+      },
+      "audit": [
+        {
+          "release_utc": "2020-01-14T13:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 0,
+          "decision_utc": "2020-01-14T13:45:00+00:00",
+          "target_end_ms": 1579011360000,
+          "initial_reaction_pips": -4.050000000000864,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 7.142303549975285,
+          "remaining_mid_pips": 2.300000000000324,
+          "observed_net_pips": [
+            0.7793160000000794,
+            -3.8206840000005684
+          ],
+          "observed_stressed_net_pips": [
+            -0.7413680000001652,
+            -5.341368000000813
+          ],
+          "prior_exit_spread_allowance_pips": null,
+          "cost_fit_end_max_ms": null,
+          "prospective_cost_pips": null,
+          "prospective_entry_half_spread_pips": null,
+          "prospective_fee_slippage_pips": null
+        },
+        {
+          "release_utc": "2020-02-13T13:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 1,
+          "decision_utc": "2020-02-13T13:45:00+00:00",
+          "target_end_ms": 1581603360000,
+          "initial_reaction_pips": 1.3500000000007617,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 5.149878639346871,
+          "remaining_mid_pips": 5.949999999999989,
+          "observed_net_pips": [
+            4.4823159999992725,
+            -7.417684000000705
+          ],
+          "observed_stressed_net_pips": [
+            3.0146319999985565,
+            -8.88536800000142
+          ],
+          "prior_exit_spread_allowance_pips": 0.30000000000001137,
+          "cost_fit_end_max_ms": 1581550204190,
+          "prospective_cost_pips": 1.5169700000002444,
+          "prospective_entry_half_spread_pips": 0.05000000000023874,
+          "prospective_fee_slippage_pips": 1.31697
+        },
+        {
+          "release_utc": "2020-03-11T12:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 2,
+          "decision_utc": "2020-03-11T12:45:00+00:00",
+          "target_end_ms": 1583932560000,
+          "initial_reaction_pips": -1.2500000000002842,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 21.117202703010072,
+          "remaining_mid_pips": -4.299999999999926,
+          "observed_net_pips": [
+            -5.954983999999705,
+            2.6450160000001475
+          ],
+          "observed_stressed_net_pips": [
+            -7.609967999999483,
+            0.9900320000003691
+          ],
+          "prior_exit_spread_allowance_pips": 0.49999999999954525,
+          "cost_fit_end_max_ms": 1583883900108,
+          "prospective_cost_pips": 1.7054999999993066,
+          "prospective_entry_half_spread_pips": 0.19999999999953388,
+          "prospective_fee_slippage_pips": 1.2555
+        },
+        {
+          "release_utc": "2020-04-10T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2020-05-12T12:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 3,
+          "decision_utc": "2020-05-12T12:45:00+00:00",
+          "target_end_ms": 1589289360000,
+          "initial_reaction_pips": -1.449999999999818,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 5.846793993291138,
+          "remaining_mid_pips": 1.6500000000000625,
+          "observed_net_pips": [
+            0.11175199999957952,
+            -3.1882480000005455
+          ],
+          "observed_stressed_net_pips": [
+            -1.4264960000009035,
+            -4.7264960000010285
+          ],
+          "prior_exit_spread_allowance_pips": 0.7000000000005002,
+          "cost_fit_end_max_ms": 1589229000197,
+          "prospective_cost_pips": 1.788050000000256,
+          "prospective_entry_half_spread_pips": 0.15000000000000568,
+          "prospective_fee_slippage_pips": 1.2880500000000001
+        },
+        {
+          "release_utc": "2020-06-10T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2020-07-14T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2020-08-12T12:30:00Z",
+          "state": "NO_VERIFIED_CONSENSUS"
+        },
+        {
+          "release_utc": "2020-09-11T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2020-10-13T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2020-11-12T13:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 4,
+          "decision_utc": "2020-11-12T13:45:00+00:00",
+          "target_end_ms": 1605190560000,
+          "initial_reaction_pips": -4.649999999999466,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 5.907516398622237,
+          "remaining_mid_pips": -9.70000000000013,
+          "observed_net_pips": [
+            -11.162496000000376,
+            8.237503999999886
+          ],
+          "observed_stressed_net_pips": [
+            -12.62499200000062,
+            6.775007999999642
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000048885,
+          "cost_fit_end_max_ms": 1605134701037,
+          "prospective_cost_pips": 1.5636600000000114,
+          "prospective_entry_half_spread_pips": 0.09999999999976694,
+          "prospective_fee_slippage_pips": 1.26366
+        },
+        {
+          "release_utc": "2020-12-10T13:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-01-13T13:30:00Z",
+          "state": "FIT_WARMUP",
+          "prior_resolved_events": 5,
+          "decision_utc": "2021-01-13T13:45:00+00:00",
+          "target_end_ms": 1610547360000,
+          "initial_reaction_pips": -4.099999999999682,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 7.000178569150283,
+          "remaining_mid_pips": -0.9999999999998009,
+          "observed_net_pips": [
+            -2.4463200000000453,
+            -0.4463200000004435
+          ],
+          "observed_stressed_net_pips": [
+            -3.8926400000002896,
+            -1.892640000000688
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000048885,
+          "cost_fit_end_max_ms": 1610487000093,
+          "prospective_cost_pips": 1.5464400000000114,
+          "prospective_entry_half_spread_pips": 0.09999999999976694,
+          "prospective_fee_slippage_pips": 1.24644
+        },
+        {
+          "release_utc": "2021-02-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 6,
+          "decision_utc": "2021-02-10T13:45:00+00:00",
+          "target_end_ms": 1612966560000,
+          "initial_reaction_pips": -13.2000000000005,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 11.144954015158406,
+          "remaining_mid_pips": -0.7500000000000284,
+          "observed_net_pips": [
+            -2.355163999999568,
+            -0.8551639999995113
+          ],
+          "observed_stressed_net_pips": [
+            -3.960327999999108,
+            -2.460327999999051
+          ],
+          "prior_exit_spread_allowance_pips": 0.39999999999906777,
+          "cost_fit_end_max_ms": 1612895400069,
+          "prospective_cost_pips": 1.7052539999993066,
+          "prospective_entry_half_spread_pips": 0.24999999999977263,
+          "prospective_fee_slippage_pips": 1.255254
+        },
+        {
+          "release_utc": "2021-03-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 7,
+          "decision_utc": "2021-03-10T13:45:00+00:00",
+          "target_end_ms": 1615385760000,
+          "initial_reaction_pips": -7.699999999999818,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 17.01076864812292,
+          "remaining_mid_pips": -24.450000000000216,
+          "observed_net_pips": [
+            -26.000091999999988,
+            22.899908000000444
+          ],
+          "observed_stressed_net_pips": [
+            -27.55018399999976,
+            21.349816000000672
+          ],
+          "prior_exit_spread_allowance_pips": 0.30000000000001137,
+          "cost_fit_end_max_ms": 1615325400392,
+          "prospective_cost_pips": 1.6030260000000114,
+          "prospective_entry_half_spread_pips": 0.15000000000000568,
+          "prospective_fee_slippage_pips": 1.303026
+        },
+        {
+          "release_utc": "2021-04-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 8,
+          "decision_utc": "2021-04-13T12:45:00+00:00",
+          "target_end_ms": 1618319760000,
+          "initial_reaction_pips": 11.50000000000091,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 13.427769732908013,
+          "remaining_mid_pips": 7.399999999999807,
+          "observed_net_pips": [
+            5.886312000000273,
+            -8.91368799999934
+          ],
+          "observed_stressed_net_pips": [
+            4.372624000000739,
+            -10.427375999998873
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000048885,
+          "cost_fit_end_max_ms": 1618259400487,
+          "prospective_cost_pips": 1.6128000000000116,
+          "prospective_entry_half_spread_pips": 0.09999999999976694,
+          "prospective_fee_slippage_pips": 1.3128000000000002
+        },
+        {
+          "release_utc": "2021-05-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 9,
+          "decision_utc": "2021-05-12T12:45:00+00:00",
+          "target_end_ms": 1620825360000,
+          "initial_reaction_pips": 3.7500000000008527,
+          "surprise_percentage_points": 0.6,
+          "scale_pips": 4.69507720916238,
+          "remaining_mid_pips": 3.399999999999892,
+          "observed_net_pips": [
+            1.79463999999917,
+            -5.005360000000614
+          ],
+          "observed_stressed_net_pips": [
+            0.18927999999844802,
+            -6.610720000001336
+          ],
+          "prior_exit_spread_allowance_pips": 0.39999999999906777,
+          "cost_fit_end_max_ms": 1620769500084,
+          "prospective_cost_pips": 1.7049519999997784,
+          "prospective_entry_half_spread_pips": 0.20000000000024443,
+          "prospective_fee_slippage_pips": 1.3049520000000001
+        },
+        {
+          "release_utc": "2021-06-10T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-07-13T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-08-11T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-09-14T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-10-13T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2021-11-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 10,
+          "decision_utc": "2021-11-10T13:45:00+00:00",
+          "target_end_ms": 1636553760000,
+          "initial_reaction_pips": 20.79999999999984,
+          "surprise_percentage_points": 0.4,
+          "scale_pips": 17.942129193604515,
+          "remaining_mid_pips": 5.299999999999727,
+          "observed_net_pips": [
+            3.5381440000006594,
+            -7.061855999998794
+          ],
+          "observed_stressed_net_pips": [
+            1.7762880000015917,
+            -8.823711999997862
+          ],
+          "prior_exit_spread_allowance_pips": 0.49999999999954525,
+          "cost_fit_end_max_ms": 1636494304690,
+          "prospective_cost_pips": 1.8112199999993066,
+          "prospective_entry_half_spread_pips": 0.19999999999953388,
+          "prospective_fee_slippage_pips": 1.36122
+        },
+        {
+          "release_utc": "2021-12-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 11,
+          "decision_utc": "2021-12-10T13:45:00+00:00",
+          "target_end_ms": 1639145760000,
+          "initial_reaction_pips": -8.099999999998886,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 13.330697656161783,
+          "remaining_mid_pips": -23.199999999999932,
+          "observed_net_pips": [
+            -24.861333999999943,
+            21.53866599999992
+          ],
+          "observed_stressed_net_pips": [
+            -26.522667999999953,
+            19.87733199999991
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000000227,
+          "cost_fit_end_max_ms": 1639083600082,
+          "prospective_cost_pips": 1.8141180000000172,
+          "prospective_entry_half_spread_pips": 0.15000000000000568,
+          "prospective_fee_slippage_pips": 1.3641180000000002
+        },
+        {
+          "release_utc": "2022-01-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 12,
+          "decision_utc": "2022-01-12T13:45:00+00:00",
+          "target_end_ms": 1641996960000,
+          "initial_reaction_pips": -19.80000000000075,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 11.670957544263487,
+          "remaining_mid_pips": 7.150000000000034,
+          "observed_net_pips": [
+            5.416603999999784,
+            -8.883396000000284
+          ],
+          "observed_stressed_net_pips": [
+            3.6832079999995333,
+            -10.616792000000533
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000000227,
+          "cost_fit_end_max_ms": 1641937500247,
+          "prospective_cost_pips": 1.932537999999784,
+          "prospective_entry_half_spread_pips": 0.24999999999977263,
+          "prospective_fee_slippage_pips": 1.382538
+        },
+        {
+          "release_utc": "2022-02-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 13,
+          "decision_utc": "2022-02-10T13:45:00+00:00",
+          "target_end_ms": 1644502560000,
+          "initial_reaction_pips": 32.19999999999885,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 16.70254471630012,
+          "remaining_mid_pips": 16.450000000000387,
+          "observed_net_pips": [
+            14.704550000000136,
+            -18.195450000000637
+          ],
+          "observed_stressed_net_pips": [
+            12.959099999999886,
+            -19.940900000000887
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000000227,
+          "cost_fit_end_max_ms": 1644435000419,
+          "prospective_cost_pips": 1.8934760000002557,
+          "prospective_entry_half_spread_pips": 0.20000000000024443,
+          "prospective_fee_slippage_pips": 1.393476
+        },
+        {
+          "release_utc": "2022-03-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 14,
+          "decision_utc": "2022-03-10T13:45:00+00:00",
+          "target_end_ms": 1646921760000,
+          "initial_reaction_pips": 9.600000000001785,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 11.18866614034059,
+          "remaining_mid_pips": 2.149999999999608,
+          "observed_net_pips": [
+            0.20715999999911316,
+            -4.092840000000102
+          ],
+          "observed_stressed_net_pips": [
+            -1.7356800000013815,
+            -6.035680000000596
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000000227,
+          "cost_fit_end_max_ms": 1646862300071,
+          "prospective_cost_pips": 2.0425820000002615,
+          "prospective_entry_half_spread_pips": 0.3500000000002501,
+          "prospective_fee_slippage_pips": 1.392582
+        },
+        {
+          "release_utc": "2022-04-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 15,
+          "decision_utc": "2022-04-12T12:45:00+00:00",
+          "target_end_ms": 1649769360000,
+          "initial_reaction_pips": -0.349999999998829,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 5.282991576748191,
+          "remaining_mid_pips": -4.350000000000165,
+          "observed_net_pips": [
+            -6.40596400000066,
+            2.2940359999996702
+          ],
+          "observed_stressed_net_pips": [
+            -8.461928000001155,
+            0.2380719999991756
+          ],
+          "prior_exit_spread_allowance_pips": 0.7000000000005002,
+          "cost_fit_end_max_ms": 1649709000828,
+          "prospective_cost_pips": 2.1064860000007335,
+          "prospective_entry_half_spread_pips": 0.25000000000048317,
+          "prospective_fee_slippage_pips": 1.5064860000000002
+        },
+        {
+          "release_utc": "2022-05-11T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2022-06-10T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2022-07-13T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2022-08-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 16,
+          "decision_utc": "2022-08-10T12:45:00+00:00",
+          "target_end_ms": 1660137360000,
+          "initial_reaction_pips": -2.250000000000796,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 6.286294616065815,
+          "remaining_mid_pips": -22.24999999999966,
+          "observed_net_pips": [
+            -24.716855999999453,
+            19.783143999999865
+          ],
+          "observed_stressed_net_pips": [
+            -27.183711999999247,
+            17.31628800000007
+          ],
+          "prior_exit_spread_allowance_pips": 0.9999999999990905,
+          "cost_fit_end_max_ms": 1660084200941,
+          "prospective_cost_pips": 2.4695259999997954,
+          "prospective_entry_half_spread_pips": 0.3500000000002501,
+          "prospective_fee_slippage_pips": 1.619526
+        },
+        {
+          "release_utc": "2022-09-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 17,
+          "decision_utc": "2022-09-13T12:45:00+00:00",
+          "target_end_ms": 1663074960000,
+          "initial_reaction_pips": 5.14999999999759,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 11.216394251275341,
+          "remaining_mid_pips": 1.099999999999568,
+          "observed_net_pips": [
+            -1.304222000000932,
+            -3.504222000000068
+          ],
+          "observed_stressed_net_pips": [
+            -3.708444000001432,
+            -5.908444000000568
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1663020900301,
+          "prospective_cost_pips": 2.604090000000034,
+          "prospective_entry_half_spread_pips": 0.3500000000002501,
+          "prospective_fee_slippage_pips": 1.7040899999999999
+        },
+        {
+          "release_utc": "2022-10-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 18,
+          "decision_utc": "2022-10-13T12:45:00+00:00",
+          "target_end_ms": 1665666960000,
+          "initial_reaction_pips": -5.500000000000682,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 6.439041077675906,
+          "remaining_mid_pips": 5.799999999999272,
+          "observed_net_pips": [
+            3.4386879999992495,
+            -8.161311999999295
+          ],
+          "observed_stressed_net_pips": [
+            1.0773759999992265,
+            -10.522623999999318
+          ],
+          "prior_exit_spread_allowance_pips": 1.2000000000000455,
+          "cost_fit_end_max_ms": 1665613804275,
+          "prospective_cost_pips": 2.6606160000000343,
+          "prospective_entry_half_spread_pips": 0.30000000000001137,
+          "prospective_fee_slippage_pips": 1.7606160000000002
+        },
+        {
+          "release_utc": "2022-11-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 19,
+          "decision_utc": "2022-11-10T13:45:00+00:00",
+          "target_end_ms": 1668089760000,
+          "initial_reaction_pips": -236.95000000000164,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 96.4471681803046,
+          "remaining_mid_pips": -21.150000000001512,
+          "observed_net_pips": [
+            -23.822408000000365,
+            18.47759200000266
+          ],
+          "observed_stressed_net_pips": [
+            -26.49481599999922,
+            15.805184000003806
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1668029400100,
+          "prospective_cost_pips": 2.7249459999990906,
+          "prospective_entry_half_spread_pips": 0.4499999999993065,
+          "prospective_fee_slippage_pips": 1.7249459999999999
+        },
+        {
+          "release_utc": "2022-12-13T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 20,
+          "decision_utc": "2022-12-13T13:45:00+00:00",
+          "target_end_ms": 1670940960000,
+          "initial_reaction_pips": -204.80000000000018,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 129.3745483083901,
+          "remaining_mid_pips": -30.19999999999925,
+          "observed_net_pips": [
+            -32.51817599999975,
+            27.88182399999875
+          ],
+          "observed_stressed_net_pips": [
+            -34.83635200000025,
+            25.563647999998253
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1670881500183,
+          "prospective_cost_pips": 2.3717999999993173,
+          "prospective_entry_half_spread_pips": 0.19999999999953388,
+          "prospective_fee_slippage_pips": 1.6217999999999997
+        },
+        {
+          "release_utc": "2023-01-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 21,
+          "decision_utc": "2023-01-12T13:45:00+00:00",
+          "target_end_ms": 1673532960000,
+          "initial_reaction_pips": -30.200000000002092,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 66.83243972802485,
+          "remaining_mid_pips": -4.950000000000898,
+          "observed_net_pips": [
+            -7.762352000001182,
+            2.137648000000614
+          ],
+          "observed_stressed_net_pips": [
+            -10.574704000001466,
+            -0.67470399999967
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1673480700022,
+          "prospective_cost_pips": 2.7629460000000456,
+          "prospective_entry_half_spread_pips": 0.6500000000002615,
+          "prospective_fee_slippage_pips": 1.562946
+        },
+        {
+          "release_utc": "2023-02-14T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 22,
+          "decision_utc": "2023-02-14T13:45:00+00:00",
+          "target_end_ms": 1676384160000,
+          "initial_reaction_pips": 33.899999999999864,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 76.59077947116202,
+          "remaining_mid_pips": 16.949999999999932,
+          "observed_net_pips": [
+            14.40988599999966,
+            -19.490114000000204
+          ],
+          "observed_stressed_net_pips": [
+            11.869771999999386,
+            -22.030228000000477
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1676324700079,
+          "prospective_cost_pips": 2.6380799999993294,
+          "prospective_entry_half_spread_pips": 0.49999999999954525,
+          "prospective_fee_slippage_pips": 1.5880800000000002
+        },
+        {
+          "release_utc": "2023-03-14T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-04-12T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-05-10T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-06-13T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-07-12T12:30:00Z",
+          "state": "MISSING_PRE_RELEASE_REFERENCE"
+        },
+        {
+          "release_utc": "2023-08-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 23,
+          "decision_utc": "2023-08-10T12:45:00+00:00",
+          "target_end_ms": 1691673360000,
+          "initial_reaction_pips": -2.3500000000012733,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 8.062645347526212,
+          "remaining_mid_pips": -5.649999999999977,
+          "observed_net_pips": [
+            -8.124813999999295,
+            3.175186000000659
+          ],
+          "observed_stressed_net_pips": [
+            -10.599627999998614,
+            0.7003720000013411
+          ],
+          "prior_exit_spread_allowance_pips": 0.8000000000009777,
+          "cost_fit_end_max_ms": 1691620200146,
+          "prospective_cost_pips": 2.5254919999995566,
+          "prospective_entry_half_spread_pips": 0.39999999999906777,
+          "prospective_fee_slippage_pips": 1.725492
+        },
+        {
+          "release_utc": "2023-09-13T12:30:00Z",
+          "state": "INELIGIBLE_FIRST_DECISION"
+        },
+        {
+          "release_utc": "2023-10-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 24,
+          "decision_utc": "2023-10-12T12:45:00+00:00",
+          "target_end_ms": 1697116560000,
+          "initial_reaction_pips": -1.1000000000024102,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 4.264533972192027,
+          "remaining_mid_pips": -2.2499999999993747,
+          "observed_net_pips": [
+            -4.689697999999636,
+            -0.18969800000088677
+          ],
+          "observed_stressed_net_pips": [
+            -7.129395999999897,
+            -2.6293960000011483
+          ],
+          "prior_exit_spread_allowance_pips": 0.7000000000005002,
+          "cost_fit_end_max_ms": 1697063400695,
+          "prospective_cost_pips": 2.539968000000739,
+          "prospective_entry_half_spread_pips": 0.40000000000048885,
+          "prospective_fee_slippage_pips": 1.7899679999999998
+        },
+        {
+          "release_utc": "2023-11-14T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 25,
+          "decision_utc": "2023-11-14T13:45:00+00:00",
+          "target_end_ms": 1699971360000,
+          "initial_reaction_pips": -75.75000000000216,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 36.65039222164027,
+          "remaining_mid_pips": -13.899999999998158,
+          "observed_net_pips": [
+            -16.209485999997703,
+            11.590513999998613
+          ],
+          "observed_stressed_net_pips": [
+            -18.518971999997248,
+            9.281027999999068
+          ],
+          "prior_exit_spread_allowance_pips": 0.7000000000005002,
+          "cost_fit_end_max_ms": 1699911000254,
+          "prospective_cost_pips": 2.411154000000023,
+          "prospective_entry_half_spread_pips": 0.24999999999977263,
+          "prospective_fee_slippage_pips": 1.811154
+        },
+        {
+          "release_utc": "2023-12-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 26,
+          "decision_utc": "2023-12-12T13:45:00+00:00",
+          "target_end_ms": 1702390560000,
+          "initial_reaction_pips": 43.250000000000455,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 33.4799006868291,
+          "remaining_mid_pips": -21.54999999999916,
+          "observed_net_pips": [
+            -24.044193999998477,
+            19.05580599999984
+          ],
+          "observed_stressed_net_pips": [
+            -26.538387999997795,
+            16.561612000000522
+          ],
+          "prior_exit_spread_allowance_pips": 0.7999999999981355,
+          "cost_fit_end_max_ms": 1702338300576,
+          "prospective_cost_pips": 2.5467799999981358,
+          "prospective_entry_half_spread_pips": 0.39999999999906777,
+          "prospective_fee_slippage_pips": 1.74678
+        }
+      ],
+      "forecasts": [
+        {
+          "release_utc": "2021-02-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 6,
+          "decision_utc": "2021-02-10T13:45:00+00:00",
+          "target_end_ms": 1612966560000,
+          "initial_reaction_pips": -13.2000000000005,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 11.144954015158406,
+          "remaining_mid_pips": -0.7500000000000284,
+          "observed_net_pips": [
+            -2.355163999999568,
+            -0.8551639999995113
+          ],
+          "observed_stressed_net_pips": [
+            -3.960327999999108,
+            -2.460327999999051
+          ],
+          "prior_exit_spread_allowance_pips": 0.39999999999906777,
+          "cost_fit_end_max_ms": 1612895400069,
+          "prospective_cost_pips": 1.7052539999993066,
+          "prospective_entry_half_spread_pips": 0.24999999999977263,
+          "prospective_fee_slippage_pips": 1.255254,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -8.940139614615324,
+            "forecast_error_squared": 0.5400401489968056,
+            "net_pips": -0.8551639999995113,
+            "stressed_net_pips": -2.460327999999051,
+            "fit_mean": [
+              -0.3308211019331882
+            ],
+            "fit_sd": [
+              0.3561907131857575
+            ],
+            "weights": [
+              -0.03814283291628529,
+              0.3188240846368743
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -9.671924014722245,
+            "forecast_error_squared": 0.6408560351379108,
+            "net_pips": -0.8551639999995113,
+            "stressed_net_pips": -2.460327999999051,
+            "fit_mean": [
+              -0.3308211019331882,
+              0.0
+            ],
+            "fit_sd": [
+              0.3561907131857575,
+              0.08164965809277261
+            ],
+            "weights": [
+              -0.03814283291628529,
+              0.31115041285421974,
+              0.06862629538791591
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-03-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 7,
+          "decision_utc": "2021-03-10T13:45:00+00:00",
+          "target_end_ms": 1615385760000,
+          "initial_reaction_pips": -7.699999999999818,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 17.01076864812292,
+          "remaining_mid_pips": -24.450000000000216,
+          "observed_net_pips": [
+            -26.000091999999988,
+            22.899908000000444
+          ],
+          "observed_stressed_net_pips": [
+            -27.55018399999976,
+            21.349816000000672
+          ],
+          "prior_exit_spread_allowance_pips": 0.30000000000001137,
+          "cost_fit_end_max_ms": 1615325400392,
+          "prospective_cost_pips": 1.6030260000000114,
+          "prospective_entry_half_spread_pips": 0.15000000000000568,
+          "prospective_fee_slippage_pips": 1.303026,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": -0.7187862825360197,
+            "forecast_error_squared": 1.9462204196378656,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.4527598737470295
+            ],
+            "fit_sd": [
+              0.4449288283310569
+            ],
+            "weights": [
+              -0.0423074323099822,
+              0.2221984324227857
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": -0.5933804290686303,
+            "forecast_error_squared": 1.966844085487618,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.4527598737470295,
+              -0.014285714285714287
+            ],
+            "fit_sd": [
+              0.4449288283310569,
+              0.0832993127835043
+            ],
+            "weights": [
+              -0.0423074323099822,
+              0.21290135756173334,
+              0.042999468898497845
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-04-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 8,
+          "decision_utc": "2021-04-13T12:45:00+00:00",
+          "target_end_ms": 1618319760000,
+          "initial_reaction_pips": 11.50000000000091,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 13.427769732908013,
+          "remaining_mid_pips": 7.399999999999807,
+          "observed_net_pips": [
+            5.886312000000273,
+            -8.91368799999934
+          ],
+          "observed_stressed_net_pips": [
+            4.372624000000739,
+            -10.427375999998873
+          ],
+          "prior_exit_spread_allowance_pips": 0.40000000000048885,
+          "cost_fit_end_max_ms": 1618259400487,
+          "prospective_cost_pips": 1.6128000000000116,
+          "prospective_entry_half_spread_pips": 0.09999999999976694,
+          "prospective_fee_slippage_pips": 1.3128000000000002,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 5.868772743981621,
+            "forecast_error_squared": 0.01300383743974363,
+            "net_pips": 5.886312000000273,
+            "stressed_net_pips": 4.372624000000739,
+            "fit_mean": [
+              -0.4527466948491403
+            ],
+            "fit_sd": [
+              0.4161928107389947
+            ],
+            "weights": [
+              -0.21668460587980756,
+              0.2078282747617594
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 6.129798214219112,
+            "forecast_error_squared": 0.00894824090624476,
+            "net_pips": 5.886312000000273,
+            "stressed_net_pips": 4.372624000000739,
+            "fit_mean": [
+              -0.4527466948491403,
+              -0.0125
+            ],
+            "fit_sd": [
+              0.4161928107389947,
+              0.07806247497997998
+            ],
+            "weights": [
+              -0.21668460587980753,
+              0.2023244723694666,
+              0.025501831242345247
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-05-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 9,
+          "decision_utc": "2021-05-12T12:45:00+00:00",
+          "target_end_ms": 1620825360000,
+          "initial_reaction_pips": 3.7500000000008527,
+          "surprise_percentage_points": 0.6,
+          "scale_pips": 4.69507720916238,
+          "remaining_mid_pips": 3.399999999999892,
+          "observed_net_pips": [
+            1.79463999999917,
+            -5.005360000000614
+          ],
+          "observed_stressed_net_pips": [
+            0.18927999999844802,
+            -6.610720000001336
+          ],
+          "prior_exit_spread_allowance_pips": 0.39999999999906777,
+          "cost_fit_end_max_ms": 1620769500084,
+          "prospective_cost_pips": 1.7049519999997784,
+          "prospective_entry_half_spread_pips": 0.20000000000024443,
+          "prospective_fee_slippage_pips": 1.3049520000000001,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": 1.4156698550340474,
+            "forecast_error_squared": 0.17862505808770662,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.3072821611465388
+            ],
+            "fit_sd": [
+              0.568550461592099
+            ],
+            "weights": [
+              -0.13137556848534626,
+              0.22253724631420324
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 3.0256197363530117,
+            "forecast_error_squared": 0.006358291207636313,
+            "net_pips": 1.79463999999917,
+            "stressed_net_pips": 0.18927999999844802,
+            "fit_mean": [
+              -0.3072821611465388,
+              0.0
+            ],
+            "fit_sd": [
+              0.568550461592099,
+              0.08164965809277261
+            ],
+            "weights": [
+              -0.13137556848534626,
+              0.20782835792741217,
+              0.05055673645919817
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-11-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 10,
+          "decision_utc": "2021-11-10T13:45:00+00:00",
+          "target_end_ms": 1636553760000,
+          "initial_reaction_pips": 20.79999999999984,
+          "surprise_percentage_points": 0.4,
+          "scale_pips": 17.942129193604515,
+          "remaining_mid_pips": 5.299999999999727,
+          "observed_net_pips": [
+            3.5381440000006594,
+            -7.061855999998794
+          ],
+          "observed_stressed_net_pips": [
+            1.7762880000015917,
+            -8.823711999997862
+          ],
+          "prior_exit_spread_allowance_pips": 0.49999999999954525,
+          "cost_fit_end_max_ms": 1636494304690,
+          "prospective_cost_pips": 1.8112199999993066,
+          "prospective_entry_half_spread_pips": 0.19999999999953388,
+          "prospective_fee_slippage_pips": 1.36122,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 8.669508237631842,
+            "forecast_error_squared": 0.03526834543821707,
+            "net_pips": 3.5381440000006594,
+            "stressed_net_pips": 1.7762880000015917,
+            "fit_mean": [
+              -0.19668305403390987
+            ],
+            "fit_sd": [
+              0.6332567623688884
+            ],
+            "weights": [
+              -0.045821737131999704,
+              0.2470579014847553
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 10.222277862578235,
+            "forecast_error_squared": 0.07526347961117913,
+            "net_pips": 3.5381440000006594,
+            "stressed_net_pips": 1.7762880000015917,
+            "fit_mean": [
+              -0.19668305403390987,
+              0.06
+            ],
+            "fit_sd": [
+              0.6332567623688884,
+              0.19595917942265426
+            ],
+            "weights": [
+              -0.045821737131999704,
+              0.21804597335789574,
+              0.0856832817535553
+            ]
+          }
+        },
+        {
+          "release_utc": "2021-12-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 11,
+          "decision_utc": "2021-12-10T13:45:00+00:00",
+          "target_end_ms": 1639145760000,
+          "initial_reaction_pips": -8.099999999998886,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 13.330697656161783,
+          "remaining_mid_pips": -23.199999999999932,
+          "observed_net_pips": [
+            -24.861333999999943,
+            21.53866599999992
+          ],
+          "observed_stressed_net_pips": [
+            -26.522667999999953,
+            19.87733199999991
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000000227,
+          "cost_fit_end_max_ms": 1639083600082,
+          "prospective_cost_pips": 1.8141180000000172,
+          "prospective_entry_half_spread_pips": 0.15000000000000568,
+          "prospective_fee_slippage_pips": 1.3641180000000002,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -2.421875844141009,
+            "forecast_error_squared": 2.429444133963365,
+            "net_pips": 21.53866599999992,
+            "stressed_net_pips": 19.87733199999991,
+            "fit_mean": [
+              -0.07341343990573215
+            ],
+            "fit_sd": [
+              0.7186878842890986
+            ],
+            "weights": [
+              -0.01480211104092295,
+              0.22450238964431116
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -2.5917964451721542,
+            "forecast_error_squared": 2.3898712983820203,
+            "net_pips": 21.53866599999992,
+            "stressed_net_pips": 19.87733199999991,
+            "fit_mean": [
+              -0.07341343990573215,
+              0.09090909090909091
+            ],
+            "fit_sd": [
+              0.7186878842890986,
+              0.21086206372260366
+            ],
+            "weights": [
+              -0.014802111040922944,
+              0.19247235529035386,
+              0.08478812245158251
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-01-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 12,
+          "decision_utc": "2022-01-12T13:45:00+00:00",
+          "target_end_ms": 1641996960000,
+          "initial_reaction_pips": -19.80000000000075,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 11.670957544263487,
+          "remaining_mid_pips": 7.150000000000034,
+          "observed_net_pips": [
+            5.416603999999784,
+            -8.883396000000284
+          ],
+          "observed_stressed_net_pips": [
+            3.6832079999995333,
+            -10.616792000000533
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000000227,
+          "cost_fit_end_max_ms": 1641937500247,
+          "prospective_cost_pips": 1.932537999999784,
+          "prospective_entry_half_spread_pips": 0.24999999999977263,
+          "prospective_fee_slippage_pips": 1.382538,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -8.662498477356433,
+            "forecast_error_squared": 1.8356421227791326,
+            "net_pips": -8.883396000000284,
+            "stressed_net_pips": -10.616792000000533,
+            "fit_mean": [
+              -0.1179306625622742
+            ],
+            "fit_sd": [
+              0.703753649853545
+            ],
+            "weights": [
+              -0.1585972704438521,
+              0.2601891131286478
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -8.717199490614302,
+            "forecast_error_squared": 1.8483643581198348,
+            "net_pips": -8.883396000000284,
+            "stressed_net_pips": -10.616792000000533,
+            "fit_mean": [
+              -0.1179306625622742,
+              0.08333333333333333
+            ],
+            "fit_sd": [
+              0.703753649853545,
+              0.20344259359556172
+            ],
+            "weights": [
+              -0.1585972704438521,
+              0.2245674596955923,
+              0.09386817449397589
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-02-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 13,
+          "decision_utc": "2022-02-10T13:45:00+00:00",
+          "target_end_ms": 1644502560000,
+          "initial_reaction_pips": 32.19999999999885,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 16.70254471630012,
+          "remaining_mid_pips": 16.450000000000387,
+          "observed_net_pips": [
+            14.704550000000136,
+            -18.195450000000637
+          ],
+          "observed_stressed_net_pips": [
+            12.959099999999886,
+            -19.940900000000887
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000000227,
+          "cost_fit_end_max_ms": 1644435000419,
+          "prospective_cost_pips": 1.8934760000002557,
+          "prospective_entry_half_spread_pips": 0.20000000000024443,
+          "prospective_fee_slippage_pips": 1.393476,
+          "reaction": {
+            "action": "LONG",
+            "forecast_pips": 5.523135359710014,
+            "forecast_error_squared": 0.42798233127422125,
+            "net_pips": 14.704550000000136,
+            "stressed_net_pips": 12.959099999999886,
+            "fit_mean": [
+              -0.23936052661845328
+            ],
+            "fit_sd": [
+              0.7963128226732431
+            ],
+            "weights": [
+              -0.09927195554047225,
+              0.15797879209659468
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 4.919294680794507,
+            "forecast_error_squared": 0.47659168441028876,
+            "net_pips": 14.704550000000136,
+            "stressed_net_pips": 12.959099999999886,
+            "fit_mean": [
+              -0.23936052661845328,
+              0.06923076923076923
+            ],
+            "fit_sd": [
+              0.7963128226732431,
+              0.20147385928782763
+            ],
+            "weights": [
+              -0.09927195554047225,
+              0.12176419187455229,
+              0.09615009599555475
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-03-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 14,
+          "decision_utc": "2022-03-10T13:45:00+00:00",
+          "target_end_ms": 1646921760000,
+          "initial_reaction_pips": 9.600000000001785,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 11.18866614034059,
+          "remaining_mid_pips": 2.149999999999608,
+          "observed_net_pips": [
+            0.20715999999911316,
+            -4.092840000000102
+          ],
+          "observed_stressed_net_pips": [
+            -1.7356800000013815,
+            -6.035680000000596
+          ],
+          "prior_exit_spread_allowance_pips": 0.6000000000000227,
+          "cost_fit_end_max_ms": 1646862300071,
+          "prospective_cost_pips": 2.0425820000002615,
+          "prospective_entry_half_spread_pips": 0.3500000000002501,
+          "prospective_fee_slippage_pips": 1.392582,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": 2.036736253176413,
+            "forecast_error_squared": 0.00010247672044196825,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.08455977827228352
+            ],
+            "fit_sd": [
+              0.9488639409281946
+            ],
+            "weights": [
+              -0.021832539724912312,
+              0.20522932069764505
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": 1.2100940397751425,
+            "forecast_error_squared": 0.007056870974771157,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.08455977827228352,
+              0.07857142857142858
+            ],
+            "fit_sd": [
+              0.9488639409281946,
+              0.197044488916196
+            ],
+            "weights": [
+              -0.021832539724912302,
+              0.17056591792908563,
+              0.09893072778131892
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-04-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 15,
+          "decision_utc": "2022-04-12T12:45:00+00:00",
+          "target_end_ms": 1649769360000,
+          "initial_reaction_pips": -0.349999999998829,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 5.282991576748191,
+          "remaining_mid_pips": -4.350000000000165,
+          "observed_net_pips": [
+            -6.40596400000066,
+            2.2940359999996702
+          ],
+          "observed_stressed_net_pips": [
+            -8.461928000001155,
+            0.2380719999991756
+          ],
+          "prior_exit_spread_allowance_pips": 0.7000000000005002,
+          "cost_fit_end_max_ms": 1649709000828,
+          "prospective_cost_pips": 2.1064860000007335,
+          "prospective_entry_half_spread_pips": 0.25000000000048317,
+          "prospective_fee_slippage_pips": 1.5064860000000002,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": -0.0893620688601903,
+            "forecast_error_squared": 0.6504133135175102,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.02172171818713047
+            ],
+            "fit_sd": [
+              0.9463617868630262
+            ],
+            "weights": [
+              -0.007566454337278589,
+              0.19868465008618227
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": -0.011525378424257104,
+            "forecast_error_squared": 0.674394913724951,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.02172171818713047,
+              0.07333333333333333
+            ],
+            "fit_sd": [
+              0.9463617868630262,
+              0.19136933459209762
+            ],
+            "weights": [
+              -0.007566454337278584,
+              0.16772937244080177,
+              0.0952798868041351
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-08-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 16,
+          "decision_utc": "2022-08-10T12:45:00+00:00",
+          "target_end_ms": 1660137360000,
+          "initial_reaction_pips": -2.250000000000796,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 6.286294616065815,
+          "remaining_mid_pips": -22.24999999999966,
+          "observed_net_pips": [
+            -24.716855999999453,
+            19.783143999999865
+          ],
+          "observed_stressed_net_pips": [
+            -27.183711999999247,
+            17.31628800000007
+          ],
+          "prior_exit_spread_allowance_pips": 0.9999999999990905,
+          "cost_fit_end_max_ms": 1660084200941,
+          "prospective_cost_pips": 2.4695259999997954,
+          "prospective_entry_half_spread_pips": 0.3500000000002501,
+          "prospective_fee_slippage_pips": 1.619526,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": -0.8107320558533762,
+            "forecast_error_squared": 11.631358511574712,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.024504757190295517
+            ],
+            "fit_sd": [
+              0.9163742531023096
+            ],
+            "weights": [
+              -0.05855587035821277,
+              0.19352369280246828
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": -1.5656041882462792,
+            "forecast_error_squared": 10.826702855634043,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.0245047571902955,
+              0.07500000000000001
+            ],
+            "fit_sd": [
+              0.9163742531023095,
+              0.18540496217739155
+            ],
+            "weights": [
+              -0.05855587035821276,
+              0.1649837562677395,
+              0.08796034486784063
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-09-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 17,
+          "decision_utc": "2022-09-13T12:45:00+00:00",
+          "target_end_ms": 1663074960000,
+          "initial_reaction_pips": 5.14999999999759,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 11.216394251275341,
+          "remaining_mid_pips": 1.099999999999568,
+          "observed_net_pips": [
+            -1.304222000000932,
+            -3.504222000000068
+          ],
+          "observed_stressed_net_pips": [
+            -3.708444000001432,
+            -5.908444000000568
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1663020900301,
+          "prospective_cost_pips": 2.604090000000034,
+          "prospective_entry_half_spread_pips": 0.3500000000002501,
+          "prospective_fee_slippage_pips": 1.7040899999999999,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": -1.54286007139604,
+            "forecast_error_squared": 0.05551902197384766,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.04411750678208983
+            ],
+            "fit_sd": [
+              0.8924683501866432
+            ],
+            "weights": [
+              -0.26331411015615674,
+              0.22301668598039437
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": -0.17107082336058413,
+            "forecast_error_squared": 0.012842008926311302,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.04411750678208981,
+              0.05882352941176472
+            ],
+            "fit_sd": [
+              0.8924683501866432,
+              0.19115384481496378
+            ],
+            "weights": [
+              -0.26331411015615674,
+              0.1531799826165506,
+              0.21892033935893182
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-10-13T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 18,
+          "decision_utc": "2022-10-13T12:45:00+00:00",
+          "target_end_ms": 1665666960000,
+          "initial_reaction_pips": -5.500000000000682,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 6.439041077675906,
+          "remaining_mid_pips": 5.799999999999272,
+          "observed_net_pips": [
+            3.4386879999992495,
+            -8.161311999999295
+          ],
+          "observed_stressed_net_pips": [
+            1.0773759999992265,
+            -10.522623999999318
+          ],
+          "prior_exit_spread_allowance_pips": 1.2000000000000455,
+          "cost_fit_end_max_ms": 1665613804275,
+          "prospective_cost_pips": 2.6606160000000343,
+          "prospective_entry_half_spread_pips": 0.30000000000001137,
+          "prospective_fee_slippage_pips": 1.7606160000000002,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -2.9248204776318345,
+            "forecast_error_squared": 1.835991253686161,
+            "net_pips": -8.161311999999295,
+            "stressed_net_pips": -10.522623999999318,
+            "fit_mean": [
+              -0.01615823760386595
+            ],
+            "fit_sd": [
+              0.8749508683899774
+            ],
+            "weights": [
+              -0.24323717445418502,
+              0.22029714129263395
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": -2.252828587858904,
+            "forecast_error_squared": 1.5640639938600382,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.016158237603865932,
+              0.06666666666666668
+            ],
+            "fit_sd": [
+              0.8749508683899775,
+              0.18856180831641267
+            ],
+            "weights": [
+              -0.24323717445418502,
+              0.15096957380099785,
+              0.21474484323421877
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-11-10T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 19,
+          "decision_utc": "2022-11-10T13:45:00+00:00",
+          "target_end_ms": 1668089760000,
+          "initial_reaction_pips": -236.95000000000164,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 96.4471681803046,
+          "remaining_mid_pips": -21.150000000001512,
+          "observed_net_pips": [
+            -23.822408000000365,
+            18.47759200000266
+          ],
+          "observed_stressed_net_pips": [
+            -26.49481599999922,
+            15.805184000003806
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1668029400100,
+          "prospective_cost_pips": 2.7249459999990906,
+          "prospective_entry_half_spread_pips": 0.4499999999993065,
+          "prospective_fee_slippage_pips": 1.7249459999999999,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -65.90218561686332,
+            "forecast_error_squared": 0.21530273131664426,
+            "net_pips": 18.47759200000266,
+            "stressed_net_pips": 15.805184000003806,
+            "fit_mean": [
+              -0.060263827888225395
+            ],
+            "fit_sd": [
+              0.8719305880146603
+            ],
+            "weights": [
+              -0.1830270473064758,
+              0.182014549143777
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -79.18478574930256,
+            "forecast_error_squared": 0.3620743915591019,
+            "net_pips": 18.47759200000266,
+            "stressed_net_pips": 15.805184000003806,
+            "fit_mean": [
+              -0.06026382788822537,
+              0.06842105263157897
+            ],
+            "fit_sd": [
+              0.8719305880146602,
+              0.1836834564906858
+            ],
+            "weights": [
+              -0.18302704730647576,
+              0.11155886800080267,
+              0.22675874765299675
+            ]
+          }
+        },
+        {
+          "release_utc": "2022-12-13T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 20,
+          "decision_utc": "2022-12-13T13:45:00+00:00",
+          "target_end_ms": 1670940960000,
+          "initial_reaction_pips": -204.80000000000018,
+          "surprise_percentage_points": -0.2,
+          "scale_pips": 129.3745483083901,
+          "remaining_mid_pips": -30.19999999999925,
+          "observed_net_pips": [
+            -32.51817599999975,
+            27.88182399999875
+          ],
+          "observed_stressed_net_pips": [
+            -34.83635200000025,
+            25.563647999998253
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1670881500183,
+          "prospective_cost_pips": 2.3717999999993173,
+          "prospective_entry_half_spread_pips": 0.19999999999953388,
+          "prospective_fee_slippage_pips": 1.6217999999999997,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -51.79072821568503,
+            "forecast_error_squared": 0.027850749558830126,
+            "net_pips": 27.88182399999875,
+            "stressed_net_pips": 25.563647999998253,
+            "fit_mean": [
+              -0.18008990926387197
+            ],
+            "fit_sd": [
+              0.9975255929442765
+            ],
+            "weights": [
+              -0.18484024703689744,
+              0.15321201097528195
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -76.58621950490259,
+            "forecast_error_squared": 0.1285524223289898,
+            "net_pips": 27.88182399999875,
+            "stressed_net_pips": 25.563647999998253,
+            "fit_mean": [
+              -0.18008990926387197,
+              0.055000000000000014
+            ],
+            "fit_sd": [
+              0.9975255929442765,
+              0.1883480820183736
+            ],
+            "weights": [
+              -0.18484024703689744,
+              0.08116348658374868,
+              0.21640457491630352
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-01-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 21,
+          "decision_utc": "2023-01-12T13:45:00+00:00",
+          "target_end_ms": 1673532960000,
+          "initial_reaction_pips": -30.200000000002092,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 66.83243972802485,
+          "remaining_mid_pips": -4.950000000000898,
+          "observed_net_pips": [
+            -7.762352000001182,
+            2.137648000000614
+          ],
+          "observed_stressed_net_pips": [
+            -10.574704000001466,
+            -0.67470399999967
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1673480700022,
+          "prospective_cost_pips": 2.7629460000000456,
+          "prospective_entry_half_spread_pips": 0.6500000000002615,
+          "prospective_fee_slippage_pips": 1.562946,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -14.451381606096742,
+            "forecast_error_squared": 0.020211516077678068,
+            "net_pips": 2.137648000000614,
+            "stressed_net_pips": -0.67470399999967,
+            "fit_mean": [
+              -0.24689518481652697
+            ],
+            "fit_sd": [
+              1.01829883828435
+            ],
+            "weights": [
+              -0.18715408130543004,
+              0.14445750371126878
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -16.545035406866624,
+            "forecast_error_squared": 0.030100210135611198,
+            "net_pips": 2.137648000000614,
+            "stressed_net_pips": -0.67470399999967,
+            "fit_mean": [
+              -0.24689518481652697,
+              0.04285714285714287
+            ],
+            "fit_sd": [
+              1.0182988382843499,
+              0.191662969499982
+            ],
+            "weights": [
+              -0.18715408130543001,
+              0.07381656181194644,
+              0.20369133210003065
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-02-14T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 22,
+          "decision_utc": "2023-02-14T13:45:00+00:00",
+          "target_end_ms": 1676384160000,
+          "initial_reaction_pips": 33.899999999999864,
+          "surprise_percentage_points": 0.2,
+          "scale_pips": 76.59077947116202,
+          "remaining_mid_pips": 16.949999999999932,
+          "observed_net_pips": [
+            14.40988599999966,
+            -19.490114000000204
+          ],
+          "observed_stressed_net_pips": [
+            11.869771999999386,
+            -22.030228000000477
+          ],
+          "prior_exit_spread_allowance_pips": 1.099999999999568,
+          "cost_fit_end_max_ms": 1676324700079,
+          "prospective_cost_pips": 2.6380799999993294,
+          "prospective_entry_half_spread_pips": 0.49999999999954525,
+          "prospective_fee_slippage_pips": 1.5880800000000002,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -6.388743298484869,
+            "forecast_error_squared": 0.09285428618229478,
+            "net_pips": -19.490114000000204,
+            "stressed_net_pips": -22.030228000000477,
+            "fit_mean": [
+              -0.2562125112372141
+            ],
+            "fit_sd": [
+              0.9958023355604739
+            ],
+            "weights": [
+              -0.18201370616489856,
+              0.14050138816513577
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "LONG",
+            "forecast_pips": 2.8018840094476913,
+            "forecast_error_squared": 0.03412276729865965,
+            "net_pips": 14.40988599999966,
+            "stressed_net_pips": 11.869771999999386,
+            "fit_mean": [
+              -0.2562125112372141,
+              0.04090909090909092
+            ],
+            "fit_sd": [
+              0.9958023355604739,
+              0.1874690057027389
+            ],
+            "weights": [
+              -0.18201370616489856,
+              0.07165817845353377,
+              0.19833097147362075
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-08-10T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 23,
+          "decision_utc": "2023-08-10T12:45:00+00:00",
+          "target_end_ms": 1691673360000,
+          "initial_reaction_pips": -2.3500000000012733,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 8.062645347526212,
+          "remaining_mid_pips": -5.649999999999977,
+          "observed_net_pips": [
+            -8.124813999999295,
+            3.175186000000659
+          ],
+          "observed_stressed_net_pips": [
+            -10.599627999998614,
+            0.7003720000013411
+          ],
+          "prior_exit_spread_allowance_pips": 0.8000000000009777,
+          "cost_fit_end_max_ms": 1691620200146,
+          "prospective_cost_pips": 2.5254919999995566,
+          "prospective_entry_half_spread_pips": 0.39999999999906777,
+          "prospective_fee_slippage_pips": 1.725492,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": -1.402434351653884,
+            "forecast_error_squared": 0.27753968175388727,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.22582883574753806
+            ],
+            "fit_sd": [
+              0.9842855119482404
+            ],
+            "weights": [
+              -0.1644780662223957,
+              0.14191945773661124
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -2.6233381338558943,
+            "forecast_error_squared": 0.14092002002842413,
+            "net_pips": 3.175186000000659,
+            "stressed_net_pips": 0.7003720000013411,
+            "fit_mean": [
+              -0.22582883574753806,
+              0.047826086956521754
+            ],
+            "fit_sd": [
+              0.9842855119482404,
+              0.18619663569881617
+            ],
+            "weights": [
+              -0.1644780662223957,
+              0.07297601777497495,
+              0.19652346278691446
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-10-12T12:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 24,
+          "decision_utc": "2023-10-12T12:45:00+00:00",
+          "target_end_ms": 1697116560000,
+          "initial_reaction_pips": -1.1000000000024102,
+          "surprise_percentage_points": 0.1,
+          "scale_pips": 4.264533972192027,
+          "remaining_mid_pips": -2.2499999999993747,
+          "observed_net_pips": [
+            -4.689697999999636,
+            -0.18969800000088677
+          ],
+          "observed_stressed_net_pips": [
+            -7.129395999999897,
+            -2.6293960000011483
+          ],
+          "prior_exit_spread_allowance_pips": 0.7000000000005002,
+          "cost_fit_end_max_ms": 1697063400695,
+          "prospective_cost_pips": 2.539968000000739,
+          "prospective_entry_half_spread_pips": 0.40000000000048885,
+          "prospective_fee_slippage_pips": 1.7899679999999998,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": -0.8148693940190167,
+            "forecast_error_squared": 0.11325038731040346,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.22856378483120796
+            ],
+            "fit_sd": [
+              0.9636506589133769
+            ],
+            "weights": [
+              -0.18682325349359596,
+              0.13964778387228685
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "WAIT",
+            "forecast_pips": -0.5382321153153975,
+            "forecast_error_squared": 0.16111893826592597,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.2285637848312079,
+              0.04166666666666668
+            ],
+            "fit_sd": [
+              0.963650658913377,
+              0.18465433171800286
+            ],
+            "weights": [
+              -0.18682325349359596,
+              0.07063414273407692,
+              0.19868389956245838
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-11-14T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 25,
+          "decision_utc": "2023-11-14T13:45:00+00:00",
+          "target_end_ms": 1699971360000,
+          "initial_reaction_pips": -75.75000000000216,
+          "surprise_percentage_points": -0.1,
+          "scale_pips": 36.65039222164027,
+          "remaining_mid_pips": -13.899999999998158,
+          "observed_net_pips": [
+            -16.209485999997703,
+            11.590513999998613
+          ],
+          "observed_stressed_net_pips": [
+            -18.518971999997248,
+            9.281027999999068
+          ],
+          "prior_exit_spread_allowance_pips": 0.7000000000005002,
+          "cost_fit_end_max_ms": 1699911000254,
+          "prospective_cost_pips": 2.411154000000023,
+          "prospective_entry_half_spread_pips": 0.24999999999977263,
+          "prospective_fee_slippage_pips": 1.811154,
+          "reaction": {
+            "action": "SHORT",
+            "forecast_pips": -17.118043255208953,
+            "forecast_error_squared": 0.007709505122297225,
+            "net_pips": 11.590513999998613,
+            "stressed_net_pips": 9.281027999999068,
+            "fit_mean": [
+              -0.22973889072173542
+            ],
+            "fit_sd": [
+              0.944198511807614
+            ],
+            "weights": [
+              -0.2004546223433414,
+              0.13702736213895533
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -17.96279949691408,
+            "forecast_error_squared": 0.012288348700319031,
+            "net_pips": 11.590513999998613,
+            "stressed_net_pips": 9.281027999999068,
+            "fit_mean": [
+              -0.22973889072173537,
+              0.04400000000000001
+            ],
+            "fit_sd": [
+              0.944198511807614,
+              0.1812843070979946
+            ],
+            "weights": [
+              -0.2004546223433414,
+              0.07060843650122164,
+              0.1917050865744563
+            ]
+          }
+        },
+        {
+          "release_utc": "2023-12-12T13:30:00Z",
+          "state": "FORECAST",
+          "prior_resolved_events": 26,
+          "decision_utc": "2023-12-12T13:45:00+00:00",
+          "target_end_ms": 1702390560000,
+          "initial_reaction_pips": 43.250000000000455,
+          "surprise_percentage_points": 0.0,
+          "scale_pips": 33.4799006868291,
+          "remaining_mid_pips": -21.54999999999916,
+          "observed_net_pips": [
+            -24.044193999998477,
+            19.05580599999984
+          ],
+          "observed_stressed_net_pips": [
+            -26.538387999997795,
+            16.561612000000522
+          ],
+          "prior_exit_spread_allowance_pips": 0.7999999999981355,
+          "cost_fit_end_max_ms": 1702338300576,
+          "prospective_cost_pips": 2.5467799999981358,
+          "prospective_entry_half_spread_pips": 0.39999999999906777,
+          "prospective_fee_slippage_pips": 1.74678,
+          "reaction": {
+            "action": "WAIT",
+            "forecast_pips": 0.14127322533264228,
+            "forecast_error_squared": 0.41976069233064983,
+            "net_pips": 0.0,
+            "stressed_net_pips": 0.0,
+            "fit_mean": [
+              -0.30039610449127124
+            ],
+            "fit_sd": [
+              0.9909757807717535
+            ],
+            "weights": [
+              -0.20733172312771797,
+              0.13166698942344676
+            ]
+          },
+          "reaction_plus_surprise": {
+            "action": "SHORT",
+            "forecast_pips": -4.74689960571537,
+            "forecast_error_squared": 0.2518897656113608,
+            "net_pips": 19.05580599999984,
+            "stressed_net_pips": 16.561612000000522,
+            "fit_mean": [
+              -0.3003961044912712,
+              0.03846153846153847
+            ],
+            "fit_sd": [
+              0.9909757807717535,
+              0.17990793174656156
+            ],
+            "weights": [
+              -0.20733172312771797,
+              0.06596826385617528,
+              0.18918137962193943
+            ]
+          }
+        }
+      ],
+      "summary": {
+        "reaction": {
+          "forecasts": 21,
+          "resolved_forecasts": 21,
+          "mse": 1.0835281202258293,
+          "zero_movement_mse": 1.0908619850904264,
+          "selected": 12,
+          "actions": {
+            "SHORT": 9,
+            "WAIT": 9,
+            "LONG": 3
+          },
+          "resolved_signals": 12,
+          "unresolved_signals": 0,
+          "net_per_resolved_signal_pips": 5.6971053333335275,
+          "stress_per_resolved_signal_pips": 3.6108773333336837,
+          "net_per_resolved_forecast_pips": 3.255488761904873,
+          "stress_per_resolved_forecast_pips": 2.0633584761906762,
+          "total_observed_net_pips": 68.36526400000233,
+          "total_observed_stressed_pips": 43.3305280000042
+        },
+        "reaction_plus_surprise": {
+          "forecasts": 21,
+          "resolved_forecasts": 21,
+          "mse": 1.0294869038243448,
+          "zero_movement_mse": 1.0908619850904264,
+          "selected": 14,
+          "actions": {
+            "SHORT": 9,
+            "WAIT": 7,
+            "LONG": 5
+          },
+          "resolved_signals": 14,
+          "unresolved_signals": 0,
+          "net_per_resolved_signal_pips": 9.603729142857226,
+          "stress_per_resolved_signal_pips": 7.514601142857407,
+          "net_per_resolved_forecast_pips": 6.40248609523815,
+          "stress_per_resolved_forecast_pips": 5.009734095238271,
+          "total_observed_net_pips": 134.45220800000115,
+          "total_observed_stressed_pips": 105.2044160000037
+        }
+      },
+      "surprise_minus_reaction": {
+        "forecast_error_squared": {
+          "n": 21,
+          "mean": -0.05404121640148455,
+          "by_quarter": {
+            "2021-Q1": {
+              "events": 2,
+              "mean": 0.060719775995428715
+            },
+            "2021-Q2": {
+              "events": 2,
+              "mean": -0.0881611817067846
+            },
+            "2021-Q4": {
+              "events": 2,
+              "mean": 0.0002111492958086665
+            },
+            "2022-Q1": {
+              "events": 3,
+              "mean": 0.02276199424369962
+            },
+            "2022-Q2": {
+              "events": 1,
+              "mean": 0.02398160020744078
+            },
+            "2022-Q3": {
+              "events": 2,
+              "mean": -0.4236663344941028
+            },
+            "2022-Q4": {
+              "events": 3,
+              "mean": -0.008151308937835102
+            },
+            "2023-Q1": {
+              "events": 2,
+              "mean": -0.024421412412851
+            },
+            "2023-Q3": {
+              "events": 1,
+              "mean": -0.13661966172546314
+            },
+            "2023-Q4": {
+              "events": 3,
+              "mean": -0.03847451072858158
+            }
+          },
+          "leave_one_date_out_mean_range": [
+            -0.06408186023368165,
+            -0.01651049442452531
+          ]
+        },
+        "net_pips": {
+          "n": 21,
+          "mean": 3.1469973333332777,
+          "by_quarter": {
+            "2021-Q1": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2021-Q2": {
+              "events": 2,
+              "mean": 0.897319999999585
+            },
+            "2021-Q4": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2022-Q1": {
+              "events": 3,
+              "mean": 0.0
+            },
+            "2022-Q2": {
+              "events": 1,
+              "mean": 0.0
+            },
+            "2022-Q3": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2022-Q4": {
+              "events": 3,
+              "mean": 2.7204373333330985
+            },
+            "2023-Q1": {
+              "events": 2,
+              "mean": 16.949999999999932
+            },
+            "2023-Q3": {
+              "events": 1,
+              "mean": 3.175186000000659
+            },
+            "2023-Q4": {
+              "events": 3,
+              "mean": 6.35193533333328
+            }
+          },
+          "leave_one_date_out_mean_range": [
+            1.609347199999948,
+            3.304347199999941
+          ]
+        },
+        "stressed_net_pips": {
+          "n": 21,
+          "mean": 2.946375619047595,
+          "by_quarter": {
+            "2021-Q1": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2021-Q2": {
+              "events": 2,
+              "mean": 0.09463999999922401
+            },
+            "2021-Q4": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2022-Q1": {
+              "events": 3,
+              "mean": 0.0
+            },
+            "2022-Q2": {
+              "events": 1,
+              "mean": 0.0
+            },
+            "2022-Q3": {
+              "events": 2,
+              "mean": 0.0
+            },
+            "2022-Q4": {
+              "events": 3,
+              "mean": 3.5075413333331062
+            },
+            "2023-Q1": {
+              "events": 2,
+              "mean": 16.949999999999932
+            },
+            "2023-Q3": {
+              "events": 1,
+              "mean": 0.7003720000013411
+            },
+            "2023-Q4": {
+              "events": 3,
+              "mean": 5.5205373333335075
+            }
+          },
+          "leave_one_date_out_mean_range": [
+            1.3986943999999817,
+            3.0936943999999746
+          ]
+        }
+      }
+    }
+  ]
+}

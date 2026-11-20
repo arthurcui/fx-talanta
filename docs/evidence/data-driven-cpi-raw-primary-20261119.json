@@ -1,0 +1,60 @@
+{
+  "schema": "cpi-raw-tick-audit/1",
+  "panel": "primary",
+  "study_sha256": "d6af776f854c26932cbd57fea9a0267633c874242d64451fb822459cd4832202",
+  "raw_acquisition_receipt_sha256": "5d392672562331bff0ce577b629c2e2955e2df0428812061f3aeb5b8bb3334cd",
+  "verifier_sha256": "0c463f5309aacbfe1bdd510cfc7af8106bbc958278eb8be2e4cbe96cb966992e",
+  "rule": "First, middle and last resolved forward forecast by release date for each pair.",
+  "checked": "Reconstruct pre-release and entry quotes, 60-minute scale and first exit from raw ticks. Verify both directions at base and doubled costs, projected fees and both models' realized actions.",
+  "samples": [
+    {
+      "symbol": "EURUSD",
+      "release_utc": "2024-12-11T13:30:00+00:00",
+      "quote_age_ms": 308,
+      "archive_sha256": "a4dd430ed823a7671dd012faff1eda56f46a7cc54dd7bdb5cd5dc19db3eda3c5",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 1.1084466677857563e-12
+    },
+    {
+      "symbol": "EURUSD",
+      "release_utc": "2025-05-13T12:30:00+00:00",
+      "quote_age_ms": 585,
+      "archive_sha256": "3ce49d7b44e8b17c942ad2d5e77e317c023a5884f090c086806b888dae633f77",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 1.1084466677857563e-12
+    },
+    {
+      "symbol": "EURUSD",
+      "release_utc": "2025-09-11T12:30:00+00:00",
+      "quote_age_ms": 320,
+      "archive_sha256": "d3a6310bd8427b6d9ea2d68c0edf5da2c469511a61b957b0a0d41c45dc9d9310",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 1.1119993814645568e-12
+    },
+    {
+      "symbol": "USDJPY",
+      "release_utc": "2024-07-11T12:30:00+00:00",
+      "quote_age_ms": 1926,
+      "archive_sha256": "c51099083f5bba55e78f79454044e615a39bc90aadf42c2f46926812ff2f20b7",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 4.440892098500626e-16
+    },
+    {
+      "symbol": "USDJPY",
+      "release_utc": "2025-01-15T13:30:00+00:00",
+      "quote_age_ms": 495,
+      "archive_sha256": "72834b8a2d3c553e76018a8a3724af64ac30de4ec7211875378887b73232a896",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 2.8421709430404007e-12
+    },
+    {
+      "symbol": "USDJPY",
+      "release_utc": "2025-09-11T12:30:00+00:00",
+      "quote_age_ms": 460,
+      "archive_sha256": "d2ea8807ce2054b3aeb3ea8e89775233ac6dcbc0b2a0db8c04f995be00084a59",
+      "comparisons": 12,
+      "largest_absolute_discrepancy": 0.0
+    }
+  ],
+  "verified": true
+}

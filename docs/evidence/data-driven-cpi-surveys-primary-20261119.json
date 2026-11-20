@@ -1,0 +1,715 @@
+{
+  "schema": "point-in-time-cpi-surveys/1",
+  "panel": "primary",
+  "plan_sha256": "f6cf58275608bbc6573658626b7ae67dc0e680aabdbff12805d6b46a135a32d6",
+  "official_release_dates": [
+    "2024-01-11",
+    "2024-02-13",
+    "2024-03-12",
+    "2024-04-10",
+    "2024-05-15",
+    "2024-06-12",
+    "2024-07-11",
+    "2024-08-14",
+    "2024-09-11",
+    "2024-10-10",
+    "2024-11-13",
+    "2024-12-11",
+    "2025-01-15",
+    "2025-02-12",
+    "2025-03-12",
+    "2025-04-10",
+    "2025-05-13",
+    "2025-06-11",
+    "2025-07-15",
+    "2025-08-12",
+    "2025-09-11"
+  ],
+  "unavailable": [],
+  "source_policy": "Use the market Consensus column from a dated pre-release Scotiabank Global Week Ahead calendar for exact release, US headline CPI YoY, using latest eligible issue within 14 days. If unavailable, use ALM First's pre-release daily survey with blank actual. If both unavailable use dated Scotiabank Daily Points survey, then Wells Fargo weekly explicitly identified consensus. Log disagreements and missing rows. Never choose the source using the released value or FX price. Prefer printed date plus conservative end-of-day bound, require PDF document creation/modification to precede release where present. Original BLS archive supplies initial actual, reference period and local embargo time.",
+  "availability": "Publisher-dated archival evidence. Conservative issue-day bound and PDF metadata, where available. No contemporaneous HTTP receipt is claimed.",
+  "events": [
+    {
+      "release_date": "2024-01-11",
+      "release_utc": "2024-01-11T13:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_01112024.htm",
+      "actual_pct": 3.4,
+      "reference_period": "2023-12",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "3.2",
+      "vintage_utc": "2024-01-06T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240105.pdf",
+      "evidence": {
+        "publication_date": "2024-01-05",
+        "page": 7,
+        "pdf_created_utc": "2024-01-05T22:13:50Z",
+        "pdf_modified_utc": "2024-01-05T22:18:53Z",
+        "source_sha256": "f5d40687084e485f8b565d7833b14c3b3c429732d6340b0012bfda3bd08f9267",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 01-11 08:30 CPI (y/y) Dec 3.3 3.2 3.1"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "3.20",
+          "vintage_utc": "2024-01-11T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/january-10-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-01-10",
+            "normalized_source_excerpt_sha256": "c6823e661feab9f4e498b99c4e6a93b5accd91f411c33b1135d675e0c637c755",
+            "header": "Date | Event | Surv(M) | Actual | Prior | Revised",
+            "row": "01/11/24 | CPI YoY | 3.20% | \u2014 | 3.10% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-02-13",
+      "release_utc": "2024-02-13T13:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_02132024.htm",
+      "actual_pct": 3.1,
+      "reference_period": "2024-01",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.9",
+      "vintage_utc": "2024-02-10T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240209.pdf",
+      "evidence": {
+        "publication_date": "2024-02-09",
+        "page": 6,
+        "pdf_created_utc": "2024-02-09T21:46:37Z",
+        "pdf_modified_utc": "2024-02-09T21:49:45Z",
+        "source_sha256": "022755d25231ef378107eb77526061c98139bc425049891e8d793451fb2fe73d",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 02-13 08:30 CPI (y/y) Jan 2.8 2.9 3.4"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.90",
+          "vintage_utc": "2024-02-13T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/february-12-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-02-12",
+            "normalized_source_excerpt_sha256": "3053173f850d2b4323d7da90fe5c459accf431b0a923ad830440f08b31aad518",
+            "header": "Date | Event | Surv(M) | Actual | Prior | Revised",
+            "row": "02/13/24 | CPI YoY | 2.90% | \u2014 | 3.40% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-03-12",
+      "release_utc": "2024-03-12T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_03122024.htm",
+      "actual_pct": 3.2,
+      "reference_period": "2024-02",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "3.1",
+      "vintage_utc": "2024-03-09T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240308.pdf",
+      "evidence": {
+        "publication_date": "2024-03-08",
+        "page": 6,
+        "pdf_created_utc": "2024-03-08T22:06:24Z",
+        "pdf_modified_utc": "2024-03-08T22:08:41Z",
+        "source_sha256": "85f68c20dc4deb5d49b4749505e863ffe93fd524a14ab1541c2fc091d55b9419",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 03-12 08:30 CPI (y/y) Feb 3.0 3.1 3.1"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "3.10",
+          "vintage_utc": "2024-03-12T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/march-11-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-03-11",
+            "normalized_source_excerpt_sha256": "cfd4217b36f59e10625bcb9b1023ccc90a7a1401e42b6d48706ce6b5819e9b0e",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "3/12/2024 | CPI YoY | 3.10% | \u2014 | 3.10% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-04-10",
+      "release_utc": "2024-04-10T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_04102024.htm",
+      "actual_pct": 3.5,
+      "reference_period": "2024-03",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "3.4",
+      "vintage_utc": "2024-04-06T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240405.pdf",
+      "evidence": {
+        "publication_date": "2024-04-05",
+        "page": 7,
+        "pdf_created_utc": "2024-04-05T23:04:10Z",
+        "pdf_modified_utc": "2024-04-05T23:08:02Z",
+        "source_sha256": "80ddc28dffaa943e7facf5be66ccb14b17375ec4375d1ff44472505215f1f571",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 04-10 08:30 CPI (y/y) Mar 3.5 3.4 3.2"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "3.40",
+          "vintage_utc": "2024-04-10T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/april-9-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-04-09",
+            "normalized_source_excerpt_sha256": "02505eb0adfa3b8bdc699b162ed364f5c29388c18135948396091197f3fbb65a",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "4/10/2024 | CPI YoY | 3.40% | \u2014 | 3.20% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-05-15",
+      "release_utc": "2024-05-15T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_05152024.htm",
+      "actual_pct": 3.4,
+      "reference_period": "2024-04",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "3.4",
+      "vintage_utc": "2024-05-11T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240510.pdf",
+      "evidence": {
+        "publication_date": "2024-05-10",
+        "page": 9,
+        "pdf_created_utc": "2024-05-10T21:43:18Z",
+        "pdf_modified_utc": "2024-05-10T21:46:42Z",
+        "source_sha256": "00085857847b6029d1e7c8fe5e2a365e0d907587a7ed0619421123ef560802f4",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 05-15 08:30 CPI (y/y) Apr 3.4 3.4 3.5"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "3.40",
+          "vintage_utc": "2024-05-15T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/may-14-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-05-14",
+            "normalized_source_excerpt_sha256": "4e63e44dbfbbf66932f4e41496eb680325e87029ec2ee57e3945e5720e524509",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "5/15/2024 | CPI YoY | 3.40% | \u2014 | 3.50% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-06-12",
+      "release_utc": "2024-06-12T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_06122024.htm",
+      "actual_pct": 3.3,
+      "reference_period": "2024-05",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "3.4",
+      "vintage_utc": "2024-06-08T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240607.pdf",
+      "evidence": {
+        "publication_date": "2024-06-07",
+        "page": 7,
+        "pdf_created_utc": "2024-06-07T22:01:49Z",
+        "pdf_modified_utc": "2024-06-07T22:05:25Z",
+        "source_sha256": "22c392266328f1b5b76289b272588c4e621a1390d392ca06447b03978ba78ae2",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 06-12 08:30 CPI (y/y) May 3.5 3.4 3.4"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "3.40",
+          "vintage_utc": "2024-06-12T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/june-11-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-06-11",
+            "normalized_source_excerpt_sha256": "1e942bd11247e7ffaf299a4657bef5b27be7c9e02fe6048d297dd68e30610f11",
+            "header": "Date | Event | Surv(M) | Actual | Prior | Revised",
+            "row": "06/12/24 | CPI YoY | 3.40% | \u2014 | 3.40% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-07-11",
+      "release_utc": "2024-07-11T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_07112024.htm",
+      "actual_pct": 3,
+      "reference_period": "2024-06",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "3.1",
+      "vintage_utc": "2024-07-05T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240704.pdf",
+      "evidence": {
+        "publication_date": "2024-07-04",
+        "page": 7,
+        "pdf_created_utc": "2024-07-04T18:55:23Z",
+        "pdf_modified_utc": "2024-07-04T18:59:26Z",
+        "source_sha256": "46b8654511fe2cd046128a55a6afbf514638afc2fa9b1437b591485c3a8de2ae",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 07-11 08:30 CPI (y/y) Jun 3.0 3.1 3.3"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "3.10",
+          "vintage_utc": "2024-07-11T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/july-10-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-07-10",
+            "normalized_source_excerpt_sha256": "5f14d65622432adae67c0f5325e7b42a5852129f948092c96f1b669b6532e6c2",
+            "header": "Date | Event | Surv(M) | Actual | Prior | Revised",
+            "row": "07/11/24 | CPI YoY | 3.10% | \u2014 | 3.30% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-08-14",
+      "release_utc": "2024-08-14T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_08142024.htm",
+      "actual_pct": 2.9,
+      "reference_period": "2024-07",
+      "source": "ALM First daily",
+      "consensus_pct": "3.00",
+      "vintage_utc": "2024-08-14T12:00:00Z",
+      "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/august-13-2024-headlines",
+      "evidence": {
+        "publication_date": "2024-08-13",
+        "normalized_source_excerpt_sha256": "c48efaa8aafe23384d0b39fa33e7c5d6a5bdd785a3bde951ea24b144ec76fec4",
+        "header": "Date | Event | Survey | Actual | Prior | Revised",
+        "row": "8/14/2024 | CPI YoY | 3.00% | \u2014 | 3.00% | \u2014"
+      },
+      "alternative_vintages": []
+    },
+    {
+      "release_date": "2024-09-11",
+      "release_utc": "2024-09-11T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_09112024.htm",
+      "actual_pct": 2.5,
+      "reference_period": "2024-08",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.6",
+      "vintage_utc": "2024-09-11T12:21:13Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20240906.pdf",
+      "evidence": {
+        "publication_date": "2024-09-06",
+        "page": 8,
+        "pdf_created_utc": "2024-09-11T12:13:51Z",
+        "pdf_modified_utc": "2024-09-11T12:21:13Z",
+        "source_sha256": "017df89e81055768cbe52423dfc9a7af9f35c9e93fa792b254dbdab65d1b19a7",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 09-11 08:30 CPI (y/y) Aug 2.6 2.6 2.9"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.50",
+          "vintage_utc": "2024-09-11T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/september-10-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-09-10",
+            "normalized_source_excerpt_sha256": "1a2c1dac01247bbf2455ffae96081bfcdb41e14a4b0f2b83de08b941b30e0665",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "9/11/2024 | CPI YoY | 2.50% | \u2014 | 2.90% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-10-10",
+      "release_utc": "2024-10-10T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_10102024.htm",
+      "actual_pct": 2.4,
+      "reference_period": "2024-09",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.3",
+      "vintage_utc": "2024-10-05T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20241004.pdf",
+      "evidence": {
+        "publication_date": "2024-10-04",
+        "page": 7,
+        "pdf_created_utc": "2024-10-04T22:10:53Z",
+        "pdf_modified_utc": "2024-10-04T22:13:55Z",
+        "source_sha256": "2a118973928ec3138aa244afc80557f0380188bd8d7cbc75f4e6fdbbd9544f72",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 10-10 08:30 CPI (y/y) Sep 2.3 2.3 2.5"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.30",
+          "vintage_utc": "2024-10-10T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/october-9-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-10-09",
+            "normalized_source_excerpt_sha256": "2e8265a192ea7c0f7d1f4a95a71873415108c9ea446f207dbd6c634d5bc9f798",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "10/10/2024 | CPI YoY | 2.30% | \u2014 | 2.50% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-11-13",
+      "release_utc": "2024-11-13T13:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_11132024.htm",
+      "actual_pct": 2.6,
+      "reference_period": "2024-10",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.6",
+      "vintage_utc": "2024-11-09T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20241108.pdf",
+      "evidence": {
+        "publication_date": "2024-11-08",
+        "page": 9,
+        "pdf_created_utc": "2024-11-09T00:15:52Z",
+        "pdf_modified_utc": "2024-11-09T00:18:47Z",
+        "source_sha256": "0c8eb17fb4b3c119e11561e0bb815656e042a0d94fe30907f58aa145e10c72e8",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 11-13 08:30 CPI (y/y) Oct 2.6 2.6 2.4"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.60",
+          "vintage_utc": "2024-11-13T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/november-12-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-11-12",
+            "normalized_source_excerpt_sha256": "a7ac3c192ef6f5068fac4dcc46850861a905daabdcb39ae4097c1117eeb5c8fa",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "11/13/2024 | CPI YoY | 2.60% | \u2014 | 2.40% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2024-12-11",
+      "release_utc": "2024-12-11T13:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_12112024.htm",
+      "actual_pct": 2.7,
+      "reference_period": "2024-11",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.7",
+      "vintage_utc": "2024-12-07T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20241206.pdf",
+      "evidence": {
+        "publication_date": "2024-12-06",
+        "page": 7,
+        "pdf_created_utc": "2024-12-06T23:28:29Z",
+        "pdf_modified_utc": "2024-12-06T23:33:04Z",
+        "source_sha256": "ff27c39e2a232edb28c1c513e869a496ad78ea800304d872aff90dc30a629478",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 12-11 08:30 CPI (y/y) Nov 2.7 2.7 2.6"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.70",
+          "vintage_utc": "2024-12-11T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/december-10-2024-headlines",
+          "evidence": {
+            "publication_date": "2024-12-10",
+            "normalized_source_excerpt_sha256": "6f561533dc162945e23c999de0481ab80993c16fc2a4b678eef4d258ed7a646c",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "12/11/2024 | CPI YoY | 2.70% | \u2014 | 2.60% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2025-01-15",
+      "release_utc": "2025-01-15T13:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_01152025.htm",
+      "actual_pct": 2.9,
+      "reference_period": "2024-12",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.9",
+      "vintage_utc": "2025-01-11T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250110.pdf",
+      "evidence": {
+        "publication_date": "2025-01-10",
+        "page": 8,
+        "pdf_created_utc": "2025-01-11T00:25:15Z",
+        "pdf_modified_utc": "2025-01-11T00:27:57Z",
+        "source_sha256": "698f5000b198db1ff182ca49b6c17b350607980c351fc4cb648622c77675adff",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 01-15 08:30 CPI (y/y) Dec 2.9 2.9 2.7"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.90",
+          "vintage_utc": "2025-01-15T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/january-14-2025-headlines",
+          "evidence": {
+            "publication_date": "2025-01-14",
+            "normalized_source_excerpt_sha256": "b61ce923c1c315adeeb9c309b0692d8cfa0929bd09e804844673b95ace8fdeeb",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "1/15/2025 | CPI YoY | 2.90% | \u2014 | 2.70% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2025-02-12",
+      "release_utc": "2025-02-12T13:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_02122025.htm",
+      "actual_pct": 3,
+      "reference_period": "2025-01",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.9",
+      "vintage_utc": "2025-02-08T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250207.pdf",
+      "evidence": {
+        "publication_date": "2025-02-07",
+        "page": 10,
+        "pdf_created_utc": "2025-02-07T22:50:09Z",
+        "pdf_modified_utc": "2025-02-07T22:58:32Z",
+        "source_sha256": "774738e5ca47311a5ad8e89e5ed3c762ea8658c0502a66e2718479a1e14b0367",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 02-12 08:30 CPI (y/y) Jan 2.8 2.9 2.9"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.90",
+          "vintage_utc": "2025-02-12T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/february-11-2025-headlines",
+          "evidence": {
+            "publication_date": "2025-02-11",
+            "normalized_source_excerpt_sha256": "c82c11e297c4ebfdd26141efb66babcc5e97c08e48a872dad44933510b9e57e6",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "2/12/2025 | CPI YoY | 2.90% | \u2014 | 2.90% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2025-03-12",
+      "release_utc": "2025-03-12T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_03122025.htm",
+      "actual_pct": 2.8,
+      "reference_period": "2025-02",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.9",
+      "vintage_utc": "2025-03-08T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250307.pdf",
+      "evidence": {
+        "publication_date": "2025-03-07",
+        "page": 7,
+        "pdf_created_utc": "2025-03-07T22:54:14Z",
+        "pdf_modified_utc": "2025-03-07T22:57:19Z",
+        "source_sha256": "3850a7151e9d8f9cf97f8376cec8cbc0616b7bbd3b5dcac03a06793dcc3f6d8f",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 03-12 08:30 CPI (y/y) Feb 2.9 2.9 3.0"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.90",
+          "vintage_utc": "2025-03-12T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/march-11-2025-headlines",
+          "evidence": {
+            "publication_date": "2025-03-11",
+            "normalized_source_excerpt_sha256": "e8f0637b4ae791cd42374e123e468bf412f1bc1b881fefd25ad078ead9b3b1c7",
+            "header": "Date | Event | Surv(M) | Actual | Prior",
+            "row": "03/12/25 | CPI YoY | 2.90% | \u2014 | 3.00%"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2025-04-10",
+      "release_utc": "2025-04-10T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_04102025.htm",
+      "actual_pct": 2.4,
+      "reference_period": "2025-03",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.6",
+      "vintage_utc": "2025-04-05T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250404.pdf",
+      "evidence": {
+        "publication_date": "2025-04-04",
+        "page": 6,
+        "pdf_created_utc": "2025-04-04T23:19:47Z",
+        "pdf_modified_utc": "2025-04-04T23:22:46Z",
+        "source_sha256": "696b190380e2769ab83f05eda0a63927e7308185b6e4554c7c45f1bf6a48607f",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 04-10 08:30 CPI (y/y) Mar 2.5 2.6 2.8"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.50",
+          "vintage_utc": "2025-04-10T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/april-9-2025-headlines",
+          "evidence": {
+            "publication_date": "2025-04-09",
+            "normalized_source_excerpt_sha256": "92d347655bf5c1193f8a653bde3ffa71343e046ee2192215af856f4eaa59569f",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "4/10/2025 | CPI YoY | 2.50% | \u2014 | 2.80% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2025-05-13",
+      "release_utc": "2025-05-13T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_05132025.htm",
+      "actual_pct": 2.3,
+      "reference_period": "2025-04",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.4",
+      "vintage_utc": "2025-05-10T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250509.pdf",
+      "evidence": {
+        "publication_date": "2025-05-09",
+        "page": 6,
+        "pdf_created_utc": "2025-05-09T22:12:05Z",
+        "pdf_modified_utc": "2025-05-09T22:14:46Z",
+        "source_sha256": "f7b76cd5acdf06200a5281f60bec7e4a100a80e57fc7b5c6ffce87b1c2fcdaf1",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 05-13 08:30 CPI (y/y) Apr 2.4 2.4 2.4"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.40",
+          "vintage_utc": "2025-05-13T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/may-12-2025-headlines",
+          "evidence": {
+            "publication_date": "2025-05-12",
+            "normalized_source_excerpt_sha256": "0cab5cd503989f5a0974403a97f0311f7e5d70e4790bde8420f44ba19f9fee91",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "5/13/2025 | CPI YoY | 2.40% | \u2014 | 2.40% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2025-06-11",
+      "release_utc": "2025-06-11T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_06112025.htm",
+      "actual_pct": 2.4,
+      "reference_period": "2025-05",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.5",
+      "vintage_utc": "2025-06-07T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250606.pdf",
+      "evidence": {
+        "publication_date": "2025-06-06",
+        "page": 6,
+        "pdf_created_utc": "2025-06-06T20:25:27Z",
+        "pdf_modified_utc": "2025-06-06T20:30:21Z",
+        "source_sha256": "e433ba9fad6b04383c3e74a6c7fb260445a405fa05044453fc053db6d71648f7",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 06-11 08:30 CPI (y/y) May 2.5 2.5 2.3"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.50",
+          "vintage_utc": "2025-06-11T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/june-10-2025-headlines",
+          "evidence": {
+            "publication_date": "2025-06-10",
+            "normalized_source_excerpt_sha256": "dfa5953ef24d814f233852ca0a4805533d354e07b23bf2c4b2d58720e593f2af",
+            "header": "Date | Event | Survey | Actual | Prior | Revised",
+            "row": "6/11/2025 | CPI YoY | 2.50% | \u2014 | 2.30% | \u2014"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2025-07-15",
+      "release_utc": "2025-07-15T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_07152025.htm",
+      "actual_pct": 2.7,
+      "reference_period": "2025-06",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.6",
+      "vintage_utc": "2025-07-12T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250711.pdf",
+      "evidence": {
+        "publication_date": "2025-07-11",
+        "page": 9,
+        "pdf_created_utc": "2025-07-11T19:07:43Z",
+        "pdf_modified_utc": "2025-07-11T19:13:21Z",
+        "source_sha256": "a98ebb2d67678aa25188b812514660743e8ec03afe2bb5ebbdf37566317b6454",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 07-15 08:30 CPI (y/y) Jun 2.6 2.6 2.4"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.60",
+          "vintage_utc": "2025-07-15T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/july-14-2025-headlines",
+          "evidence": {
+            "publication_date": "2025-07-14",
+            "normalized_source_excerpt_sha256": "eb0dabbc468eeb4171306536f5ce63633a6e6deb435a22d7d3b99199620e3c3f",
+            "header": "Date | Event | Survey | Actual | Prior",
+            "row": "7/15/2025 | CPI YoY | 2.60% | \u2014 | 2.40%"
+          }
+        }
+      ]
+    },
+    {
+      "release_date": "2025-08-12",
+      "release_utc": "2025-08-12T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_08122025.htm",
+      "actual_pct": 2.7,
+      "reference_period": "2025-07",
+      "source": "ALM First daily",
+      "consensus_pct": "2.80",
+      "vintage_utc": "2025-08-12T12:00:00Z",
+      "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/august-11-2025-headlines",
+      "evidence": {
+        "publication_date": "2025-08-11",
+        "normalized_source_excerpt_sha256": "566797ff2a180f77979068bbbbb779b3476a230b2e4e2ac7f708d04b1ebc684c",
+        "header": "Date | Event | Survey | Actual | Prior",
+        "row": "8/12/2025 | CPI YoY | 2.80% | \u2014 | 2.70%"
+      },
+      "alternative_vintages": []
+    },
+    {
+      "release_date": "2025-09-11",
+      "release_utc": "2025-09-11T12:30:00Z",
+      "actual_url": "https://www.bls.gov/news.release/archives/cpi_09112025.htm",
+      "actual_pct": 2.9,
+      "reference_period": "2025-08",
+      "source": "Scotiabank weekly",
+      "consensus_pct": "2.9",
+      "vintage_utc": "2025-09-06T12:00:00Z",
+      "source_url": "https://www.scotiabank.com/content/dam/scotiabank/sub-brands/scotiabank-economics/english/documents/the-global-week-ahead/globalweekahead20250905.pdf",
+      "evidence": {
+        "publication_date": "2025-09-05",
+        "page": 7,
+        "pdf_created_utc": "2025-09-05T20:35:39Z",
+        "pdf_modified_utc": "2025-09-05T20:39:43Z",
+        "source_sha256": "99f093e66b12331e267ecc91b3368c6b3952bfe07c2d72c96cfe4ad93d991b03",
+        "header": "Country Date Time Indicator Period BNS Consensus Latest",
+        "row": "US 09-11 08:30 CPI (y/y) Aug 2.9 2.9 2.7"
+      },
+      "alternative_vintages": [
+        {
+          "source": "ALM First daily",
+          "consensus_pct": "2.90",
+          "vintage_utc": "2025-09-11T12:00:00Z",
+          "source_url": "https://www.almfirst.com/resources/beyond-the-headlines/september-10-2025-headlines",
+          "evidence": {
+            "publication_date": "2025-09-10",
+            "normalized_source_excerpt_sha256": "ae69bdca65eeb61f7cb22f61e0f842f752a68abb676adc26d42f9b2482bac1fc",
+            "header": "Date | Event | Survey | Actual | Prior",
+            "row": "9/11/2025 | CPI YoY | 2.90% | \u2014 | 2.70%"
+          }
+        }
+      ]
+    }
+  ]
+}
