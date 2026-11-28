@@ -11,7 +11,7 @@ PR #63 was reviewed, corrected and merged first; its dispatch interface is reuse
 | Persistence / risk / EA | M0-M2 records, isolation, reservations, fixed EA and bounded demo evidence | Preserve; applicable M2 fault matrix before R3 acceptance |
 | Input validation | Observer, EA/Python/MCP telemetry, calendar/news filters | M1 qualification and runtime binding remain open; declare exact candidate needs in R1 |
 | Strategy creation | New immutable descriptive revision/freeze/export workspace | **Next R1:** bounded AI generation with provenance and reviewed executable-rule mapping |
-| Research | M3 baseline/replay/cost studies; M5 matched evaluation/runner | **Next R2:** bind candidate, registered dataset, cost profile, windows and criteria; integrate run/results UI |
+| Research | M3 baseline/replay/cost studies; M5 matched evaluation/runner; [multi-year M1 registry, sealed holdout and screener](research-screening.md) | **Next R2:** bind candidate, registered dataset, cost profile, windows and criteria; integrate run/results UI |
 | Model dispatch | M4 provider abstractions; PR #63 durable reservation/uncertainty recovery | Reuse contracts; authenticated research transport needs explicit configuration and bounded validation |
 | Advisor / UI | Evidence chat, journal, inspection, operator simulation and new lifecycle overview | Link strategy/experiment evidence into advisor; do not invent citations from unbound reports |
 | Operational qualification | Historical reports retained | M1, M2 fault matrix, M3-Q1-Q4 and unattended PAPER remain open; B01 rejected |
