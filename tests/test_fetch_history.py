@@ -111,8 +111,11 @@ def test_tampered_file_is_refetched(tmp_path):
     target.write_bytes(b"corrupt")
     source.requests.clear()
     fh.run(args, source)
-    assert source.requests
+    assert source.requests == []  # rebuilt from the day cache, no refetch
     assert gzip.decompress(target.read_bytes()).startswith(b"minute_utc,")
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    entry = manifest["files"]["dukascopy/USDJPY/2024-01.csv.gz"]
+    assert entry["sha256"] == hashlib.sha256(target.read_bytes()).hexdigest()
 
 
 def test_argument_guards():
@@ -127,3 +130,53 @@ def test_us_dst_boundaries():
     assert fh.us_dst(datetime(2024, 3, 10, 7, 0, tzinfo=UTC))
     assert fh.us_dst(datetime(2024, 11, 3, 5, 59, tzinfo=UTC))
     assert not fh.us_dst(datetime(2024, 11, 3, 6, 0, tzinfo=UTC))
+
+
+class FlakyDukascopy(FakeDukascopy):
+    """Fails every request for one day until ``healed``."""
+
+    def __init__(self, bad_day):
+        super().__init__()
+        self.bad_day = bad_day
+        self.healed = False
+
+    def get(self, url):
+        if not self.healed and self.bad_day in url:
+            self.requests.append(url)
+            return None
+        return super().get(url)
+
+
+def test_failed_day_skips_month_without_losing_cached_days(tmp_path):
+    source = FlakyDukascopy("/2024/00/10/")
+    args = fh.parse_args(
+        ["--out", str(tmp_path), "--start", "2024-01-01", "--end", "2024-02-02"]
+        + ["--symbols", "EURUSD"]
+    )
+    assert fh.run(args, source) is False
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    assert list(manifest["files"]) == ["dukascopy/EURUSD/2024-02.csv.gz"]
+    assert "completed_at" not in manifest
+    cached = list((tmp_path / ".cache/dukascopy/EURUSD").glob("2024-01-*_BID.bi5"))
+    assert len(cached) > 20  # every other January day was kept
+
+    source.healed = True
+    source.requests.clear()
+    assert fh.run(args, source) is True
+    # Only the failed day is fetched again; cached days and finished months are reused.
+    assert source.requests and all("/2024/00/10/" in url for url in source.requests)
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    assert set(manifest["files"]) == {
+        "dukascopy/EURUSD/2024-01.csv.gz",
+        "dukascopy/EURUSD/2024-02.csv.gz",
+    }
+
+
+def test_throttle_backs_off_and_recovers():
+    throttle = fh.Throttle(0.5, ceiling=4)
+    for _ in range(5):
+        throttle.penalize()
+    assert throttle.interval == 4
+    for _ in range(50):
+        throttle.reward()
+    assert throttle.interval == 0.5

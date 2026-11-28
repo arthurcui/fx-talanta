@@ -68,10 +68,15 @@ USER_AGENT = "fx-talanta-research-fetch/1 (offline research; throttled)"
 
 
 class Throttle:
-    """Global minimum interval between requests across worker threads."""
+    """Global request pacing shared by worker threads.
 
-    def __init__(self, interval):
-        self.interval = interval
+    The interval doubles (up to ``ceiling``) when the server pushes back and eases
+    back toward the base interval after successes.
+    """
+
+    def __init__(self, interval, ceiling=20.0):
+        self.base = self.interval = interval
+        self.ceiling = ceiling
         self.lock = threading.Lock()
         self.next = 0.0
 
@@ -82,6 +87,14 @@ class Throttle:
             self.next = max(now, self.next) + self.interval
         if delay > 0:
             time.sleep(delay)
+
+    def penalize(self):
+        with self.lock:
+            self.interval = min(self.ceiling, max(self.interval * 2, 1.0))
+
+    def reward(self):
+        with self.lock:
+            self.interval = max(self.base, self.interval * 0.9)
 
 
 def parse_candles(payload, day):
@@ -114,6 +127,13 @@ def merge_sides(bid, ask):
 
 
 class Dukascopy:
+    """Daily M1 candle files with an on-disk day cache.
+
+    Every successfully downloaded file is kept under ``<out>/.cache`` so a re-run
+    never refetches it. A day that still fails after retries is skipped; its month
+    is left unwritten and a later run fills the gap.
+    """
+
     name = "dukascopy"
     ask_basis = "ASK_CANDLES"
 
@@ -121,44 +141,85 @@ class Dukascopy:
         self.workers = workers
         self.throttle = Throttle(interval)
         self.retries = retries
+        self.cache_dir = None
+        self.failures = 0
+        self.consecutive_failures = 0
+        self.lock = threading.Lock()
 
     def get(self, url):
+        """Return file bytes, b"" when the file does not exist, or None on failure."""
         for attempt in range(self.retries + 1):
             self.throttle.wait()
             request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             try:
                 with urllib.request.urlopen(request, timeout=30) as response:
-                    return response.read()
+                    payload = response.read()
+                self.throttle.reward()
+                with self.lock:
+                    self.consecutive_failures = 0
+                return payload
             except urllib.error.HTTPError as error:
                 if error.code == 404:
                     return b""
-                if error.code not in {429, 500, 502, 503, 504} or attempt == self.retries:
-                    raise
-                pause = min(300, 5 * 2**attempt)
-                retry_after = error.headers.get("Retry-After")
-                if retry_after and retry_after.isdigit():
-                    pause = max(pause, int(retry_after))
-                print(f"  HTTP {error.code}; backing off {pause}s", file=sys.stderr)
-                time.sleep(pause)
-            except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
-                if attempt == self.retries:
-                    raise
-                pause = min(300, 5 * 2**attempt)
-                print(f"  {error}; retrying in {pause}s", file=sys.stderr)
-                time.sleep(pause)
-        raise RuntimeError("unreachable")
+                if error.code not in {429, 500, 502, 503, 504}:
+                    print(f"  HTTP {error.code} for {url}; skipping", file=sys.stderr)
+                    with self.lock:
+                        self.failures += 1
+                    return None
+                problem = f"HTTP {error.code}"
+            except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as error:
+                problem = str(getattr(error, "reason", error))
+            self.throttle.penalize()
+            with self.lock:
+                self.consecutive_failures += 1
+                cool = self.consecutive_failures >= 8
+                if cool:
+                    self.consecutive_failures = 0
+            pause = 300 if cool else min(120, 5 * 2**attempt)
+            note = " (server is throttling; cooling down)" if cool else ""
+            print(
+                f"  {problem}; waiting {pause}s{note}; pace {self.throttle.interval:.1f}s",
+                file=sys.stderr,
+            )
+            time.sleep(pause)
+        with self.lock:
+            self.failures += 1
+        print(f"  gave up for now on {'/'.join(url.rsplit('/', 5)[-5:])}", file=sys.stderr)
+        return None
+
+    def cached(self, symbol, day, side):
+        name = f"{side}_candles_min_1.bi5"
+        path = None
+        if self.cache_dir is not None:
+            path = self.cache_dir / symbol / f"{day:%Y-%m-%d}_{side}.bi5"
+            if path.exists():
+                return path.read_bytes()
+        url = f"{DUKASCOPY}/{symbol}/{day.year}/{day.month - 1:02d}/{day.day:02d}/{name}"
+        payload = self.get(url)
+        if payload is not None and path is not None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            part = path.with_suffix(".part")
+            part.write_bytes(payload)
+            os.replace(part, path)
+        return payload
 
     def day(self, symbol, day):
-        base = f"{DUKASCOPY}/{symbol}/{day.year}/{day.month - 1:02d}/{day.day:02d}"
-        bid = parse_candles(self.get(f"{base}/BID_candles_min_1.bi5"), day)
-        ask = parse_candles(self.get(f"{base}/ASK_candles_min_1.bi5"), day)
-        return merge_sides(bid, ask)
+        bid = self.cached(symbol, day, "BID")
+        ask = self.cached(symbol, day, "ASK") if bid is not None else None
+        if bid is None or ask is None:
+            return None
+        return merge_sides(parse_candles(bid, day), parse_candles(ask, day))
 
     def month(self, symbol, first, last):
+        """Rows for the month, or None if any day is still missing."""
         days = [first + timedelta(n) for n in range((last - first).days + 1)]
         days = [d for d in days if d.weekday() != 5]  # Saturday has no FX session.
         with ThreadPoolExecutor(self.workers) as pool:
             parts = list(pool.map(lambda d: self.day(symbol, d), days))
+        missing = sum(part is None for part in parts)
+        if missing:
+            print(f"  {symbol} {first:%Y-%m}: {missing} day(s) not yet downloaded", flush=True)
+            return None
         return [row for part in parts for row in part]
 
 
@@ -316,6 +377,9 @@ def run(args, source):
     out.mkdir(parents=True, exist_ok=True)
     manifest_path = out / "manifest.json"
     manifest = load_manifest(manifest_path)
+    if hasattr(source, "cache_dir"):
+        source.cache_dir = out / ".cache" / source.name
+    incomplete = []
     manifest.update(
         {
             "fetcher_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -341,6 +405,9 @@ def run(args, source):
             began = time.monotonic()
             month_start = date(first.year, first.month, 1)
             rows = source.month(symbol, month_start, last)
+            if rows is None:
+                incomplete.append(key)
+                continue
             validate(rows, symbol)
             payload = encode(rows)
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -369,13 +436,25 @@ def run(args, source):
     manifest["host"] = {"python": platform.python_version(), "system": platform.system()}
     save_manifest(manifest_path, manifest)
     total = sum(f["rows"] for f in manifest["files"].values())
+    if incomplete:
+        manifest.pop("completed_at", None)
+        save_manifest(manifest_path, manifest)
+        print(
+            f"Incomplete: {len(incomplete)} month file(s) still missing days "
+            f"({', '.join(incomplete[:6])}{', ...' if len(incomplete) > 6 else ''}).\n"
+            "Downloaded days are cached; run the same command again to fill the gaps."
+        )
+        return False
     print(f"Done: {len(manifest['files'])} files, {total:,} minutes -> {manifest_path}")
+    return True
 
 
 def self_check(source):
     day = date(2024, 1, 3)
     for symbol in SYMBOLS:
         rows = source.month(symbol, day, day)
+        if rows is None:
+            raise SystemExit(f"self-check: could not download {symbol} {day}; try again later")
         validate(rows, symbol)
         if len(rows) < 1000:
             raise SystemExit(f"self-check: only {len(rows)} minutes for {symbol} on {day}")
@@ -397,9 +476,9 @@ def parse_args(argv):
     p.add_argument("--symbols", nargs="+", choices=sorted(SYMBOLS), default=sorted(SYMBOLS))
     p.add_argument("--start", type=date.fromisoformat, default=date(2018, 1, 1))
     p.add_argument("--end", type=date.fromisoformat, default=yesterday)
-    p.add_argument("--workers", type=int, default=4, help="parallel requests (dukascopy)")
-    p.add_argument("--interval", type=float, default=0.15, help="seconds between requests")
-    p.add_argument("--retries", type=int, default=6)
+    p.add_argument("--workers", type=int, default=1, help="parallel requests (dukascopy)")
+    p.add_argument("--interval", type=float, default=0.5, help="seconds between requests")
+    p.add_argument("--retries", type=int, default=4)
     p.add_argument("--self-check", action="store_true", help="fetch one day per pair and exit")
     p.add_argument("--diagnose", action="store_true", help="test DNS/TCP reachability and exit")
     p.add_argument("--ipv4", action="store_true", help="force IPv4 (fixes broken IPv6 routes)")
@@ -431,7 +510,8 @@ def main(argv=None):
     if args.self_check:
         self_check(source)
     else:
-        run(args, source)
+        if not run(args, source):
+            sys.exit(2)
 
 
 if __name__ == "__main__":
