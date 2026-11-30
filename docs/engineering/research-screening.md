@@ -13,7 +13,17 @@ qualification evidence.
    with SHA-256 hashes. It is resumable and throttled, and has `--self-check`,
    `--diagnose`, `--ipv4` and `--proxy` options. `--source mt5` reads terminal
    history instead; that source estimates ASK from the bar spread and needs
-   `--server-tz`. The data stays out of git.
+   `--server-tz`; pass `--mt5-path` when more than one terminal is running, and
+   raise the terminal's "Max bars in chart" to Unlimited first. The data stays
+   out of git. Months may come from different sources (for example a broker
+   gap filled from Dukascopy); the manifest records each file's source.
+
+   Some broker histories store spread=0 on older bars (FOREX.com: before about
+   2022-09). `tools/research/model_spread.py` writes a new folder where those
+   rows get ask = bid + the median spread for the symbol and UTC hour, measured
+   from a pre-holdout window; their `ask_basis` becomes
+   `BID_PLUS_MODELED_HOURLY_MEDIAN_SPREAD`. Modeled spreads miss tail widening
+   (news, illiquid hours, 2020), so costs in those years are optimistic.
 2. **Register:** `python -m fx_talanta.research.registry --data <folder>` verifies
    every hash and freezes the period boundaries before any result exists. The
    default split is:

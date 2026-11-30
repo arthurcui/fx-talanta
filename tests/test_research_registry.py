@@ -114,3 +114,21 @@ def test_quality_report_counts_without_listing_holdout_prices(data_root, tmp_pat
     assert "largest" not in report["symbols"]["EURUSD"]["holdout"]["jumps"]
     assert not (folder / "holdout-access.jsonl").exists()
     assert "EURUSD | holdout" in quality.markdown(report)
+
+
+def test_load_orders_mixed_source_files_by_date(data_root, tmp_path):
+    """A gap filled from a second source must load in time order, not key order."""
+    import shutil
+
+    copy = tmp_path / "mixed"
+    shutil.copytree(data_root, copy)
+    manifest = json.loads((copy / "manifest.json").read_text())
+    old, new = "synthetic/EURUSD/2024-02.csv.gz", "a-fill/EURUSD/2024-02.csv.gz"
+    (copy / new).parent.mkdir(parents=True)
+    (copy / old).rename(copy / new)
+    manifest["files"][new] = {**manifest["files"].pop(old), "source": "a-fill"}
+    (copy / "manifest.json").write_text(json.dumps(manifest))
+    files = json.loads((data_root / "manifest.json").read_text())["files"]
+    original = m1.load(data_root, "EURUSD", files)
+    mixed = m1.load(copy, "EURUSD", manifest["files"])
+    assert mixed.minute == original.minute

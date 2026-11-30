@@ -227,13 +227,18 @@ class MetaTrader5Source:
     name = "mt5"
     ask_basis = "BID_PLUS_BAR_SPREAD_APPROX"
 
-    def __init__(self, server_tz, offset_hours, symbol_map):
+    def __init__(self, server_tz, offset_hours, symbol_map, terminal_path=None):
         try:
             import MetaTrader5 as mt5
         except ImportError as error:
             raise SystemExit("MetaTrader5 package missing: pip install MetaTrader5") from error
-        if not mt5.initialize():
+        # Without a path the package attaches to whichever terminal answers, which
+        # is ambiguous when several MT5 terminals are running.
+        ok = mt5.initialize(path=terminal_path) if terminal_path else mt5.initialize()
+        if not ok:
             raise SystemExit(f"MT5 initialize failed: {mt5.last_error()}")
+        info = mt5.terminal_info()
+        print(f"MT5 terminal: {info.path} (max bars {info.maxbars})", flush=True)
         self.mt5 = mt5
         self.server_tz = server_tz
         self.offset_hours = offset_hours
@@ -262,6 +267,16 @@ class MetaTrader5Source:
         rates = mt5.copy_rates_range(broker, mt5.TIMEFRAME_M1, start, end)
         if rates is None:
             raise SystemExit(f"MT5 copy_rates_range failed: {mt5.last_error()}")
+        # A terminal whose history is capped by "Max bars in chart" answers a request
+        # for older data with its earliest bar instead of nothing. Refuse to record
+        # that as an empty month.
+        window = (int(start.timestamp()) - 86_400, int(end.timestamp()) + 86_400)
+        if len(rates) and not any(window[0] <= int(r["time"]) <= window[1] for r in rates):
+            raise SystemExit(
+                f"MT5 returned bars outside {first}..{last} for {broker}; the terminal's "
+                "history does not reach this date (raise Tools > Options > Charts > "
+                "Max bars in chart, or pass --mt5-path for the right terminal)"
+            )
         lo = int(datetime(first.year, first.month, first.day, tzinfo=UTC).timestamp())
         hi = lo + ((last - first).days + 1) * 86_400
         out = []
@@ -486,6 +501,7 @@ def parse_args(argv):
     p.add_argument("--server-tz", choices=("nyclose", "fixed"), help="mt5: server clock to UTC")
     p.add_argument("--server-utc-offset", type=int, default=0, help="mt5 with --server-tz fixed")
     p.add_argument("--mt5-symbol", action="append", default=[], metavar="EURUSD=EURUSD.x")
+    p.add_argument("--mt5-path", help="mt5: terminal64.exe to attach to (when several run)")
     args = p.parse_args(argv)
     if args.end > yesterday or args.start > args.end:
         p.error("need start <= end <= yesterday (UTC)")
@@ -506,7 +522,7 @@ def main(argv=None):
         source = Dukascopy(args.workers, args.interval, args.retries)
     else:
         mapping = dict(item.split("=", 1) for item in args.mt5_symbol)
-        source = MetaTrader5Source(args.server_tz, args.server_utc_offset, mapping)
+        source = MetaTrader5Source(args.server_tz, args.server_utc_offset, mapping, args.mt5_path)
     if args.self_check:
         self_check(source)
     else:

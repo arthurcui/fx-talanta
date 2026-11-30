@@ -119,7 +119,12 @@ def parse_month(payload):
 
 def load(root, symbol, files, *, cache_dir=None):
     """Load and concatenate the given manifest keys (already hash-verified) for one symbol."""
-    keys = sorted(k for k, entry in files.items() if entry["symbol"] == symbol)
+    # Order by date, not key: keys start with the source name, so a folder that
+    # fills gaps from a second source would otherwise sort out of time order.
+    keys = sorted(
+        (k for k, entry in files.items() if entry["symbol"] == symbol),
+        key=lambda k: (files[k]["first_day"], k),
+    )
     if not keys:
         raise ValueError(f"no history files for {symbol}")
     sources = {k: files[k]["sha256"] for k in keys}
