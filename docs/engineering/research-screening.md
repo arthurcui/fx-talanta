@@ -56,8 +56,12 @@ qualification evidence.
    the base-cost 95% interval of mean net R is above zero, and the stress-cost
    mean is positive.
 
-The base and stress cost profiles are labeled assumptions, not broker terms.
-M3-Q1/Q2/Q3 remain open, and swap credits are ignored.
+The base and stress cost profiles follow the FOREX.com Canada Standard (MT5)
+account: no commission (the cost is in the spread), and overnight financing from
+the published rollover table of 2026-11-30. Rollover rates move daily, so
+financing is a scenario, not history; slippage is assumed. Base ignores swap
+credits; stress charges 1.5x and turns today's credits into charges.
+M3-Q1/Q2/Q3 remain open.
 
 ## Validation of the screener
 

@@ -53,15 +53,19 @@ class Costs:
     basis: str = ""
 
 
-# Scenario assumptions, not broker terms (M3-Q1/Q2 remain open). Swap is a charge
-# in points per night; credits are ignored (set to zero) to stay conservative.
+# FOREX.com Canada Standard account (MT5): no commission, cost is in the spread
+# (demo deals show $0 commission). Swap is a charge in points per night from the
+# published rollover table of 2026-11-30, per 10K: EUR/USD long -1.06 / short
+# +0.16, USD/JPY long +0.70 / short -1.49 (taken as USD; USD/JPY at 159.55).
+# Rates move daily, so financing is a scenario, not history. Base ignores credits;
+# stress charges 1.5x and turns today's credits into charges. Slippage is assumed.
 BASE = {
-    "EURUSD": Costs("base", 3.5, 1, 0.7, 0.0, 20, 50, "ECN commission, 0.1 pip slip"),
-    "USDJPY": Costs("base", 3.5, 1, 0.0, 15.0, 25, 50, "ECN commission, 0.1 pip slip"),
+    "EURUSD": Costs("base", 0.0, 1, 10.6, 0.0, 20, 50, "FOREX.com CA standard, 0.1 pip slip"),
+    "USDJPY": Costs("base", 0.0, 1, 0.0, 23.8, 25, 50, "FOREX.com CA standard, 0.1 pip slip"),
 }
 STRESS = {
-    "EURUSD": Costs("stress", 5.0, 5, 1.2, 0.3, 20, 50, "higher commission, 0.5 pip slip"),
-    "USDJPY": Costs("stress", 5.0, 5, 2.0, 25.0, 25, 50, "higher commission, 0.5 pip slip"),
+    "EURUSD": Costs("stress", 0.0, 5, 15.9, 1.6, 20, 50, "1.5x swap, credits charged, 0.5 pip"),
+    "USDJPY": Costs("stress", 0.0, 5, 11.2, 35.7, 25, 50, "1.5x swap, credits charged, 0.5 pip"),
 }
 
 
