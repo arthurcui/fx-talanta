@@ -1,0 +1,92 @@
+# Multi-year data foundation and M1 screening
+
+Part of R2 (historical validation). It gives strategy research enough history to
+reach a verdict, and a screener fast enough to test many candidates. It grants no
+trading, broker or model authority. Results are research screens, not M1/M3
+qualification evidence.
+
+## Pipeline
+
+1. **Fetch** (owner laptop, stdlib only): `tools/research/fetch_history.py` downloads
+   Dukascopy daily M1 BID and ASK candles for EURUSD/USDJPY. It writes one
+   deterministic `csv.gz` per pair-month (integer points) plus `manifest.json`
+   with SHA-256 hashes. It is resumable and throttled, and has `--self-check`,
+   `--diagnose`, `--ipv4` and `--proxy` options. `--source mt5` reads terminal
+   history instead; that source estimates ASK from the bar spread and needs
+   `--server-tz`; pass `--mt5-path` when more than one terminal is running, and
+   raise the terminal's "Max bars in chart" to Unlimited first. The data stays
+   out of git. Months may come from different sources (for example a broker
+   gap filled from Dukascopy); the manifest records each file's source.
+
+   Some broker histories store spread=0 on older bars (FOREX.com: before about
+   2022-09). `tools/research/model_spread.py` writes a new folder where those
+   rows get ask = bid + the median spread for the symbol and UTC hour, measured
+   from a pre-holdout window; their `ask_basis` becomes
+   `BID_PLUS_MODELED_HOURLY_MEDIAN_SPREAD`. Modeled spreads miss tail widening
+   (news, illiquid hours, 2020), so costs in those years are optimistic.
+2. **Register:** `python -m fx_talanta.research.registry --data <folder>` verifies
+   every hash and freezes the period boundaries before any result exists. The
+   default split is:
+   - development: 2018-01-01 to 2024-01-01
+   - validation: 2024-01-01 to 2025-07-01
+   - holdout: 2025-07-01 to the end of the data
+
+   The dataset ID is the hash of the registration. Changing a boundary or a file
+   creates a new ID.
+3. **Holdout seal:** reading the holdout requires a `HoldoutAccess` with a frozen
+   candidate hash and a stated purpose. Each candidate gets one access, and
+   every access is appended to `holdout-access.jsonl`. The seal is procedural:
+   it makes peeking visible and refuses repeats, but it is not encryption.
+4. **Quality:** `python -m fx_talanta.research.quality --registration <dir> --data <folder>`
+   reports coverage, weekend and holiday closures, long intraday gaps, thin
+   days, spreads (overall, by UTC hour and by year) and price jumps. For the
+   holdout it reports counts only.
+5. **Screen:** `fx_talanta.research.screener` simulates `Signal`s on M1 bid/ask:
+   - fills happen on a later minute open, at ASK for buys and BID for sells,
+     plus slippage
+   - stops and targets are checked against the minute range; when both are
+     touched in one minute, the stop wins; a gap fills at the worse open
+   - one position at a time
+   - results are in R after spread, slippage, commission and New York 17:00
+     financing (triple on Wednesday)
+   - metrics include a bootstrap confidence interval, compounded equity at a
+     fixed risk fraction, maximum drawdown and a breakdown by year
+
+   `verdict()` returns `SCREEN_PASS` only when there are at least 100 trades,
+   the base-cost 95% interval of mean net R is above zero, and the stress-cost
+   mean is positive.
+
+The base and stress cost profiles are labeled assumptions, not broker terms.
+M3-Q1/Q2/Q3 remain open, and swap credits are ignored.
+
+## Validation of the screener
+
+- **Reference parity:** `tools/research/b01_m1_parity.py` converts M1 history
+  into the reference replay's inputs: BID M15/H1 bars, plus one quote one second
+  after each minute opens. It runs B01 through both engines with zero costs,
+  with the screener checking only minute opens. Four synthetic five-day windows
+  across both pairs matched on all 193 trades: entry and exit times, sides and
+  prices. The reference gateway needs two healthy quotes before its first entry,
+  so both engines skip a signal at the window's first minute. A one-day parity
+  case runs in CI.
+- **Lookahead guard:** on a driftless, zero-spread random walk, 7,787 pooled B01
+  trades averaged −0.017R, i.e. zero within noise. The slight negative comes from
+  the stop-first tie rule. A smaller version runs in CI.
+- **Speed:** B01 signal generation and simulation take about 0.5 s per pair-year.
+  A multi-year screen of both pairs under both cost profiles takes seconds after
+  the first data load. The first load is cached per registration.
+
+## B01 calibration run
+
+`python -m fx_talanta.research.b01_screen --registration <dir> --data <folder>`
+screens B01 on the development period. B01 stays **REJECT_FOR_PROMOTION**. This
+run calibrates the pipeline on real multi-year data and is not a reason to
+retune B01.
+
+## Limits
+
+- Vendor candles carry no FX-Talanta receipt times or revisions, and vendor
+  spreads are not the execution broker's.
+- The screener finds candidates to reject quickly. Survivors still require the
+  reference replay, frozen validation and a single holdout access, and R3/R4
+  gates still apply before any demo trading.
