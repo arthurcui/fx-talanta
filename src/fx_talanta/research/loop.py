@@ -1,11 +1,14 @@
 """Preregistered research loop: development screen, then one validation look.
 
-    python -m fx_talanta.research.loop --registration <dir> --data <folder> --stage development
-    python -m fx_talanta.research.loop --registration <dir> --data <folder> --stage validation
+    python -m fx_talanta.research.loop --registration <dir> --data <folder> --batch R-02 \
+        --stage development
+    python -m fx_talanta.research.loop ... --batch R-02 --stage validation
 
 The first run writes ``batches/<batch>/preregistration.json`` (candidate hashes,
 engine hash, costs, criteria) before any result exists. Later runs refuse to proceed
-if any frozen input changed. Validation screens only candidate/pair results that
+if any frozen input changed (the engine hash covers the screener, candidates and
+macro modules, so an engine change also retires earlier batches; their commit
+reproduces them). Validation screens only candidate/pair results that
 passed development, and runs once per batch. The holdout is not touched here: it
 needs a separate, single, logged ``HoldoutAccess`` per frozen finalist.
 """
@@ -18,7 +21,7 @@ from dataclasses import asdict
 from pathlib import Path
 
 from fx_talanta.research import candidates as cand
-from fx_talanta.research import m1, screener
+from fx_talanta.research import m1, macro, macro_calendar, screener
 
 SCHEMA = "fx-talanta-research-batch/1"
 WARMUP_DAYS = 60
@@ -32,17 +35,23 @@ CRITERIA = {
 }
 VALIDATION_MIN_TRADES = 30
 
+# Batch name -> (candidates, dated financing per cost scenario or None for fixed swap).
+BATCHES = {
+    "R-01": (cand.BATCH_R01, None),
+    "R-02": (cand.BATCH_R02, macro.FINANCING),
+}
+
 
 def engine_sha256():
     digest = hashlib.sha256()
-    for module in (m1, screener, cand):
+    for module in (m1, screener, cand, macro, macro_calendar):
         digest.update(Path(module.__file__).read_bytes())
     digest.update(Path(__file__).read_bytes())
     return digest.hexdigest()
 
 
-def preregistration(reg, batch, items):
-    return {
+def preregistration(reg, batch, items, financing=None):
+    body = {
         "schema": SCHEMA,
         "batch": batch,
         "author": "claude-opus-5-5 (Claude Code session); not R1 authenticated generation",
@@ -63,10 +72,14 @@ def preregistration(reg, batch, items):
         "warmup_days": WARMUP_DAYS,
         "holdout": "sealed; not part of this batch run",
     }
+    if financing is not None:
+        body["financing"] = {name: asdict(model) for name, model in sorted(financing.items())}
+        body["financing_note"] = "dated financing replaces the fixed swap in costs"
+    return body
 
 
-def preregister(reg, folder, batch, items):
-    body = preregistration(reg, batch, items)
+def preregister(reg, folder, batch, items, financing=None):
+    body = preregistration(reg, batch, items, financing)
     path = folder / "preregistration.json"
     if path.exists():
         if json.loads(path.read_text()) != body:
@@ -80,12 +93,13 @@ def preregister(reg, folder, batch, items):
     return body
 
 
-def screen(reg, period, candidate, symbol):
+def screen(reg, period, candidate, symbol, financing=None):
     series, start, _ = reg.series(symbol, period, warmup_days=WARMUP_DAYS)
     signals = candidate.signals(series)
     out = {}
     for costs in (screener.BASE[symbol], screener.STRESS[symbol]):
-        result = screener.simulate(series, signals, costs, trade_from=start)
+        model = None if financing is None else financing[costs.name]
+        result = screener.simulate(series, signals, costs, trade_from=start, financing=model)
         out[costs.name] = screener.report(result)
     return out
 
@@ -98,9 +112,11 @@ def validation_verdict(base, stress):
     return "NOT_REPLICATED"
 
 
-def run(reg, batch, stage, items=cand.BATCH_R01):
+def run(reg, batch, stage, items=None, financing=None):
+    if items is None:
+        items, financing = BATCHES[batch]
     folder = Path(reg.folder) / "batches" / batch
-    prereg = preregister(reg, folder, batch, items)
+    prereg = preregister(reg, folder, batch, items, financing)
     target = folder / f"{stage}.json"
     by_id = {c.id: c for c in items}
     if stage == "development":
@@ -117,7 +133,7 @@ def run(reg, batch, stage, items=cand.BATCH_R01):
         ]
     results = []
     for cid, symbol in todo:
-        reports = screen(reg, stage, by_id[cid], symbol)
+        reports = screen(reg, stage, by_id[cid], symbol, financing)
         base, stress = reports["base"]["metrics"], reports["stress"]["metrics"]
         if stage == "development":
             verdict = screener.verdict(base, stress)
@@ -157,7 +173,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Run a preregistered research batch stage")
     p.add_argument("--registration", required=True)
     p.add_argument("--data", required=True)
-    p.add_argument("--batch", default="R-01")
+    p.add_argument("--batch", choices=sorted(BATCHES), required=True)
     p.add_argument("--stage", choices=("development", "validation"), required=True)
     args = p.parse_args(argv)
     reg = registry.Registered(args.registration, args.data)

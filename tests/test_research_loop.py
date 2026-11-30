@@ -1,12 +1,12 @@
-"""Batch R-01 candidates and the preregistered research loop (synthetic data only)."""
+"""Batch R-01/R-02 candidates and the preregistered research loop (synthetic data only)."""
 
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 
 import pytest
 
 from fx_talanta.research import candidates as cand
-from fx_talanta.research import loop, m1, registry
+from fx_talanta.research import loop, m1, macro, registry, screener
 from tools.research import synthetic_history
 
 BOUNDS = {"start": "2024-02-01", "development_end": "2024-04-01", "validation_end": "2024-05-01"}
@@ -25,7 +25,7 @@ def eurusd(data_root):
     return m1.load(data_root, "EURUSD", manifest["files"])
 
 
-@pytest.mark.parametrize("candidate", cand.BATCH_R01, ids=lambda c: c.id)
+@pytest.mark.parametrize("candidate", cand.BATCH_R01 + cand.BATCH_R02, ids=lambda c: c.id)
 def test_signals_use_only_closed_bars(candidate, eurusd):
     """Signals known by a cut-off must not change when later data is added."""
     full = candidate.signals(eurusd)
@@ -71,3 +71,63 @@ def test_validation_verdict_rule():
     assert loop.validation_verdict(ok, ok) == "REPLICATED"
     assert loop.validation_verdict({**ok, "trades": 10}, ok) == "INSUFFICIENT_TRADES"
     assert loop.validation_verdict(ok, {**ok, "mean_net_r": -0.1}) == "NOT_REPLICATED"
+
+
+def _epoch(text):
+    return int(datetime.fromisoformat(text).replace(tzinfo=UTC).timestamp())
+
+
+def test_policy_rates_are_known_only_after_their_listed_day():
+    # Fed range 0.25-0.50 effective 2022-03-17 (announced 2022-03-16).
+    assert macro.rate("USD", _epoch("2022-03-17T23:59:00")) == 0.125
+    assert macro.rate("USD", _epoch("2022-03-18T00:00:00")) == 0.375
+    assert macro.rate("EUR", _epoch("2019-01-02T00:00:00")) == -0.4
+    assert macro.rate("JPY", _epoch("2024-03-19T12:00:00")) == -0.1
+    assert macro.rate("JPY", _epoch("2024-03-20T00:00:00")) == 0.05
+    with pytest.raises(ValueError, match="verified only"):
+        macro.rate("JPY", _epoch("2025-07-01T00:00:00"))
+
+
+def test_us_event_times_follow_new_york_daylight_time():
+    assert macro.new_york("2024-03-08", 8, 30) == _epoch("2024-03-08T13:30:00")  # EST
+    assert macro.new_york("2024-03-12", 8, 30) == _epoch("2024-03-12T12:30:00")  # EDT
+    times = dict(macro.US_EVENTS)
+    assert times[_epoch("2023-12-13T19:00:00")] == "FOMC"
+
+
+def test_dated_financing_charges_and_credits():
+    at = _epoch("2019-06-03T12:00:00")  # USD 2.375, EUR -0.4: differential -2.775
+    model = macro.Financing("t", 1.4)
+    long = model.points_per_night("EURUSD", 1, at, 112_000)
+    short = model.points_per_night("EURUSD", -1, at, 112_000)
+    assert long == pytest.approx((2.775 + 1.4) / 36_000 * 112_000)
+    assert short == pytest.approx(-(2.775 - 1.4) / 36_000 * 112_000)  # a credit
+    trade = screener.Trade(
+        0, at, at + 3 * 86_400, -1, 112_000, 112_000, 0, None, 100, "TIME", 0, 0.0, 0.0, 0.0, 0.0
+    )
+    screener._charge("EURUSD", trade, screener.BASE["EURUSD"], model)
+    assert trade.nights == 5  # Mon-Thu with Wednesday triple
+    assert trade.financing_r == pytest.approx(trade.nights * short / 100)
+
+
+def test_r02_batch_records_dated_financing(data_root, tmp_path):
+    _, folder = registry.register(data_root, tmp_path, BOUNDS)
+    reg = registry.Registered(folder, data_root)
+    body, _ = loop.run(reg, "T", "development", cand.BATCH_R02[:2], macro.FINANCING)
+    prereg = json.loads((folder / "batches/T/preregistration.json").read_text())
+    assert prereg["financing"]["base"]["markup_pct"] == 1.4
+    for result in body["results"]:
+        assert result["reports"]["stress"]["financing"]["markup_pct"] == 2.1
+
+
+def test_event_rules_fire_without_lookahead_and_oppose_each_other(eurusd):
+    cont = cand.c07_event_continuation(eurusd, min_move_atr=0.01)
+    fade = cand.c10_event_fade(eurusd, min_move_atr=0.01)
+    assert cont and [s.available_at for s in cont] == [s.available_at for s in fade]
+    assert all(a.side == -b.side for a, b in zip(cont, fade, strict=True))
+    cut = eurusd.minute[len(eurusd) // 2]
+    prefix = cand.c07_event_continuation(eurusd.slice(eurusd.minute[0], cut), min_move_atr=0.01)
+    assert prefix == [s for s in cont if s.available_at <= cut - 86_400 * 2] + [
+        s for s in prefix if s.available_at > cut - 86_400 * 2
+    ]
+    assert {s.available_at for s in prefix} <= {s.available_at for s in cont}

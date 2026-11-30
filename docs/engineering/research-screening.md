@@ -87,6 +87,25 @@ screens B01 on the development period. B01 stays **REJECT_FOR_PROMOTION**. This
 run calibrates the pipeline on real multi-year data and is not a reason to
 retune B01.
 
+## Research batches
+
+`python -m fx_talanta.research.loop --registration <dir> --data <folder> --batch <name>
+--stage development|validation` runs a preregistered batch (`loop.BATCHES`). The
+first run writes `batches/<name>/preregistration.json` with candidate hashes,
+engine hash, costs, financing and criteria. Validation looks once, only at
+development passes. The holdout is never part of a batch run.
+
+- **R-01** (price patterns C01–C05): fixed swap from today's rollover table.
+- **R-02** (carry and US releases C06–C10): uses `macro_calendar.py`, built
+  from official pages retrieved 2026-11-30 (Fed target-range history and FOMC
+  calendars, ECB deposit rate, BoJ statements, BLS NFP/CPI release archives).
+  Financing is dated: policy-rate differential minus a 1.4% markup (2.1%
+  stress), both earned and paid. BoJ rates are verified only through
+  2025-07-01, so a lookup after that raises.
+
+The engine hash covers the screener, candidates and macro modules. Changing any
+of them retires earlier batches; their commit reproduces them.
+
 ## Limits
 
 - Vendor candles carry no FX-Talanta receipt times or revisions, and vendor

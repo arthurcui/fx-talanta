@@ -96,6 +96,7 @@ class Screen:
     intrabar: str
     trades: list = field(default_factory=list)
     skipped: dict = field(default_factory=dict)
+    financing: object = None
 
     def skip(self, reason):
         self.skipped[reason] = self.skipped.get(reason, 0) + 1
@@ -129,12 +130,16 @@ def _us_dst(moment):
     return march <= moment < november
 
 
-def simulate(series, signals, costs, *, intrabar="high_low", trade_from=None):
-    """Run signals over ``series`` with one position at a time."""
+def simulate(series, signals, costs, *, intrabar="high_low", trade_from=None, financing=None):
+    """Run signals over ``series`` with one position at a time.
+
+    ``financing`` (optional) replaces the fixed swap in ``costs`` with a dated model:
+    an object with ``points_per_night(symbol, side, at, price_points)``.
+    """
     if intrabar not in {"high_low", "open_only"}:
         raise ValueError("intrabar must be high_low or open_only")
     m = series.minute
-    screen = Screen(series.symbol, costs, intrabar)
+    screen = Screen(series.symbol, costs, intrabar, financing=financing)
     busy_until = -1
     slip = costs.slippage_points_per_side
     for signal in sorted(signals, key=lambda s: s.available_at):
@@ -168,7 +173,7 @@ def simulate(series, signals, costs, *, intrabar="high_low", trade_from=None):
             screen.skip("END_OF_DATA")
             continue
         busy_until = trade.exit_at + 1
-        _charge(series.symbol, trade, costs)
+        _charge(series.symbol, trade, costs, financing)
         screen.trades.append(trade)
     return screen
 
@@ -241,15 +246,22 @@ def _trade(signal, entry_at, exit_at, entry, exit_, stop, target, reason):
     )
 
 
-def _charge(symbol, trade, costs):
+def _charge(symbol, trade, costs, financing=None):
     risk_points = trade.stop_points
     trade.gross_r = trade.side * (trade.exit - trade.entry) / risk_points
     value = usd_per_point_per_lot(symbol, trade.entry)
     trade.commission_r = 2 * costs.commission_usd_per_lot_side / (risk_points * value)
-    nights = sum(n for _, n in rollover_epochs(trade.entry_at, trade.exit_at))
-    swap = costs.swap_points_long if trade.side > 0 else costs.swap_points_short
-    trade.nights = nights
-    trade.financing_r = nights * swap / risk_points
+    rollovers = list(rollover_epochs(trade.entry_at, trade.exit_at))
+    trade.nights = sum(n for _, n in rollovers)
+    if financing is None:
+        swap = costs.swap_points_long if trade.side > 0 else costs.swap_points_short
+        points = trade.nights * swap
+    else:
+        points = sum(
+            n * financing.points_per_night(symbol, trade.side, at, trade.entry)
+            for at, n in rollovers
+        )
+    trade.financing_r = points / risk_points
     trade.net_r = trade.gross_r - trade.commission_r - trade.financing_r
 
 
@@ -322,6 +334,7 @@ def report(screen, *, risk_fraction=0.0025):
         "costs": asdict(screen.costs),
         "intrabar": screen.intrabar,
         "skipped": dict(sorted(screen.skipped.items())),
+        "financing": None if screen.financing is None else asdict(screen.financing),
         "metrics": metrics(screen.trades, risk_fraction=risk_fraction),
         "execution_enabled": False,
         "qualification": "research screen only; not M1/M3 evidence or trading authority",

@@ -1,4 +1,4 @@
-"""Research batch R-01: candidate strategies for the M1 screener.
+"""Research batches R-01 and R-02: candidate strategies for the M1 screener.
 
 Authored in a Claude Code session (model claude-opus-5-5) as research hypotheses,
 not by the R1 product's authenticated generation flow. Each candidate is frozen by
@@ -18,7 +18,8 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from math import ceil, sqrt
 
-from fx_talanta.research.m1 import resample
+from fx_talanta.research import macro, macro_calendar
+from fx_talanta.research.m1 import bisect, resample
 from fx_talanta.research.screener import Signal
 
 DAY = 86_400
@@ -45,6 +46,7 @@ class Candidate:
             inspect.getsource(_wilder_atr),
             inspect.getsource(_daily),
             inspect.getsource(_utc),
+            *(inspect.getsource(module) for module in DEPENDS.get(self.id, ())),
         ):
             digest.update(part.encode())
         return digest.hexdigest()
@@ -267,13 +269,161 @@ def c05_asian_fade(series, n=20, band=2.5, min_move=100, start_hour=0, end_hour=
     return out
 
 
+# --- R-02 shared helpers -------------------------------------------------------------
+def _weekly_entries(series, atr_n):
+    """Monday D1 bars (available Tuesday 00:00 UTC) with their ATR and Friday exit."""
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    for i in range(len(close)):
+        moment = _utc(at[i])
+        if moment.weekday() != 1 or moment.hour != 0 or atr[i] is None:
+            continue
+        friday = int(moment.replace(hour=20).timestamp()) + 3 * DAY
+        yield i, at, close, atr[i], friday
+
+
+def _bid_at(series, moment, stale=600):
+    """BID close of the last minute that closed at or before ``moment``."""
+    i = bisect(series.minute, moment - 59) - 1
+    if i < 0 or series.minute[i] < moment - stale:
+        return None
+    return series.bid_close[i]
+
+
+EVENT_WAITS = {"NFP": 30, "CPI": 30, "FOMC": 90}  # FOMC includes the press conference
+
+
+def _event_moves(series, atr_n, waits):
+    """(decision time, move points, D1 ATR, BID) per US event inside the series."""
+    if not len(series):
+        return
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    first, last = series.minute[0], series.minute[-1]
+    for event_at, kind in macro.US_EVENTS:
+        decide = event_at + waits[kind] * 60
+        if event_at < first or decide > last:
+            continue
+        k = bisect(at, event_at + 1) - 1  # last D1 bar closed by the event
+        if k < 0 or atr[k] is None:
+            continue
+        before, after = _bid_at(series, event_at), _bid_at(series, decide)
+        if before is None or after is None:
+            continue
+        yield decide, after - before, atr[k], after
+
+
+def _weekly_signal(at, side, atr, stop_atr, friday, bid, tag):
+    return Signal(
+        available_at=at,
+        side=side,
+        stop_points=ceil(stop_atr * atr),
+        target_points=None,
+        exit_at=friday,
+        expires_at=at + 60,
+        reference_bid=bid,
+        tag=tag,
+    )
+
+
+# --- C06: policy-rate carry, weekly ------------------------------------------------
+def c06_carry_weekly(series, min_diff=1.0, atr_n=20, stop_atr=3.0):
+    out = []
+    for i, at, close, atr, friday in _weekly_entries(series, atr_n):
+        diff = macro.differential(series.symbol, at[i])
+        if abs(diff) < min_diff:
+            continue
+        side = 1 if diff > 0 else -1
+        out.append(_weekly_signal(at[i], side, atr, stop_atr, friday, close[i], "C06"))
+    return out
+
+
+# --- C07: continuation after scheduled US releases ---------------------------------
+def c07_event_continuation(series, atr_n=20, min_move_atr=0.25, stop_atr=0.5, hold_hours=20):
+    out = []
+    for decide, move, atr, bid in _event_moves(series, atr_n, EVENT_WAITS):
+        if abs(move) < min_move_atr * atr:
+            continue
+        out.append(
+            Signal(
+                available_at=decide,
+                side=1 if move > 0 else -1,
+                stop_points=ceil(stop_atr * atr),
+                target_points=None,
+                exit_at=decide + hold_hours * 3600,
+                expires_at=decide + 60,
+                reference_bid=bid,
+                tag="C07",
+            )
+        )
+    return out
+
+
+# --- C08: policy-differential momentum, weekly -------------------------------------
+def c08_differential_momentum(series, lookback_days=91, min_change=0.2, atr_n=20, stop_atr=3.0):
+    out = []
+    for i, at, close, atr, friday in _weekly_entries(series, atr_n):
+        now = macro.differential(series.symbol, at[i])
+        change = now - macro.differential(series.symbol, at[i] - lookback_days * DAY)
+        if abs(change) < min_change:
+            continue
+        side = 1 if change > 0 else -1
+        out.append(_weekly_signal(at[i], side, atr, stop_atr, friday, close[i], "C08"))
+    return out
+
+
+# --- C09: carry filtered by the 20-day trend ---------------------------------------
+def c09_carry_with_trend(series, min_diff=1.0, lookback_days=20, atr_n=20, stop_atr=3.0):
+    out = []
+    for i, at, close, atr, friday in _weekly_entries(series, atr_n):
+        if i < lookback_days:
+            continue
+        diff = macro.differential(series.symbol, at[i])
+        trend = close[i] - close[i - lookback_days]
+        if abs(diff) < min_diff or diff * trend <= 0:
+            continue
+        side = 1 if diff > 0 else -1
+        out.append(_weekly_signal(at[i], side, atr, stop_atr, friday, close[i], "C09"))
+    return out
+
+
+# --- C10: fade of the initial move after scheduled US releases ---------------------
+def c10_event_fade(series, atr_n=20, min_move_atr=0.25, stop_atr=0.5, hold_hours=20):
+    out = []
+    for decide, move, atr, bid in _event_moves(series, atr_n, EVENT_WAITS):
+        if abs(move) < min_move_atr * atr:
+            continue
+        out.append(
+            Signal(  # target: back to the pre-release price
+                available_at=decide,
+                side=-1 if move > 0 else 1,
+                stop_points=ceil(stop_atr * atr),
+                target_points=max(1, int(abs(move))),
+                exit_at=decide + hold_hours * 3600,
+                expires_at=decide + 60,
+                reference_bid=bid,
+                tag="C10",
+            )
+        )
+    return out
+
+
 RULES = {
     "C01": c01_donchian_d1,
     "C02": c02_london_breakout,
     "C03": c03_rsi2_pullback_h1,
     "C04": c04_tsmom_weekly,
     "C05": c05_asian_fade,
+    "C06": c06_carry_weekly,
+    "C07": c07_event_continuation,
+    "C08": c08_differential_momentum,
+    "C09": c09_carry_with_trend,
+    "C10": c10_event_fade,
 }
+
+# Sources frozen with a candidate beyond the shared helpers (R-01 candidates have none).
+_R02_SOURCES = (macro, macro_calendar)
+DEPENDS = {cid: _R02_SOURCES for cid in ("C06", "C07", "C08", "C09", "C10")}
 
 BATCH_R01 = (
     Candidate(
@@ -300,5 +450,36 @@ BATCH_R01 = (
         "C05",
         "Asian-session (00-06 UTC) stretches beyond 2.5 sd (and 10 pips) from the mean "
         "of the last 20 M15 closes lack follow-through and revert before 07 UTC.",
+    ),
+)
+
+BATCH_R02 = (
+    Candidate(
+        "C06",
+        "Carry: holding the side with the higher policy rate earns the differential and "
+        "is not offset by spot moves. Monday to Friday 20 UTC, only when the differential "
+        "is at least 1 point; 3 ATR stop; dated financing (earned and paid).",
+    ),
+    Candidate(
+        "C07",
+        "Scheduled US releases (NFP and CPI at 08:30 New York, FOMC at 14:00) are absorbed "
+        "slowly: a move of at least 0.25 D1 ATR from the pre-release price to 30 minutes "
+        "after (90 for FOMC) continues over the next 20 hours; 0.5 ATR stop.",
+    ),
+    Candidate(
+        "C08",
+        "Policy divergence trends: the sign of the 91-day change in the policy-rate "
+        "differential (at least 0.2 points) predicts the next week's direction.",
+    ),
+    Candidate(
+        "C09",
+        "Carry with trend: take the carry side only when the 20-day return agrees "
+        "(the classic carry-plus-momentum filter); otherwise as C06.",
+    ),
+    Candidate(
+        "C10",
+        "Competing view to C07: the first 30 minutes after a scheduled US release (90 for "
+        "FOMC) overshoot, and price returns to the pre-release level within 20 hours; "
+        "0.5 ATR stop.",
     ),
 )
