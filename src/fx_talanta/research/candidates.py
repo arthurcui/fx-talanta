@@ -1,0 +1,304 @@
+"""Research batch R-01: candidate strategies for the M1 screener.
+
+Authored in a Claude Code session (model claude-opus-5-5) as research hypotheses,
+not by the R1 product's authenticated generation flow. Each candidate is frozen by
+the SHA-256 of its rule source and parameters (``freeze``). Rules read only bars
+that have closed (``Bars.close_at <= available_at``) and BID prices; the screener
+fills at ASK/BID on a later minute. One pip is 10 points on both pairs.
+
+None of these candidates has trading authority.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import inspect
+import json
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from math import ceil, sqrt
+
+from fx_talanta.research.m1 import resample
+from fx_talanta.research.screener import Signal
+
+DAY = 86_400
+FULL_DAY_MINUTES = 600  # D1 bars with fewer minutes (weekend stubs) are skipped
+
+
+@dataclass(frozen=True)
+class Candidate:
+    id: str
+    hypothesis: str
+    params: dict = field(default_factory=dict)
+
+    def signals(self, series):
+        return RULES[self.id](series, **self.params)
+
+    def freeze(self):
+        """Hash of the exact rule source, shared helpers and parameters."""
+        digest = hashlib.sha256()
+        for part in (
+            self.id,
+            self.hypothesis,
+            json.dumps(self.params, sort_keys=True),
+            inspect.getsource(RULES[self.id]),
+            inspect.getsource(_wilder_atr),
+            inspect.getsource(_daily),
+            inspect.getsource(_utc),
+        ):
+            digest.update(part.encode())
+        return digest.hexdigest()
+
+
+def _utc(epoch):
+    return datetime.fromtimestamp(epoch, UTC)
+
+
+def _wilder_atr(high, low, close, n):
+    """Wilder ATR per bar; None until n true ranges exist."""
+    out, ranges, value = [], [], None
+    for i in range(len(close)):
+        prev = close[i - 1] if i else close[i]
+        tr = max(high[i] - low[i], abs(high[i] - prev), abs(low[i] - prev))
+        if value is None:
+            ranges.append(tr)
+            if len(ranges) == n:
+                value = sum(ranges) / n
+        else:
+            value = (value * (n - 1) + tr) / n
+        out.append(value)
+    return out
+
+
+def _daily(series):
+    """UTC-midnight D1 bars, dropping weekend stubs."""
+    bars = resample(series, 1440)
+    keep = [i for i in range(len(bars)) if bars.count[i] >= FULL_DAY_MINUTES]
+    return (
+        [bars.close_at[i] for i in keep],
+        [bars.high[i] for i in keep],
+        [bars.low[i] for i in keep],
+        [bars.close[i] for i in keep],
+    )
+
+
+# --- C01: daily Donchian breakout -------------------------------------------------
+def c01_donchian_d1(series, lookback=20, atr_n=20, stop_atr=2.0, hold_days=10):
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    out = []
+    for i in range(lookback, len(close)):
+        if atr[i] is None:
+            continue
+        upper, lower = max(high[i - lookback : i]), min(low[i - lookback : i])
+        side = 1 if close[i] > upper else -1 if close[i] < lower else 0
+        if not side:
+            continue
+        out.append(
+            Signal(
+                available_at=at[i],
+                side=side,
+                stop_points=ceil(stop_atr * atr[i]),
+                target_points=None,
+                exit_at=at[i] + hold_days * DAY,
+                expires_at=at[i] + 60,
+                reference_bid=close[i],
+                tag="C01",
+            )
+        )
+    return out
+
+
+# --- C02: London open breakout of the Asian range ----------------------------------
+def c02_london_breakout(series, min_range=150, max_range=600, target_mult=1.0):
+    m15 = resample(series, 15)
+    out, day, hi, lo, done = [], None, None, None, False
+    for i in range(len(m15)):
+        at = m15.close_at[i]
+        moment = _utc(at - 1)  # the bar's own minutes
+        if moment.weekday() >= 5:
+            continue
+        if moment.date() != day:
+            day, hi, lo, done = moment.date(), None, None, False
+        hour = moment.hour
+        if hour < 7:
+            hi = m15.high[i] if hi is None else max(hi, m15.high[i])
+            lo = m15.low[i] if lo is None else min(lo, m15.low[i])
+            continue
+        if done or hi is None or hour >= 10:
+            continue
+        width = hi - lo
+        if not min_range <= width <= max_range:
+            done = True
+            continue
+        side = 1 if m15.close[i] > hi else -1 if m15.close[i] < lo else 0
+        if not side:
+            continue
+        done = True
+        end = int(datetime(day.year, day.month, day.day, 16, tzinfo=UTC).timestamp())
+        out.append(
+            Signal(
+                available_at=at,
+                side=side,
+                stop_points=width,
+                target_points=ceil(target_mult * width),
+                exit_at=end,
+                expires_at=at + 60,
+                reference_bid=m15.close[i],
+                tag="C02",
+            )
+        )
+    return out
+
+
+# --- C03: RSI(2) pullback in an H1 trend -------------------------------------------
+def c03_rsi2_pullback_h1(
+    series, trend_n=200, low=10, high=90, atr_n=14, stop_atr=1.5, target_atr=1.0, hold_hours=24
+):
+    h1 = resample(series, 60)
+    atr = _wilder_atr(h1.high, h1.low, h1.close, atr_n)
+    out, window, total = [], [], 0
+    gain = loss = None
+    for i in range(len(h1)):
+        close = h1.close[i]
+        window.append(close)
+        total += close
+        if len(window) > trend_n:
+            total -= window.pop(0)
+        if i:
+            change = close - h1.close[i - 1]
+            up, down = max(change, 0), max(-change, 0)
+            if gain is None:
+                gain, loss = up, down
+            else:  # Wilder smoothing, period 2
+                gain, loss = (gain + up) / 2, (loss + down) / 2
+        if len(window) < trend_n or atr[i] is None or gain is None:
+            continue
+        moment = _utc(h1.close_at[i])
+        if moment.weekday() >= 5 or moment.hour in (21, 22, 23):
+            continue
+        rsi = 100.0 if loss == 0 else 100 - 100 / (1 + gain / loss)
+        sma = total / trend_n
+        if close > sma and rsi < low:
+            side = 1
+        elif close < sma and rsi > high:
+            side = -1
+        else:
+            continue
+        at = h1.close_at[i]
+        out.append(
+            Signal(
+                available_at=at,
+                side=side,
+                stop_points=ceil(stop_atr * atr[i]),
+                target_points=ceil(target_atr * atr[i]),
+                exit_at=at + hold_hours * 3600,
+                expires_at=at + 60,
+                reference_bid=close,
+                tag="C03",
+            )
+        )
+    return out
+
+
+# --- C04: weekly time-series momentum ----------------------------------------------
+def c04_tsmom_weekly(series, lookback_days=20, atr_n=20, stop_atr=3.0):
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    out = []
+    for i in range(lookback_days, len(close)):
+        moment = _utc(at[i])
+        if moment.weekday() != 1 or moment.hour != 0 or atr[i] is None:  # Monday's bar
+            continue
+        change = close[i] - close[i - lookback_days]
+        if not change:
+            continue
+        friday = int(moment.replace(hour=20).timestamp()) + 3 * DAY
+        out.append(
+            Signal(
+                available_at=at[i],
+                side=1 if change > 0 else -1,
+                stop_points=ceil(stop_atr * atr[i]),
+                target_points=None,
+                exit_at=friday,
+                expires_at=at[i] + 60,
+                reference_bid=close[i],
+                tag="C04",
+            )
+        )
+    return out
+
+
+# --- C05: Asian-session fade of stretched M15 closes -------------------------------
+def c05_asian_fade(series, n=20, band=2.5, min_move=100, start_hour=0, end_hour=6, exit_hour=7):
+    m15 = resample(series, 15)
+    out, window = [], []
+    for i in range(len(m15)):
+        close = m15.close[i]
+        window.append(close)
+        if len(window) > n:
+            window.pop(0)
+        if len(window) < n:
+            continue
+        moment = _utc(m15.close_at[i] - 1)
+        if moment.weekday() >= 5 or not start_hour <= moment.hour < end_hour:
+            continue
+        mean = sum(window) / n
+        sd = sqrt(sum((x - mean) ** 2 for x in window) / n)
+        if sd <= 0:
+            continue
+        move = close - mean
+        if abs(move) < band * sd or abs(move) < min_move:
+            continue
+        side = -1 if move > 0 else 1
+        at = m15.close_at[i]
+        out.append(
+            Signal(  # symmetric: target is the mean, stop is the same distance beyond
+                available_at=at,
+                side=side,
+                stop_points=ceil(abs(move)),
+                target_points=int(abs(move)),
+                exit_at=int(moment.replace(hour=exit_hour, minute=0).timestamp()),
+                expires_at=at + 60,
+                reference_bid=close,
+                tag="C05",
+            )
+        )
+    return out
+
+
+RULES = {
+    "C01": c01_donchian_d1,
+    "C02": c02_london_breakout,
+    "C03": c03_rsi2_pullback_h1,
+    "C04": c04_tsmom_weekly,
+    "C05": c05_asian_fade,
+}
+
+BATCH_R01 = (
+    Candidate(
+        "C01",
+        "Multi-week FX trends persist: a close beyond the 20-day range starts a move "
+        "that lasts days; 2 ATR stop, 10-day time exit, no target.",
+    ),
+    Candidate(
+        "C02",
+        "London open resolves the quiet Asian range: the first 07-10 UTC M15 close "
+        "beyond the 00-07 UTC range continues by about one range width before 16 UTC.",
+    ),
+    Candidate(
+        "C03",
+        "Short H1 pullbacks against the 200-hour trend revert: RSI(2) extremes in the "
+        "trend direction recover about 1 ATR within 24 hours.",
+    ),
+    Candidate(
+        "C04",
+        "Time-series momentum at a weekly horizon: the 20-day return sign predicts the "
+        "next week's direction (Monday close to Friday 20 UTC).",
+    ),
+    Candidate(
+        "C05",
+        "Asian-session (00-06 UTC) stretches beyond 2.5 sd (and 10 pips) from the mean "
+        "of the last 20 M15 closes lack follow-through and revert before 07 UTC.",
+    ),
+)
