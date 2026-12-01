@@ -24,8 +24,8 @@ a demo run says nothing about profitability.
 | Phase | Work | Status |
 | --- | --- | --- |
 | 1 | Live stop/target manager with the screener's rules; simulator moves the take-profit | Done |
-| 2 | Native: `TIGHTEN_STOP` may carry a take-profit, further in favour only; reconciliation checks both levels | Next |
-| 3 | Multi-day campaign mode: separate entry and management windows; positions survive EA restarts and weekends through reconciliation | Planned |
+| 2 | Native: `TIGHTEN_STOP` may carry a take-profit, further in favour only; reconciliation checks both levels | Done |
+| 3 | Multi-day campaign mode: separate entry and management windows; positions survive EA restarts and weekends through reconciliation | Next |
 | 4 | Backend driver: on each completed M1 bar, reconcile, decide, and send a signed move or close | Planned |
 | 5 | Demo run under a new owner authorization, then an evidence report comparing broker fills and moves with a replay of the same minutes | Needs owner approval |
 
@@ -49,15 +49,26 @@ The simulator's `TIGHTEN_STOP` now accepts a take-profit. It may only move in
 the trade's favour and must keep the broker's minimum distance from the price.
 That test needs PostgreSQL (`--integration`) and has not run on this laptop.
 
-### Phase 2: native protection moves
+### Phase 2 (done): native protection moves
 
-- `Wire.mqh`: a `TIGHTEN_STOP` frame may carry a target.
-- `Broker.mqh` and `Runtime.mqh`: set the request's TP to the new target when
-  present, otherwise keep the accepted target. Refuse a target nearer than the
-  current one, or one that removes the TP.
-- `Reconcile.mqh`: a move is confirmed only when both SL and TP match.
-- The Python wire contracts and native check manifest gain matching cases;
-  native checks need a MetaEditor compile on this laptop.
+- `Core.mqh`: a `TIGHTEN_STOP` that carries a target is refused when the target
+  is off the tick grid, within the broker's stop or freeze distance of the price
+  (`INVALID_TARGET`, `FREEZE_LEVEL`), or nearer than the accepted take-profit
+  (`TARGET_NOT_FURTHER`). The stop rules are unchanged.
+- `FxManagedTarget` gives the take-profit to send: the new target when present,
+  otherwise the accepted one. `Broker.mqh`, `Runtime.mqh` and
+  `ProtectiveDispatch.mqh` all use it, so no move can remove a take-profit.
+- `Reconcile.mqh`: a move that carries a target is confirmed only when the
+  broker shows both the stop and the take-profit (`ConfirmTarget`).
+- The wire format already allowed a target on `TIGHTEN_STOP`; the fixture
+  exporter gains two ratchet cases.
+
+Evidence (`docs/evidence/m2-native-ratchet-20261201.json`): MetaEditor compiled
+the demo checks and seven runtime and gateway programs with no errors or
+warnings. The Strategy Tester run, in an isolated portable terminal with live
+trading off and a synthetic login, passed all 149 checks: the 143 earlier ones
+and 6 new ratchet checks (`tests/fixtures/demo-ratchet`). No broker connection
+or order was involved.
 
 ### Phase 3: multi-day campaign mode
 

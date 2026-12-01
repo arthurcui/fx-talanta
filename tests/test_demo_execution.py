@@ -100,6 +100,14 @@ def test_roundtrip_complete_action_not_simulator(tmp_path, action):
     assert status["shadow_results"][0]["reason"] == "ACCEPTED"
 
 
+def test_ratchet_move_carries_its_target_through_the_wire():
+    e, _ = example("TIGHTEN_STOP", 2, "1.105")
+    decoded = decode_request(encode_request(e))
+    assert decoded == e and str(decoded.payload.target) == "1.105"
+    plain, _ = example("TIGHTEN_STOP", 2)
+    assert decode_request(encode_request(plain)).payload.target is None
+
+
 @pytest.mark.parametrize("state", ["ACKNOWLEDGED", "FILLED", "SUBMITTING", "PROTECTED"])
 def test_cannot_report_orders_in_disabled_release(tmp_path, state):
     c = make(tmp_path)

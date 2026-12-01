@@ -63,6 +63,9 @@ public:
    }
 };
 
+// Take-profit sent with a stop move: the work's target when it carries one
+// (validated as further in favour), otherwise the broker's accepted target.
+double FxManagedTarget(const FxWork &w,const FxContext &c){ return w.target>0 ? (double)w.target/100000000 : c.accepted_target; }
 string FxValidate(const FxWork &w,const FxContext &c,long &volume,const bool demo=false)
 {
    volume=0;
@@ -106,6 +109,15 @@ string FxValidate(const FxWork &w,const FxContext &c,long &volume,const bool dem
    {
       if(c.accepted_stop>0 && ((buy && stop<=c.accepted_stop) || (!buy && stop>=c.accepted_stop))) return "STOP_NOT_TIGHTER";
       if(MathAbs(market-stop)<=c.freeze_distance) return "FREEZE_LEVEL";
+      if(w.target>0)
+      {
+         // A ratchet may move the take-profit further in the trade's favour,
+         // never nearer; an omitted target keeps the accepted one.
+         if(MathAbs(target/c.tick_size-MathRound(target/c.tick_size))>1e-6) return "INVALID_TARGET";
+         if((buy && target<=market+c.min_stop) || (!buy && target>=market-c.min_stop)) return "INVALID_TARGET";
+         if(c.accepted_target>0 && ((buy && target<c.accepted_target) || (!buy && target>c.accepted_target))) return "TARGET_NOT_FURTHER";
+         if(MathAbs(market-target)<=c.freeze_distance) return "FREEZE_LEVEL";
+      }
    }
    return "OK";
 }

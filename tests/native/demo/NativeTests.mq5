@@ -11,8 +11,8 @@ void Check(string name,bool ok){ FileWriteString(checks,name+"\t"+(ok ? "1" : "0
 class FixturePort : public DemoPort
 {
 public:
-   int sends,contexts;uint code;long expected_version;double current_stop; bool enabled,stale,uncertain,own;
-   FixturePort(){ sends=0;contexts=0;code=TRADE_RETCODE_DONE;expected_version=3;current_stop=1.098;enabled=true; stale=false; uncertain=false; own=true; }
+   int sends,contexts;uint code;long expected_version;double current_stop,current_target,last_tp; bool enabled,stale,uncertain,own;
+   FixturePort(){ sends=0;contexts=0;code=TRADE_RETCODE_DONE;expected_version=3;current_stop=1.098;current_target=0;last_tp=-1;enabled=true; stale=false; uncertain=false; own=true; }
    virtual bool Enabled(){ return MQLInfoInteger(MQL_TESTER) && enabled; }
    virtual bool Context(const FxWork &w,FxContext &c)
    {
@@ -21,7 +21,7 @@ public:
       c.now_ms=1767614400020+(stale && contexts>1 ? 2000 : 0);c.tick_ms=1767614399500;c.clock_error_ms=10;
       c.connected=true;c.session_open=true;c.bid=1.1;c.ask=1.1002;c.tick_size=0.00001;c.min_stop=0.0001;
       c.min_lot=1000000;c.max_lot=10000000000;c.lot_step=1000000;
-      c.owned=own;c.position_side="BUY";c.position_version=expected_version;c.position_volume=9000000;c.accepted_stop=current_stop;
+      c.owned=own;c.position_side="BUY";c.position_version=expected_version;c.position_volume=9000000;c.accepted_stop=current_stop;c.accepted_target=current_target;
       if(w.action!="ENTER"){ c.position=w.position;c.order=w.order; }
       return true;
    }
@@ -30,7 +30,7 @@ public:
    virtual bool Immediate(const FxWork &w,string risk,const FxContext &c){ return MQLInfoInteger(MQL_TESTER)!=0; }
    virtual bool BeforeMutation(const FxWork &w){ return MQLInfoInteger(MQL_TESTER)!=0; }
    virtual bool Send(MqlTradeRequest &r,MqlTradeResult &s)
-   { if(!Enabled()) return false; sends++; s.order=500;s.retcode=code;return !uncertain; }
+   { if(!Enabled()) return false; sends++; last_tp=r.tp; s.order=500;s.retcode=code;return !uncertain; }
 };
 class LifecyclePort : public FixturePort
 {
@@ -90,8 +90,8 @@ public:
 class ManagementHistory : public DemoHistorySource
 {
 public:
-   string root_comment,child_comment,action;bool positive;
-   ManagementHistory(){positive=true;}
+   string root_comment,child_comment,action;bool positive;double broker_target;
+   ManagementHistory(){positive=true;broker_target=0;}
    virtual bool Valid(){return MQLInfoInteger(MQL_TESTER) && positive;}
    virtual int OrderCount(){return 2;}
    virtual int DealCount(){return action=="CLOSE" ? 2 : 0;}
@@ -102,6 +102,8 @@ public:
    virtual bool Position(ulong id,DemoPosition &r){ZeroMemory(r);if(action=="CLOSE"){r.ticket=700;r.volume=5000000;r.stop=1.098;}return true;}
    virtual bool ConfirmStop(ulong ticket,double stop,string comment,double &actual)
    {actual=1.099;return positive && ticket==700 && comment==root_comment && actual>=stop;}
+   virtual bool ConfirmTarget(ulong ticket,double target,string comment,double &actual)
+   {actual=broker_target;return positive && ticket==700 && comment==root_comment && actual>=target;}
 };
 int OnInit()
 {
@@ -111,8 +113,8 @@ int OnInit()
    checks=FileOpen("demo-checks.tsv",FILE_WRITE|FILE_TXT|FILE_ANSI,0,CP_UTF8);
    if(case_file==INVALID_HANDLE || binding==INVALID_HANDLE || checks==INVALID_HANDLE) return INIT_FAILED;
    string b[];StringSplit(FileReadString(binding),'\t',b);FileClose(binding);
-   string frames[],risks[],packets[]; ArrayResize(frames,8);ArrayResize(risks,8);ArrayResize(packets,8);
-   for(int i=0;i<8;i++){ string f[];if(StringSplit(FileReadString(case_file),'\t',f)!=4 || !ShUnhex(f[1],frames[i]) || !ShUnhex(f[2],risks[i]) || !ShUnhex(f[3],packets[i])) return INIT_FAILED; }
+   string frames[],risks[],packets[]; ArrayResize(frames,10);ArrayResize(risks,10);ArrayResize(packets,10);
+   for(int i=0;i<10;i++){ string f[];if(StringSplit(FileReadString(case_file),'\t',f)!=4 || !ShUnhex(f[1],frames[i]) || !ShUnhex(f[2],risks[i]) || !ShUnhex(f[3],packets[i])) return INIT_FAILED; }
    FileClose(case_file);
    SLoss ledger;ledger.day=20260105;ledger.start=10000;ledger.flows=0;ledger.units=10000;ledger.high=1;ledger.loss=0;ledger.paused=false;ledger.hard=false;ledger.owner=false;
    DemoNativePort real_port; Check("compiled-native-submission-disabled",!real_port.Enabled());
@@ -284,6 +286,28 @@ int OnInit()
       Check("management-reconciled-"+child.action,cursor.Confirmed(1) && box.Publish(runtime.State().At(1),1767614400020,10,cursor.Proof(1),true) && box.Pending()!="");
       int file=FileOpen("demo-state-"+child.action+".txt",FILE_WRITE|FILE_TXT|FILE_ANSI,0,CP_UTF8);FileWriteString(file,box.Pending()+"\r\n");FileClose(file);
       box.Close();runtime.Close();
+   }
+   // Ratchet moves: a stop move may carry a further take-profit (frame 8), never a
+   // nearer one, and is confirmed only when both levels are on the broker.
+   for(int i=0;i<5;i++)
+   {
+      string base="ratchet-"+IntegerToString(i);ManagementPort port;runtime.Open(base+".execution",b[0],true,"");runtime.Dispatch(frames[0],risks[0],ledger,port);
+      runtime.State().Reconcile(0,true,9000000,9000000,0,500,700,1.098,true);port.expected_version=4;port.current_target=1.104;
+      int frame=i==1 ? 9 : (i==4 ? 6 : 8);if(i==2)port.current_target=1.106;
+      FxWork child;FxDecode(frames[frame],child,true);string outcome=runtime.Dispatch(frames[frame],risks[frame],ledger,port);
+      if(i==0)Check("ratchet-move-sends-stop-and-target",outcome=="ACKNOWLEDGED" && port.sends==2 && MathAbs(port.last_tp-1.105)<1e-9);
+      if(i==1)Check("ratchet-target-too-near-refused",outcome=="INVALID_TARGET" && port.sends==1);
+      if(i==2)Check("ratchet-target-never-nearer",outcome=="TARGET_NOT_FURTHER" && port.sends==1);
+      if(i==4)Check("stop-only-move-keeps-target",outcome=="ACKNOWLEDGED" && port.sends==2 && MathAbs(port.last_tp-1.104)<1e-9);
+      if(i==0 || i==3)
+      {
+         ManagementHistory source;source.root_comment=FxComment(first);source.child_comment=FxComment(child);source.action=child.action;
+         source.broker_target=i==0 ? 1.105 : 1.104;
+         cursor.Begin();result="INCOMPLETE";while(result=="INCOMPLETE")result=cursor.Step(runtime.State(),source,2);
+         if(i==0)Check("ratchet-reconciled-with-target",cursor.Confirmed(1));
+         if(i==3)Check("ratchet-unmoved-target-not-confirmed",!cursor.Confirmed(1));
+      }
+      runtime.Close();
    }
    DemoProtectionStore overlap;overlap.Open("overlap.protection",b[0],true,"");overlap.Begin(first.id,100,boot,100,200);
    Check("known-unprotected-not-inflight",!overlap.MutationPending(first.id));

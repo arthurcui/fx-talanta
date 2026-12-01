@@ -146,3 +146,31 @@ def test_clock_loss_closeout_native_capture(historical_source):
         == report["checks_sha256"]
     )
     assert not report["demo_order_acceptance"] and not report["full_m2_acceptance"]
+
+
+def test_ratchet_native_capture(historical_source):
+    """Stop moves may carry a further take-profit; all earlier checks still pass."""
+    import hashlib
+
+    root = Path(__file__).resolve().parents[1]
+    fixture = root / "tests/fixtures/demo-ratchet"
+    report = json.loads((root / "docs/evidence/m2-native-ratchet-20261201.json").read_text())
+    previous = json.loads(
+        (root / "tests/fixtures/demo-closeout-clock-loss/required-checks.json").read_text()
+    )["checks"]
+    manifest = fixture / "required-checks.json"
+    required = json.loads(manifest.read_text())["checks"]
+    result = compare(fixture, required_checks=required)
+    assert result["checks"] == report["checks"] and result["required_check_count"] == 149
+    assert set(previous) < set(required)
+    assert sorted(set(required) - set(previous)) == sorted(report["new_checks"])
+    assert all(name.startswith(("ratchet-", "stop-only-")) for name in report["new_checks"])
+    for name, expected in report["source_sha256"].items():
+        assert hashlib.sha256(historical_source(name, expected)).hexdigest() == expected
+    assert hashlib.sha256(manifest.read_bytes()).hexdigest() == report["required_manifest_sha256"]
+    assert (
+        hashlib.sha256((fixture / "demo-checks.tsv").read_bytes()).hexdigest()
+        == report["checks_sha256"]
+    )
+    assert report["compile_errors"] == 0 and report["compile_warnings"] == 0
+    assert not report["demo_order_acceptance"] and report["broker_orders_sent"] == 0

@@ -17,6 +17,7 @@ public:
    virtual bool Deal(int i,DemoDeal &r){ return false; }
    virtual bool Position(ulong id,DemoPosition &r){ return false; }
    virtual bool ConfirmStop(ulong ticket,double stop,string comment,double &actual){ return false; }
+   virtual bool ConfirmTarget(ulong ticket,double target,string comment,double &actual){ return false; }
 };
 // Cursor survives callbacks. A failed query never becomes positive closure.
 // The source pins a bounded selection and invalidates on transaction/snapshot change.
@@ -52,9 +53,12 @@ public:
          {
             string owner="";
             for(int j=0;j<gateway.Count();j++){ FxEntry old=gateway.At(j); if(old.work.action=="ENTER" && old.position==e.work.position) owner=FxComment(old.work); }
-            double actual=0;
-            if(owner=="" || !source.ConfirmStop(e.work.position,(double)e.work.stop/1e8,owner,actual) || !source.Valid() ||
-               !Witness(gateway,"STOP,"+IntegerToString((long)e.work.position)+","+FxDecimal(actual)) ||
+            double actual=0,actual_target=0;
+            // A move that carries a target is confirmed only when both levels are on the broker.
+            bool target_ok=e.work.target==0 || source.ConfirmTarget(e.work.position,(double)e.work.target/1e8,owner,actual_target);
+            if(owner=="" || !source.ConfirmStop(e.work.position,(double)e.work.stop/1e8,owner,actual) || !target_ok || !source.Valid() ||
+               !Witness(gateway,"STOP,"+IntegerToString((long)e.work.position)+","+FxDecimal(actual)+
+                  (e.work.target==0 ? "" : ",TARGET,"+FxDecimal(actual_target))) ||
                !gateway.Reconcile(current,true,0,0,0,0,e.work.position,actual,true)) unresolved=true;
             else {confirmed[current]=true;proofs[current]=FxHash(FxScope(e.work)+e.work.digest+proof);}
             Next(); consumed++; continue;
@@ -199,6 +203,13 @@ public:
          PositionGetString(POSITION_COMMENT)!=comment) return false;
       actual=PositionGetDouble(POSITION_SL);
       return actual>0 && (PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY ? actual>=stop : actual<=stop);
+   }
+   virtual bool ConfirmTarget(ulong ticket,double target,string comment,double &actual)
+   {
+      if(!PositionSelectByTicket(ticket) || PositionGetInteger(POSITION_MAGIC)!=(long)FX_MAGIC ||
+         PositionGetString(POSITION_COMMENT)!=comment) return false;
+      actual=PositionGetDouble(POSITION_TP);
+      return actual>0 && (PositionGetInteger(POSITION_TYPE)==POSITION_TYPE_BUY ? actual>=target : actual<=target);
    }
    virtual bool Position(ulong id,DemoPosition &r)
    {

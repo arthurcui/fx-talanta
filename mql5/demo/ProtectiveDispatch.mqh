@@ -58,7 +58,7 @@ string DemoProtect(FxGateway &gateway,int index,DemoProtectionStore &store,DemoP
       return "PROTECTION_NOT_SENT";
    }
    request.volume=(double)lots/1e8;
-   if(local.action=="TIGHTEN_STOP") request.tp=c.accepted_target;
+   if(local.action=="TIGHTEN_STOP") request.tp=FxManagedTarget(local,c);
    MqlTradeResult result={};bool sent=port.Send(request,result);
    string outcome=sent && (result.retcode==TRADE_RETCODE_DONE || result.retcode==TRADE_RETCODE_DONE_PARTIAL || result.retcode==TRADE_RETCODE_PLACED) ?
       "ACKNOWLEDGED" : (DemoDefiniteReject(result.retcode) ? "REJECTED" : "UNKNOWN");
