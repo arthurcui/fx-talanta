@@ -279,6 +279,26 @@ def test_stop_cannot_be_removed_or_widened(gateway, stop):
     assert gateway.broker.book.positions[0].stop == old
 
 
+def test_ratchet_moves_stop_and_target_together_in_favour_only(gateway):
+    entry = gateway.submit(make_intent(gateway), market_at(gateway.clock.now()))
+    before = gateway.broker.book.positions[0]
+    far = before.target + D("0.0010")
+    moved = gateway.manage(
+        management(gateway, entry, "TIGHTEN_STOP", stop=D("1.0990"), target=far),
+        market_at(gateway.clock.now()),
+    )
+    assert moved.state == "COMPLETED"
+    after = gateway.broker.book.positions[0]
+    assert (after.stop, after.target) == (D("1.0990"), far)
+    for target in (before.target, D("1.1000")):  # nearer than before, or at the price
+        refused = gateway.manage(
+            management(gateway, entry, "TIGHTEN_STOP", stop=D("1.0990"), target=target),
+            market_at(gateway.clock.now()),
+        )
+        assert refused.state == "REJECTED"
+    assert gateway.broker.book.positions[0].target == far
+
+
 def test_uncertain_close_is_not_repeated_after_restart(gateway, settings):
     entry = gateway.submit(make_intent(gateway), market_at(gateway.clock.now()))
     request = management(gateway, entry)
