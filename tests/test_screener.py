@@ -68,6 +68,48 @@ def test_short_side_uses_ask_for_exits():
     assert (trade.entry, trade.stop, trade.reason, trade.exit) == (1000, 1010, "STOP", 1010)
 
 
+def test_ratchet_moves_stop_and_target_instead_of_exiting():
+    flat = (1000, 1001, 999, 1000, 2)
+    up = (1000, 1025, 999, 1020, 2)  # bid high reaches the 1022 target
+    pullback = (1020, 1021, 1011, 1015, 2)
+    fixed = run([flat, up, pullback], signal()).trades[0]
+    assert fixed.reason == "TARGET"
+    ratchet = run([flat, up, pullback], signal(ratchet_points=10)).trades[0]
+    # Stop moved to 1022 - 10 = 1012 after minute 1, target to 1032; exit on the pullback.
+    assert (ratchet.reason, ratchet.exit, ratchet.stop) == ("TRAIL", 1012, 1012)
+    assert ratchet.target == 1032
+    assert ratchet.steps == 1 and ratchet.gross_r == pytest.approx(1.0)
+    surge = (1000, 1045, 999, 1040, 2)
+    three = run([flat, surge, (1040, 1041, 1030, 1031, 2)], signal(ratchet_points=10)).trades[0]
+    assert (three.steps, three.stop, three.exit) == (3, 1032, 1032)
+    gap = run([flat, up, (1005, 1006, 1004, 1005, 2)], signal(ratchet_points=10)).trades[0]
+    assert (gap.reason, gap.exit) == ("TRAIL_GAP", 1005)
+
+
+def test_moved_stop_applies_from_the_next_minute_only():
+    flat = (1000, 1001, 999, 1000, 2)
+    wide = (1000, 1025, 995, 1000, 2)  # reaches the target and dips below 1012 in one minute
+    trade = run([flat, wide, flat], signal(ratchet_points=10, exit_after=180)).trades[0]
+    # Not stopped inside minute 1; minute 2 opens at 1000, below the moved 1012 stop.
+    assert (trade.reason, trade.exit_at, trade.exit) == ("TRAIL_GAP", T0 + 120, 1000)
+
+
+def test_trailing_stop_and_short_ratchet():
+    flat = (1000, 1001, 999, 1000, 2)
+    trail = run(
+        [flat, (1000, 1025, 999, 1020, 2), (1022, 1023, 1011, 1015, 2)],
+        signal(target=None, trail_points=5),
+    ).trades[0]
+    assert (trail.reason, trail.exit) == ("TRAIL", 1020)
+    short = run(
+        [flat, (1000, 1001, 975, 978, 2), (985, 993, 984, 990, 2)],
+        signal(side=-1, ratchet_points=10),
+    ).trades[0]
+    # Short at BID 1000: target 980 reached by ASK low 977, stop moves to 990.
+    assert (short.reason, short.exit, short.steps) == ("TRAIL", 990, 1)
+    assert short.gross_r == pytest.approx(1.0)
+
+
 def test_entry_guards_spread_expiry_and_adverse_move():
     wide = (1000, 1001, 999, 1000, 150)
     assert run([wide] * 3, signal()).skipped == {"NO_ENTRY_BEFORE_EXPIRY": 1}

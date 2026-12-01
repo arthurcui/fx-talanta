@@ -55,7 +55,7 @@ The following are implementation assumptions, chosen to keep the first version t
 | Protective management | Deterministic monitoring, stop verification, time exits, loss limits, and reconciliation operate independently of the AI |
 | Positions | Maximum **two per account** concurrently and **one per symbol per account**; separate risk mandates; no adding, averaging down, or immediate reversal |
 | Order entry | Market orders using a tested initial-SL or bounded fill-then-protect flow; verify protection and actual risk |
-| Holding policy | Intraday; exit before the configured session/rollover cutoff and before the weekly close |
+| Holding policy | Multi-day (owner decision 2026-11-30, replacing intraday-only): positions may be held across rollovers and weekends, up to the candidate's maximum holding time. The stop and target ratchet in the trade's favour (TIGHTEN_STOP, never loosened) as each target is reached, always as server-side SL/TP so the last level protects the position while the terminal is offline. Dated rollover financing and weekend-gap fills count in every result |
 | Data | Broker quotes/history, a qualified calendar adapter, and versioned news evidence; fixtures and explicitly labeled simulated/demo/live evidence |
 | Market news | Automatic approved-feed collection and bounded source search for USD/EUR/JPY; freshness checks, source attribution, and retained revisions |
 | Conversational advisor | Authenticated text chat for questions, explanations, and permitted account-specific commands; English and Chinese as initial language targets |
@@ -497,7 +497,7 @@ Start with one deterministic template, B01, to make the AI's contribution measur
 
 - Target: **2 times the initial price-risk distance**; report realized reward/risk after costs separately.
 
-- Time exit: after **16 M15 bars**, or earlier at the configured intraday cutoff.
+- Time exit: after **16 M15 bars**, or earlier at the configured intraday cutoff. (B01 keeps its original intraday rule as the frozen calibration baseline; the multi-day holding policy applies to new candidates.)
 
 - No new position where one already exists; no reversing or adding. Freeze indicator seeding, rounding, session, and bar-availability conventions in the versioned specification. Pre-register timezone/DST-aware session windows or the first session comparison before examining strategy results; retain session labels from the first recorded decision.
 

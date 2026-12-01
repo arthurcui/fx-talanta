@@ -47,6 +47,8 @@ qualification evidence.
    - stops and targets are checked against the minute range; when both are
      touched in one minute, the stop wins; a gap fills at the worse open
    - one position at a time
+   - optional multi-day management: a ratcheting stop and target, or a trailing
+     stop; a moved stop applies from the next minute
    - results are in R after spread, slippage, commission and New York 17:00
      financing (triple on Wednesday)
    - metrics include a bootstrap confidence interval, compounded equity at a

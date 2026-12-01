@@ -39,6 +39,13 @@ class Signal:
     expires_at: int  # entry must occur strictly before this time
     reference_bid: int | None = None  # signal BID close, for the adverse-move guard
     tag: str = ""
+    # Multi-day management (both optional; stop_points stays the initial risk, 1R).
+    # trail_points alone: the stop trails the best favourable price by this distance.
+    # ratchet_points: reaching the target is not an exit; the stop moves to
+    # target - trail_points (default stop_points) and the target moves ratchet_points
+    # further. Stops only tighten and take effect from the next minute.
+    trail_points: int | None = None
+    ratchet_points: int | None = None
 
 
 @dataclass(frozen=True)
@@ -87,6 +94,7 @@ class Trade:
     financing_r: float
     net_r: float
     tag: str = ""
+    steps: int = 0  # ratchet steps taken (or trailing-stop moves)
 
 
 @dataclass
@@ -184,48 +192,62 @@ def _manage(series, signal, j, slip, intrabar):
     # Stops are placed relative to the quoted fill price, as in the B01 replay.
     quoted = series.ask_open[j] if side > 0 else series.bid_open[j]
     stop = quoted - side * signal.stop_points
-    target = None if signal.target_points is None else quoted + side * signal.target_points
+    ratchet = signal.ratchet_points
+    trail = signal.trail_points
+    if ratchet is not None:
+        trail = signal.stop_points if trail is None else trail
+        first = signal.target_points if signal.target_points is not None else ratchet
+        target = quoted + side * first
+    else:
+        target = None if signal.target_points is None else quoted + side * signal.target_points
+    exits_at_target = ratchet is None
+    initial_stop = stop
+    steps = 0
     m = series.minute
+
+    def done(k, price, reason):
+        if reason.startswith("STOP") and stop != initial_stop:
+            reason = "TRAIL" + reason[4:]
+        return _trade(signal, m[j], m[k], fill, price, stop, target, reason, steps)
+
     for k in range(j, len(m)):
         if k > j and m[k] >= signal.exit_at:
             price = series.bid_open[k] if side > 0 else series.ask_open[k]
-            return _trade(signal, m[j], m[k], fill, price - side * slip, stop, target, "TIME")
+            return done(k, price - side * slip, "TIME")
         exit_side_open = series.bid_open[k] if side > 0 else series.ask_open[k]
         if k > j:
             if side * (exit_side_open - stop) <= 0:
-                return _trade(
-                    signal,
-                    m[j],
-                    m[k],
-                    fill,
-                    exit_side_open - side * slip,
-                    stop,
-                    target,
-                    "STOP_GAP" if intrabar == "high_low" else "STOP",
-                )
-            if target is not None and side * (exit_side_open - target) >= 0:
-                return _trade(
-                    signal,
-                    m[j],
-                    m[k],
-                    fill,
-                    exit_side_open,
-                    stop,
-                    target,
-                    "TARGET_GAP" if intrabar == "high_low" else "TARGET",
-                )
+                reason = "STOP_GAP" if intrabar == "high_low" else "STOP"
+                return done(k, exit_side_open - side * slip, reason)
+            if exits_at_target and target is not None and side * (exit_side_open - target) >= 0:
+                return done(k, exit_side_open, "TARGET_GAP" if intrabar == "high_low" else "TARGET")
         if intrabar == "open_only":
-            continue
-        low = series.bid_low[k] if side > 0 else series.ask_high[k]
-        high = series.bid_high[k] if side > 0 else series.ask_low[k]
-        if side * (low - stop) <= 0:
-            return _trade(signal, m[j], m[k], fill, stop - side * slip, stop, target, "STOP")
-        if target is not None and side * (high - target) >= 0:
-            return _trade(signal, m[j], m[k], fill, target, stop, target, "TARGET")
+            best = exit_side_open
+        else:
+            low = series.bid_low[k] if side > 0 else series.ask_high[k]
+            high = series.bid_high[k] if side > 0 else series.ask_low[k]
+            if side * (low - stop) <= 0:
+                return done(k, stop - side * slip, "STOP")
+            if exits_at_target and target is not None and side * (high - target) >= 0:
+                return done(k, target, "TARGET")
+            best = high
+        # Management after the minute's checks, so a moved stop applies from k + 1.
+        if ratchet is not None:
+            while side * (best - target) >= 0:
+                new_stop = target - side * trail
+                if side * (new_stop - stop) > 0:
+                    stop = new_stop
+                target += side * ratchet
+                steps += 1
+        elif trail is not None:
+            new_stop = best - side * trail
+            if side * (new_stop - stop) > 0:
+                stop = new_stop
+                steps += 1
     return None
 
 
-def _trade(signal, entry_at, exit_at, entry, exit_, stop, target, reason):
+def _trade(signal, entry_at, exit_at, entry, exit_, stop, target, reason, steps=0):
     return Trade(
         signal_at=signal.available_at,
         entry_at=entry_at,
@@ -243,6 +265,7 @@ def _trade(signal, entry_at, exit_at, entry, exit_, stop, target, reason):
         financing_r=0.0,
         net_r=0.0,
         tag=signal.tag,
+        steps=steps,
     )
 
 
