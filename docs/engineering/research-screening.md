@@ -122,3 +122,23 @@ of them retires earlier batches; their commit reproduces them.
 - The screener finds candidates to reject quickly. Survivors still require the
   reference replay, frozen validation and a single holdout access, and R3/R4
   gates still apply before any demo trading.
+
+## Re-test on 2006–2017 history (R-01E, R-03E)
+
+The unchanged R-01 and R-03 candidates (same hashes) were run on a second
+registration none of them had seen: FOREX.com MT5 M1 for 2005–2017 (spreads
+stored as zero, so modeled with `model_spread.py --profile-src` from the
+2022-10 to 2025-07 profile, about 1.0 pip EURUSD and 1.2 pips USDJPY).
+Development is 2006–2015, validation 2016 to 2017-11; the December 2017 holdout
+stub is unused. Policy rates now reach back to 2004, and the pre-2007 US
+daylight-saving rule is applied.
+
+None of the 18 candidate × pair tests passed development, so validation had
+nothing to check. Best results: C04 EURUSD +0.036R [−0.007, +0.080] (n=503),
+C11 EURUSD +0.145R [−0.104, +0.397] (n=97, too few). C12 USDJPY, the
+largest R-03 gap seen after the fact, was −0.057R here. Modeled spreads are
+probably narrower than 2006–2010 reality, so these results are, if anything,
+optimistic.
+
+Conclusion: across 2006–2025, these price-based rules on EURUSD and USDJPY do
+not beat costs.
