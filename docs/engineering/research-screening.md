@@ -105,6 +105,13 @@ development passes. The holdout is never part of a batch run.
   stress), both earned and paid. BoJ rates are verified only through
   2025-07-01, so a lookup after that raises.
 
+- **R-03** (multi-day trend entries with ratcheting exits, C11–C14): dated
+  financing, 150-day warm-up. No development pass: C12 failed on both pairs
+  (USDJPY +0.115R, 95% interval [−0.046, +0.287]); C11, C13 and C14 gave fewer
+  than 100 trades per pair. Validation had nothing to screen. A fixed 2R-exit
+  control (`tools/research/controls_r03.py`, development only) differed from the
+  ratchet by less than the noise in every pair.
+
 The engine hash covers the screener, candidates and macro modules. Changing any
 of them retires earlier batches; their commit reproduces them.
 

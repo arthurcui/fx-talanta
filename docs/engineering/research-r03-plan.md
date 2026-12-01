@@ -89,3 +89,25 @@ test.
    in a diagnostic tool (not candidates).
 5. Preregister R-03 (dated financing), screen development, and take one
    validation look at passes.
+
+## Result (2026-11-30)
+
+Preregistered at commit 277a078 (`batches/R-03/preregistration.json`).
+Development, base costs, mean net R per trade with 95% interval:
+
+| Candidate | EURUSD | USDJPY | Verdict |
+| --- | --- | --- | --- |
+| C11 Donchian + ratchet | n=62, −0.214 [−0.460, +0.063] | n=65, −0.076 [−0.352, +0.227] | too few trades |
+| C12 H4 pullback + ratchet | n=357, −0.036 [−0.179, +0.114] | n=334, +0.115 [−0.046, +0.287] | fail |
+| C13 squeeze breakout | n=3 | n=12 | too few trades |
+| C14 60-day momentum + trail | n=66, −0.112 [−0.297, +0.086] | n=63, +0.094 [−0.175, +0.392] | too few trades |
+
+No candidate passed, so validation had nothing to check and the holdout stays
+sealed. Against the fixed 2R-exit control, the ratchet was ahead in five of seven
+comparable pairs, but every gap is well inside the noise. The largest, C12
+USDJPY (+0.115 against −0.037), is a post-hoc observation from one of eight
+tests and cannot be promoted. It could only be tested in a new preregistered
+batch.
+
+Financing cost 0.01 to 0.05R per trade at these holding times; it is not what
+sank the batch. The gross results were already near zero.
