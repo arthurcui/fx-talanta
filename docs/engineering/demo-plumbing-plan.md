@@ -26,7 +26,7 @@ a demo run says nothing about profitability.
 | 1 | Live stop/target manager with the screener's rules; simulator moves the take-profit | Done |
 | 2 | Native: `TIGHTEN_STOP` may carry a take-profit, further in favour only; reconciliation checks both levels | Done |
 | 3 | Multi-day campaign mode: separate entry and management windows; positions survive EA restarts and weekends through reconciliation | Done |
-| 4 | Backend driver: on each completed M1 bar, reconcile, decide, and send a signed move or close | Next |
+| 4 | Backend driver: on each completed M1 bar, reconcile, decide, and send a signed move or close | Done |
 | 5 | Demo run under a new owner authorization, then an evidence report comparing broker fills and moves with a replay of the same minutes | Needs owner approval |
 
 ### Phase 1 (done)
@@ -104,12 +104,40 @@ before the store had finished loading. It also showed that shifting deadlines
 could go negative after a reboot. Both are fixed, and that attempt's results are
 kept with the evidence.
 
-### Phase 4: backend driver
+### Phase 4 (done): backend driver
 
-On each completed M1 bar: reconcile the position and its state version, rebuild
-the levels, call `decide`, and send `TIGHTEN_STOP` (stop and target) or `CLOSE`
-through the existing coordinator with the expected state version. An unknown
-outcome blocks further moves until reconciliation, as today.
+`fx_talanta.demo.driver.RatchetDriver` manages one held position. Each call
+takes the completed M1 bars since entry and a current risk snapshot, and:
+
+- reads the entry's latest EA-reported broker state and the driver's own earlier
+  requests from the coordinator journal, so a restarted driver resumes from the
+  same facts;
+- checks at construction that the entry was placed from the plan: same initial
+  stop, and a take-profit one ratchet step beyond the first trigger;
+- sends at most one request at a time. It waits for the EA's receipt, then for
+  both the move's own broker confirmation and an entry state showing the new
+  stop. Only then does it use that state's version for the next request;
+- rebuilds the levels from the bars (`ratchet.after_minute`, completed minutes
+  only) and publishes a signed `TIGHTEN_STOP` with stop and backstop target, or
+  a `CLOSE` at the maximum holding time or when the price is already too near
+  the new stop;
+- after a definite refusal (nothing sent) it may send a new request, and halts
+  after three in a row. It halts at once on an unknown outcome or on a broker
+  stop it did not set. If the bars lag behind the levels the broker already
+  has, it waits and never loosens.
+
+Tests (`tests/test_demo_driver.py`) drive the real demo coordinator, with the
+EA side simulated by signed receipts and broker-state reports. They cover a move
+and its confirmation, restart, refusal then retry, unknown outcome, maximum-hold
+close, a foreign stop, and two confirmed ratchet steps matching the
+screener-parity levels.
+
+Limits:
+
+- Bars and snapshots come from the caller. No live market-data feed is wired
+  in yet; that is part of phase 5's run setup.
+- Publication needs the day's reconciled loss state, so a hold across UTC
+  midnight needs the daily loss-state roll that entries already require.
 
 ### Phase 5: demo run
 
