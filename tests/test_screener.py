@@ -189,6 +189,26 @@ def test_no_edge_on_a_zero_spread_random_walk(random_walk):
     assert abs(mean) < 3 * sd / len(rs) ** 0.5
 
 
+def test_ratchet_exits_have_no_edge_on_a_zero_spread_random_walk(random_walk):
+    """Exit management alone must not create a gross edge on a driftless walk."""
+    from dataclasses import replace
+
+    rs = []
+    for symbol in ("EURUSD", "USDJPY"):
+        s, _, _ = random_walk.series(symbol, "development")
+        bid = tuple(getattr(s, f) for f in m1.PRICE_FIELDS[:4])
+        mid = m1.Series(symbol, s.minute, *bid, *bid)
+        signals = [
+            replace(x, target_points=x.stop_points, ratchet_points=x.stop_points // 2 or 1)
+            for x in b01_screen.signals(mid)
+        ]
+        rs += [t.gross_r for t in screener.simulate(mid, signals, ZERO).trades]
+    mean = sum(rs) / len(rs)
+    sd = (sum((r - mean) ** 2 for r in rs) / (len(rs) - 1)) ** 0.5
+    assert len(rs) > 500
+    assert abs(mean) < 3 * sd / len(rs) ** 0.5
+
+
 def test_b01_screener_matches_reference_replay(random_walk):
     s, start, _ = random_walk.series("USDJPY", "development")
     trade_start = registry.epoch("2018-02-13")

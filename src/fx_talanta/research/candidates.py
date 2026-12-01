@@ -1,4 +1,4 @@
-"""Research batches R-01 and R-02: candidate strategies for the M1 screener.
+"""Research batches R-01 to R-03: candidate strategies for the M1 screener.
 
 Authored in a Claude Code session (model claude-opus-5-5) as research hypotheses,
 not by the R1 product's authenticated generation flow. Each candidate is frozen by
@@ -47,6 +47,7 @@ class Candidate:
             inspect.getsource(_daily),
             inspect.getsource(_utc),
             *(inspect.getsource(module) for module in DEPENDS.get(self.id, ())),
+            *(inspect.getsource(helper) for helper in HELPERS.get(self.id, ())),
         ):
             digest.update(part.encode())
         return digest.hexdigest()
@@ -408,6 +409,164 @@ def c10_event_fade(series, atr_n=20, min_move_atr=0.25, stop_atr=0.5, hold_hours
     return out
 
 
+# --- R-03: multi-day trend entries with ratcheting exits -----------------------------
+# Owner holding policy of 2026-11-30: positions may be held for days; the stop and
+# target ratchet in the trade's favour (screener ``ratchet_points``/``trail_points``).
+
+
+def _ema(values, n):
+    """EMA seeded with the first value; None for the first n - 1 bars."""
+    out, value, k = [], None, 2 / (n + 1)
+    for i, x in enumerate(values):
+        value = x if value is None else value + k * (x - value)
+        out.append(value if i >= n - 1 else None)
+    return out
+
+
+def c11_donchian_ratchet(
+    series, lookback=20, atr_n=20, stop_atr=2.0, first_atr=2.0, step_atr=1.0, hold_days=30
+):
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    out = []
+    for i in range(lookback, len(close)):
+        if atr[i] is None:
+            continue
+        upper, lower = max(high[i - lookback : i]), min(low[i - lookback : i])
+        side = 1 if close[i] > upper else -1 if close[i] < lower else 0
+        if not side:
+            continue
+        stop = ceil(stop_atr * atr[i])
+        out.append(
+            Signal(
+                available_at=at[i],
+                side=side,
+                stop_points=stop,
+                target_points=ceil(first_atr * atr[i]),
+                exit_at=at[i] + hold_days * DAY,
+                expires_at=at[i] + 60,
+                reference_bid=close[i],
+                tag="C11",
+                trail_points=stop,
+                ratchet_points=ceil(step_atr * atr[i]),
+            )
+        )
+    return out
+
+
+def c12_h4_pullback_ratchet(
+    series,
+    fast=50,
+    slow=200,
+    pull=20,
+    atr_n=20,
+    stop_atr=1.5,
+    first_atr=1.5,
+    step_atr=1.0,
+    hold_days=10,
+    min_minutes=60,
+):
+    bars = resample(series, 240)
+    keep = [i for i in range(len(bars)) if bars.count[i] >= min_minutes]
+    at = [bars.close_at[i] for i in keep]
+    high = [bars.high[i] for i in keep]
+    low = [bars.low[i] for i in keep]
+    close = [bars.close[i] for i in keep]
+    atr = _wilder_atr(high, low, close, atr_n)
+    ema_fast, ema_slow, ema_pull = _ema(close, fast), _ema(close, slow), _ema(close, pull)
+    out = []
+    for i in range(1, len(close)):
+        if None in (atr[i], ema_slow[i], ema_pull[i - 1]) or _utc(at[i] - 1).weekday() >= 5:
+            continue
+        trend = 1 if ema_fast[i] > ema_slow[i] else -1 if ema_fast[i] < ema_slow[i] else 0
+        was_against = trend * (close[i - 1] - ema_pull[i - 1]) < 0
+        back_with = trend * (close[i] - ema_pull[i]) > 0
+        if not (trend and was_against and back_with):
+            continue
+        stop = ceil(stop_atr * atr[i])
+        out.append(
+            Signal(
+                available_at=at[i],
+                side=trend,
+                stop_points=stop,
+                target_points=ceil(first_atr * atr[i]),
+                exit_at=at[i] + hold_days * DAY,
+                expires_at=at[i] + 60,
+                reference_bid=close[i],
+                tag="C12",
+                trail_points=stop,
+                ratchet_points=ceil(step_atr * atr[i]),
+            )
+        )
+    return out
+
+
+def c13_squeeze_breakout(
+    series, box=10, history=60, ratio=0.5, atr_n=20, min_stop_atr=0.5, hold_days=20
+):
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    widths = [None] * len(close)  # width of the box of the `box` days before day i
+    for i in range(box, len(close)):
+        widths[i] = max(high[i - box : i]) - min(low[i - box : i])
+    out = []
+    for i in range(box + history, len(close)):
+        past = widths[i - history : i]
+        if atr[i] is None or None in past:
+            continue
+        width = widths[i]
+        if width >= ratio * sum(past) / history:
+            continue
+        upper, lower = max(high[i - box : i]), min(low[i - box : i])
+        side = 1 if close[i] > upper else -1 if close[i] < lower else 0
+        if not side:
+            continue
+        opposite = lower if side > 0 else upper
+        stop = max(ceil(side * (close[i] - opposite)), ceil(min_stop_atr * atr[i]))
+        out.append(
+            Signal(
+                available_at=at[i],
+                side=side,
+                stop_points=stop,
+                target_points=width,
+                exit_at=at[i] + hold_days * DAY,
+                expires_at=at[i] + 60,
+                reference_bid=close[i],
+                tag="C13",
+                ratchet_points=width,
+            )
+        )
+    return out
+
+
+def c14_tsmom_trailing(series, lookback_days=60, atr_n=20, stop_atr=3.0, hold_days=56):
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    out = []
+    for i in range(lookback_days, len(close)):
+        moment = _utc(at[i])
+        if moment.weekday() != 1 or moment.hour != 0 or atr[i] is None:  # Monday's bar
+            continue
+        change = close[i] - close[i - lookback_days]
+        if not change:
+            continue
+        stop = ceil(stop_atr * atr[i])
+        out.append(
+            Signal(
+                available_at=at[i],
+                side=1 if change > 0 else -1,
+                stop_points=stop,
+                target_points=None,
+                exit_at=at[i] + hold_days * DAY,
+                expires_at=at[i] + 60,
+                reference_bid=close[i],
+                tag="C14",
+                trail_points=stop,
+            )
+        )
+    return out
+
+
 RULES = {
     "C01": c01_donchian_d1,
     "C02": c02_london_breakout,
@@ -419,11 +578,17 @@ RULES = {
     "C08": c08_differential_momentum,
     "C09": c09_carry_with_trend,
     "C10": c10_event_fade,
+    "C11": c11_donchian_ratchet,
+    "C12": c12_h4_pullback_ratchet,
+    "C13": c13_squeeze_breakout,
+    "C14": c14_tsmom_trailing,
 }
 
 # Sources frozen with a candidate beyond the shared helpers (R-01 candidates have none).
 _R02_SOURCES = (macro, macro_calendar)
 DEPENDS = {cid: _R02_SOURCES for cid in ("C06", "C07", "C08", "C09", "C10")}
+# Extra helper functions frozen with a candidate (R-01/R-02 hashes are unchanged).
+HELPERS = {"C12": (_ema,)}
 
 BATCH_R01 = (
     Candidate(
@@ -481,5 +646,33 @@ BATCH_R02 = (
         "Competing view to C07: the first 30 minutes after a scheduled US release (90 for "
         "FOMC) overshoot, and price returns to the pre-release level within 20 hours; "
         "0.5 ATR stop.",
+    ),
+)
+
+BATCH_R03 = (
+    Candidate(
+        "C11",
+        "Breakouts start multi-week trends that a ratchet captures: C01's entry (D1 close "
+        "beyond the prior 20-day range; already seen with a 10-day time exit in R-01), "
+        "2 ATR stop; at +2 ATR the stop moves to entry and each further 1 ATR moves stop and "
+        "target up 1 ATR; 30-day maximum hold.",
+    ),
+    Candidate(
+        "C12",
+        "In an H4 trend (EMA50 vs EMA200), a close back through EMA20 after a pullback "
+        "resumes the trend; 1.5 ATR(H4) stop, first target 1.5 ATR, then 1 ATR ratchet "
+        "steps with a 1.5 ATR trail; 10-day maximum hold.",
+    ),
+    Candidate(
+        "C13",
+        "Volatility compression precedes expansion: when the prior 10-day range is below "
+        "half its 60-day average, a D1 close outside it starts a move; stop at the other "
+        "side of the box (at least 0.5 ATR), ratchet steps of one box width; 20-day hold.",
+    ),
+    Candidate(
+        "C14",
+        "Time-series momentum at a quarterly horizon: the 60-day return sign, entered at "
+        "the Monday bar, with no target and a stop trailing 3 ATR D1 behind the best "
+        "price; 8-week maximum hold.",
     ),
 )

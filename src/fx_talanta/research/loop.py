@@ -39,7 +39,10 @@ VALIDATION_MIN_TRADES = 30
 BATCHES = {
     "R-01": (cand.BATCH_R01, None),
     "R-02": (cand.BATCH_R02, macro.FINANCING),
+    "R-03": (cand.BATCH_R03, macro.FINANCING),
 }
+# Longer warm-up where indicators need it (R-03: 60-day lookbacks on D1 bars).
+WARMUP_BY_BATCH = {"R-03": 150}
 
 
 def engine_sha256():
@@ -69,7 +72,7 @@ def preregistration(reg, batch, items, financing=None):
             for s in sorted(reg.body["symbols"])
         },
         "criteria": CRITERIA,
-        "warmup_days": WARMUP_DAYS,
+        "warmup_days": WARMUP_BY_BATCH.get(batch, WARMUP_DAYS),
         "holdout": "sealed; not part of this batch run",
     }
     if financing is not None:
@@ -93,8 +96,8 @@ def preregister(reg, folder, batch, items, financing=None):
     return body
 
 
-def screen(reg, period, candidate, symbol, financing=None):
-    series, start, _ = reg.series(symbol, period, warmup_days=WARMUP_DAYS)
+def screen(reg, period, candidate, symbol, financing=None, warmup_days=WARMUP_DAYS):
+    series, start, _ = reg.series(symbol, period, warmup_days=warmup_days)
     signals = candidate.signals(series)
     out = {}
     for costs in (screener.BASE[symbol], screener.STRESS[symbol]):
@@ -133,7 +136,7 @@ def run(reg, batch, stage, items=None, financing=None):
         ]
     results = []
     for cid, symbol in todo:
-        reports = screen(reg, stage, by_id[cid], symbol, financing)
+        reports = screen(reg, stage, by_id[cid], symbol, financing, prereg["warmup_days"])
         base, stress = reports["base"]["metrics"], reports["stress"]["metrics"]
         if stage == "development":
             verdict = screener.verdict(base, stress)

@@ -25,7 +25,9 @@ def eurusd(data_root):
     return m1.load(data_root, "EURUSD", manifest["files"])
 
 
-@pytest.mark.parametrize("candidate", cand.BATCH_R01 + cand.BATCH_R02, ids=lambda c: c.id)
+@pytest.mark.parametrize(
+    "candidate", cand.BATCH_R01 + cand.BATCH_R02 + cand.BATCH_R03, ids=lambda c: c.id
+)
 def test_signals_use_only_closed_bars(candidate, eurusd):
     """Signals known by a cut-off must not change when later data is added."""
     full = candidate.signals(eurusd)
@@ -39,6 +41,8 @@ def test_signals_use_only_closed_bars(candidate, eurusd):
         assert s.stop_points > 0 and s.side in (1, -1)
         assert s.exit_at > s.available_at and s.expires_at > s.available_at
         assert s.target_points is None or s.target_points > 0
+        assert s.trail_points is None or s.trail_points > 0
+        assert s.ratchet_points is None or s.ratchet_points > 0
 
 
 def test_freeze_changes_with_parameters():
@@ -131,3 +135,27 @@ def test_event_rules_fire_without_lookahead_and_oppose_each_other(eurusd):
         s for s in prefix if s.available_at > cut - 86_400 * 2
     ]
     assert {s.available_at for s in prefix} <= {s.available_at for s in cont}
+
+
+def test_r03_candidates_signal_on_synthetic_data_and_freeze_helpers(eurusd):
+    counts = {c.id: len(c.signals(eurusd)) for c in cand.BATCH_R03}
+    assert counts["C11"] and counts["C12"] and counts["C14"], counts
+    for c in cand.BATCH_R03:
+        assert all(s.trail_points or s.ratchet_points for s in c.signals(eurusd))
+    # C12's EMA helper is part of its frozen hash.
+    original = cand.HELPERS["C12"]
+    try:
+        cand.HELPERS["C12"] = ()
+        changed = cand.BATCH_R03[1].freeze()
+    finally:
+        cand.HELPERS["C12"] = original
+    assert changed != cand.BATCH_R03[1].freeze()
+
+
+def test_r03_preregistration_uses_longer_warmup_and_dated_financing(data_root, tmp_path):
+    _, folder = registry.register(data_root, tmp_path, BOUNDS)
+    reg = registry.Registered(folder, data_root)
+    items, financing = loop.BATCHES["R-03"]
+    body = loop.preregistration(reg, "R-03", items, financing)
+    assert body["warmup_days"] == 150 and "financing" in body
+    assert loop.preregistration(reg, "R-01", cand.BATCH_R01)["warmup_days"] == 60
