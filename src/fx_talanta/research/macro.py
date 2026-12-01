@@ -82,13 +82,14 @@ FINANCING = {
 
 
 def _us_dst(year, month, day):
-    """US daylight time (second Sunday of March to first Sunday of November)."""
+    """US daylight time: from 2007 the second Sunday of March to the first Sunday of
+    November; before 2007 the first Sunday of April to the last Sunday of October."""
     d = date(year, month, day)
-    march = date(year, 3, 8)
-    march = march.replace(day=8 + (6 - march.weekday()) % 7)
-    november = date(year, 11, 1)
-    november = november.replace(day=1 + (6 - november.weekday()) % 7)
-    return march <= d < november
+    start = date(year, 3, 8) if year >= 2007 else date(year, 4, 1)
+    end = date(year, 11, 1) if year >= 2007 else date(year, 10, 25)
+    start = start.replace(day=start.day + (6 - start.weekday()) % 7)
+    end = end.replace(day=end.day + (6 - end.weekday()) % 7)
+    return start <= d < end
 
 
 def new_york(day, hour, minute):

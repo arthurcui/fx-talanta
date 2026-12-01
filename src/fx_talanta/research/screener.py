@@ -130,12 +130,17 @@ def rollover_epochs(start, end):
 
 
 def _us_dst(moment):
+    """US daylight time; the pre-2007 rule (April to October) for earlier years."""
     year = moment.year
-    march = datetime(year, 3, 8, 7, tzinfo=UTC)
-    march += timedelta((6 - march.weekday()) % 7)
-    november = datetime(year, 11, 1, 6, tzinfo=UTC)
-    november += timedelta((6 - november.weekday()) % 7)
-    return march <= moment < november
+    if year >= 2007:
+        start = datetime(year, 3, 8, 7, tzinfo=UTC)
+        end = datetime(year, 11, 1, 6, tzinfo=UTC)
+    else:
+        start = datetime(year, 4, 1, 7, tzinfo=UTC)
+        end = datetime(year, 10, 25, 6, tzinfo=UTC)
+    start += timedelta((6 - start.weekday()) % 7)
+    end += timedelta((6 - end.weekday()) % 7)
+    return start <= moment < end
 
 
 def simulate(series, signals, costs, *, intrabar="high_low", trade_from=None, financing=None):

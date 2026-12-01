@@ -292,13 +292,19 @@ class MetaTrader5Source:
 
 
 def us_dst(moment):
-    """US daylight saving: second Sunday of March 07:00 UTC to first Sunday of November."""
+    """US daylight saving, 02:00 local: from 2007 the second Sunday of March to the
+    first Sunday of November; before 2007 the first Sunday of April to the last
+    Sunday of October."""
     year = moment.year
-    march = datetime(year, 3, 8, 7, tzinfo=UTC)
-    march += timedelta((6 - march.weekday()) % 7)
-    november = datetime(year, 11, 1, 6, tzinfo=UTC)
-    november += timedelta((6 - november.weekday()) % 7)
-    return march <= moment < november
+    if year >= 2007:
+        start = datetime(year, 3, 8, 7, tzinfo=UTC)
+        end = datetime(year, 11, 1, 6, tzinfo=UTC)
+    else:
+        start = datetime(year, 4, 1, 7, tzinfo=UTC)
+        end = datetime(year, 10, 25, 6, tzinfo=UTC)
+    start += timedelta((6 - start.weekday()) % 7)
+    end += timedelta((6 - end.weekday()) % 7)
+    return start <= moment < end
 
 
 def configure_network(ipv4, proxy):

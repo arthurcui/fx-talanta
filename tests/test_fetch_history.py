@@ -130,6 +130,12 @@ def test_us_dst_boundaries():
     assert fh.us_dst(datetime(2024, 3, 10, 7, 0, tzinfo=UTC))
     assert fh.us_dst(datetime(2024, 11, 3, 5, 59, tzinfo=UTC))
     assert not fh.us_dst(datetime(2024, 11, 3, 6, 0, tzinfo=UTC))
+    # Before 2007: first Sunday of April to last Sunday of October.
+    assert not fh.us_dst(datetime(2006, 3, 20, 12, tzinfo=UTC))
+    assert not fh.us_dst(datetime(2006, 4, 2, 6, 59, tzinfo=UTC))
+    assert fh.us_dst(datetime(2006, 4, 2, 7, 0, tzinfo=UTC))
+    assert fh.us_dst(datetime(2006, 10, 29, 5, 59, tzinfo=UTC))
+    assert not fh.us_dst(datetime(2006, 10, 29, 6, 0, tzinfo=UTC))
 
 
 class FlakyDukascopy(FakeDukascopy):

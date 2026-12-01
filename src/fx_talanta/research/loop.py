@@ -40,9 +40,19 @@ BATCHES = {
     "R-01": (cand.BATCH_R01, None),
     "R-02": (cand.BATCH_R02, macro.FINANCING),
     "R-03": (cand.BATCH_R03, macro.FINANCING),
+    # The same frozen candidates re-tested on the 2006-2017 registration (run these
+    # batch names only against that registration).
+    "R-01E": (cand.BATCH_R01, None),
+    "R-03E": (cand.BATCH_R03, macro.FINANCING),
 }
 # Longer warm-up where indicators need it (R-03: 60-day lookbacks on D1 bars).
-WARMUP_BY_BATCH = {"R-03": 150}
+WARMUP_BY_BATCH = {"R-03": 150, "R-03E": 150}
+NOTES = {
+    "R-01E": "R-01 candidates unchanged (same hashes), re-tested on 2006-2017 history that "
+    "none of them has seen; broker M1 with spreads modeled from the 2022-10 to 2025-07 profile",
+    "R-03E": "R-03 candidates unchanged (same hashes), re-tested on 2006-2017 history that "
+    "none of them has seen; broker M1 with spreads modeled from the 2022-10 to 2025-07 profile",
+}
 
 
 def engine_sha256():
@@ -75,6 +85,8 @@ def preregistration(reg, batch, items, financing=None):
         "warmup_days": WARMUP_BY_BATCH.get(batch, WARMUP_DAYS),
         "holdout": "sealed; not part of this batch run",
     }
+    if batch in NOTES:
+        body["note"] = NOTES[batch]
     if financing is not None:
         body["financing"] = {name: asdict(model) for name, model in sorted(financing.items())}
         body["financing_note"] = "dated financing replaces the fixed swap in costs"

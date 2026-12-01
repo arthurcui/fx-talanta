@@ -57,3 +57,20 @@ def test_refuses_profile_without_spreads_and_non_empty_output(zeroed, tmp_path):
     (tmp_path / "b" / "x").write_text("x")
     with pytest.raises(SystemExit, match="not empty"):
         ms.derive(src, tmp_path / "b", "synthetic", "2024-02-01", "2024-02-01", "2024-03-01")
+
+
+def test_profile_can_come_from_another_folder(zeroed, tmp_path):
+    """History with no usable spreads borrows the profile of a later folder."""
+    src, _ = zeroed
+    later = tmp_path / "later"
+    synthetic_history.write(later, date(2024, 3, 1), date(2024, 3, 31))
+    window = ("2024-02-01", "2024-03-01", "2024-04-01")
+    with pytest.raises(ValueError, match="no positive spreads"):
+        ms.derive(src, tmp_path / "a", "synthetic", *window)
+    derived = ms.derive(src, tmp_path / "b", "synthetic", *window, later)
+    assert (
+        derived["derived_from"]["profile_manifest_sha256"]
+        == hashlib.sha256((later / "manifest.json").read_bytes()).hexdigest()
+    )
+    modeled = [e for e in derived["files"].values() if e.get("ask_basis") == ms.MODELED_ASK]
+    assert modeled and all(e["first_day"].startswith("2024-01") for e in modeled)
