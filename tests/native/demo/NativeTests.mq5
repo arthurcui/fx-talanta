@@ -396,6 +396,55 @@ int OnInit()
    Check("activation-wrong-budget",!permit.Load(permit_text,FxHash(permit_text),cap_scope,limited.release,limited.policy,FxHash("other-plan"),budget_start,budget_end,7200000,budget_end+60000) && !permit.Armed());
    Check("activation-wrong-offset",!permit.Load(permit_text,FxHash(permit_text),cap_scope,limited.release,limited.policy,plan_hash,budget_start,budget_end,0,budget_end+60000));
    Check("activation-wrong-hash",!permit.Load(permit_text,FxHash("changed"),cap_scope,limited.release,limited.policy,plan_hash,budget_start,budget_end,7200000,budget_end+60000));
+   // Multi-day hold (activation v2): entry window unchanged, management until the hold ends.
+   string permit_head=cap_scope+"\t"+limited.release+"\t"+limited.policy+"\t"+plan_hash+"\t"+FxHash("broker-declaration")+"\t"+FxHash("operating-inputs")+"\t";
+   string permit_times=IntegerToString(budget_start)+"\t"+IntegerToString(budget_end)+"\t7200000\t"+IntegerToString(budget_end+60000);
+   long hold_until=budget_end+3*86400000;
+   DemoActivationPermit v1_permit,hold_permit,refused_permit;
+   string v1_text="BOUNDED_DEMO_ACTIVATION_1\t"+permit_head+permit_times;
+   Check("activation-v1-no-hold",v1_permit.Load(v1_text,FxHash(v1_text),cap_scope,limited.release,limited.policy,plan_hash,budget_start,budget_end,7200000,budget_end+60000) && v1_permit.ManagementUntil()==0);
+   Check("activation-v1-refuses-hold-input",!refused_permit.Load(v1_text,FxHash(v1_text),cap_scope,limited.release,limited.policy,plan_hash,budget_start,budget_end,7200000,budget_end+60000,hold_until));
+   string hold_text="BOUNDED_DEMO_ACTIVATION_2\t"+permit_head+permit_times+"\t"+IntegerToString(hold_until);
+   Check("activation-v2-hold-window",hold_permit.Load(hold_text,FxHash(hold_text),cap_scope,limited.release,limited.policy,plan_hash,budget_start,budget_end,7200000,budget_end+60000,hold_until) && hold_permit.ManagementUntil()==hold_until);
+   Check("activation-v2-hold-input-must-match",!refused_permit.Load(hold_text,FxHash(hold_text),cap_scope,limited.release,limited.policy,plan_hash,budget_start,budget_end,7200000,budget_end+60000,hold_until+1));
+   long too_long=budget_start+DEMO_MAX_HOLD_MS+1;
+   string long_text="BOUNDED_DEMO_ACTIVATION_2\t"+permit_head+permit_times+"\t"+IntegerToString(too_long);
+   Check("activation-v2-hold-cap",!refused_permit.Load(long_text,FxHash(long_text),cap_scope,limited.release,limited.policy,plan_hash,budget_start,budget_end,7200000,budget_end+60000,too_long) && !refused_permit.Armed());
+   long march=1772712000000,march_end=march+300000,march_hold=march+5*86400000;
+   string dst_text="BOUNDED_DEMO_ACTIVATION_2\t"+permit_head+IntegerToString(march)+"\t"+IntegerToString(march_end)+"\t7200000\t"+IntegerToString(march_end+60000)+"\t"+IntegerToString(march_hold);
+   Check("activation-v2-refuses-dst-change",!refused_permit.Load(dst_text,FxHash(dst_text),cap_scope,limited.release,limited.policy,plan_hash,march,march_end,7200000,march_end+60000,march_hold));
+   Check("us-dst-rule",!DemoUsDst(1772953200000-1) && DemoUsDst(1772953200000) && DemoUsDst(1793512800000-1) && !DemoUsDst(1793512800000));
+   Check("hold-extends-management-only",DemoActionValidUntil("ENTER",budget_end+60000,hold_until)==budget_end+60000 &&
+      DemoActionValidUntil("TIGHTEN_STOP",budget_end+60000,hold_until)==hold_until+DEMO_EXIT_GRACE_MS &&
+      DemoActionValidUntil("CLOSE",budget_end+60000,0)==budget_end+60000);
+   Check("campaign-exit-without-hold",DemoCampaignExitDue(true,0,false,0,0) && !DemoCampaignExitDue(false,0,true,hold_until,0));
+   Check("campaign-exit-waits-for-hold-end",!DemoCampaignExitDue(true,hold_until,true,hold_until-100,10) && DemoCampaignExitDue(true,hold_until,true,hold_until-5,10));
+   Check("campaign-exit-needs-clock-while-holding",!DemoCampaignExitDue(true,hold_until,false,hold_until+1000,0));
+   // Restart while holding: a protected position is re-bound only after a positive scan.
+   string second_boot=FxHash("second-incarnation");
+   for(int i=0;i<2;i++)
+   {
+      string base="hold-restart-"+IntegerToString(i);FixturePort port;runtime.Open(base+".execution",b[0],true,"");runtime.Dispatch(frames[0],risks[0],ledger,port);
+      runtime.State().Reconcile(0,true,9000000,9000000,0,500,700,1.098,true);port.expected_version=runtime.State().At(0).version;
+      DemoProtectionStore ps;ps.Open(base+".protection",b[0],true,"");ps.Begin(first.id,100,boot,100,200);
+      bool settled=DemoProtect(runtime.State(),0,ps,port,150,boot,true,true,attempted)=="PROTECTED_CONFIRMED";
+      ps.Close();ps.Open(base+".protection",b[0],false,DgFileTip(base+".protection"));SProtection after;
+      if(i==0)
+      {
+         Check("hold-restart-awaits-positive-scan",settled && DemoResume(runtime.State(),0,ps,50,second_boot,false,true)=="AWAIT_POSITIVE_RECONCILIATION" && ps.Read(first.id,after) && after.boot==boot);
+         Check("hold-restart-rebinds-protected",DemoResume(runtime.State(),0,ps,50,second_boot,true,true)=="RESUMED" && ps.Read(first.id,after) && after.boot==second_boot && after.last==50 && !ps.HardHalt());
+         Check("hold-resumed-stays-protected",DemoProtect(runtime.State(),0,ps,port,60,second_boot,true,true,attempted)=="PROTECTED_CONFIRMED" && !attempted && port.sends==1 && !ps.HardHalt());
+         ps.Close();
+         Check("hold-resume-survives-restart",ps.Open(base+".protection",b[0],false,DgFileTip(base+".protection")) && ps.Read(first.id,after) && after.boot==second_boot && after.phase=="PROTECTED" && !ps.HardHalt());
+      }
+      else
+      {
+         Check("restart-without-hold-retains-halt",settled && DemoResume(runtime.State(),0,ps,50,second_boot,true,false)=="RESTART_HALT_RETAINED" &&
+            DemoProtect(runtime.State(),0,ps,port,160,second_boot,true,true,attempted)=="RECONCILE_CLOCK_NO_MUTATION" && ps.HardHalt());
+         Check("halted-position-never-resumes",DemoResume(runtime.State(),0,ps,170,second_boot,true,true)=="RESUME_REFUSED" && ps.HardHalt());
+      }
+      ps.Close();runtime.Close();
+   }
    ShHighResolutionClock exchange_clock;long exchange_now=0;int exchange_error=0;
    exchange_clock.SyncUs(1000000,10,1000,2000);exchange_clock.NowUs(10000,exchange_now,exchange_error);
    exchange_clock.NowUs(21000,exchange_now,exchange_error);

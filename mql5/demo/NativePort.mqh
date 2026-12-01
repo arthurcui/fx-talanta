@@ -40,7 +40,10 @@ public:
       int current_error=0;
       if(clock==NULL || !clock.NowUs((long)GetMicrosecondCount(),now_ms,current_error)) return false;
       error_ms=current_error;
-      if(now_ms+error_ms>=valid_until || MathAbs(offset_ms)>50400000 || !mapped || error_ms<0 || error_ms>100 || state==NULL ||
+      // Entries keep the short operating-evidence window; stop moves and closes
+      // of a held position stay valid until the activation's hold ends.
+      long action_until=DemoActionValidUntil(w.action,valid_until,activation==NULL ? 0 : activation.ManagementUntil());
+      if(now_ms+error_ms>=action_until || MathAbs(offset_ms)>50400000 || !mapped || error_ms<0 || error_ms>100 || state==NULL ||
          AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO ||
          IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))!=login || AccountInfoString(ACCOUNT_SERVER)!=server ||
          PositionsTotal()>1024 || OrdersTotal()>1024) return false;

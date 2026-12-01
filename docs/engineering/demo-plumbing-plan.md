@@ -25,8 +25,8 @@ a demo run says nothing about profitability.
 | --- | --- | --- |
 | 1 | Live stop/target manager with the screener's rules; simulator moves the take-profit | Done |
 | 2 | Native: `TIGHTEN_STOP` may carry a take-profit, further in favour only; reconciliation checks both levels | Done |
-| 3 | Multi-day campaign mode: separate entry and management windows; positions survive EA restarts and weekends through reconciliation | Next |
-| 4 | Backend driver: on each completed M1 bar, reconcile, decide, and send a signed move or close | Planned |
+| 3 | Multi-day campaign mode: separate entry and management windows; positions survive EA restarts and weekends through reconciliation | Done |
+| 4 | Backend driver: on each completed M1 bar, reconcile, decide, and send a signed move or close | Next |
 | 5 | Demo run under a new owner authorization, then an evidence report comparing broker fills and moves with a replay of the same minutes | Needs owner approval |
 
 ### Phase 1 (done)
@@ -70,19 +70,39 @@ trading off and a synthetic login, passed all 149 checks: the 143 earlier ones
 and 6 new ratchet checks (`tests/fixtures/demo-ratchet`). No broker connection
 or order was involved.
 
-### Phase 3: multi-day campaign mode
+### Phase 3 (done): multi-day campaign mode
 
-- Today's `DurationSeconds` limit (300) and the campaign-end close are right for
-  acceptance runs but not for held positions. A new mode would keep separate
-  windows: entries stop when the entry window ends; management, reconciliation
-  and reports continue until the position closes or the maximum holding time
-  passes.
-- After a restart, the EA must positively reconcile an owned position before it
-  manages it again. The sticky restart halt stays; resuming management needs a
-  defined, journaled path, not a silent rearm.
-- Weekends: no moves while the market is closed; the server-side SL/TP protect
-  the position. On reopen, gaps fill at the broker's price, as the screener
-  models.
+- **Hold window.** Activation manifest `BOUNDED_DEMO_ACTIVATION_2` adds a
+  hold-until time (`DemoActivation.management_until_ms`, EA input
+  `ManagementUntilMs`, which must match). It must be at least one minute after
+  the entry window, at most 14 days after the start, and inside one US
+  daylight-saving state, because the pinned quote-clock offset changes at the
+  switch. Version 1 manifests behave exactly as before, and an activation
+  without a hold keeps its original hash.
+- **Entries unchanged.** Entries still need the short entry window and the
+  operating evidence (at most 15 minutes). Stop moves and closes stay valid
+  until 10 minutes after the hold ends (`DemoActionValidUntil`).
+- **Exit.** The campaign-end close waits for the hold to end
+  (`DemoCampaignExitDue`). Without a verified clock a holding campaign defers
+  it, since the broker SL/TP still protect the position. If the market is
+  closed, the close is refused before any send and retried.
+- **Restarts.** Protection state is tied to the EA incarnation, and a restart
+  used to halt it permanently. With a hold window, a position that was
+  PROTECTED, never halted and never repaired is re-bound by a journaled
+  `RESUME` row, only after a positive broker scan (`DemoResume`). Until then the
+  EA takes no protection step. The resume sets the deadlines to fixed past
+  values, so any later unprotected moment halts at once. Without a hold window,
+  the restart halt is unchanged.
+- **Weekends.** No moves happen while the market is closed; the server-side
+  SL/TP protect the position, and gaps fill at the broker's price.
+
+Evidence (`docs/evidence/m2-native-hold-20261201.json`): all eight programs
+compile with no errors or warnings, and 166 of 166 native checks pass (149
+earlier, 17 new). The first attempt failed one check
+(`hold-resume-survives-restart`): replaying a `RESUME` row checked the halt flag
+before the store had finished loading. It also showed that shifting deadlines
+could go negative after a reboot. Both are fixed, and that attempt's results are
+kept with the evidence.
 
 ### Phase 4: backend driver
 

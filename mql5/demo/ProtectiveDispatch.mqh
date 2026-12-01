@@ -9,6 +9,19 @@ bool DemoDefiniteReject(uint code)
       code==TRADE_RETCODE_INVALID_PRICE || code==TRADE_RETCODE_INVALID_STOPS || code==TRADE_RETCODE_TRADE_DISABLED ||
       code==TRADE_RETCODE_MARKET_CLOSED || code==TRADE_RETCODE_NO_MONEY || code==TRADE_RETCODE_INVALID_FILL;
 }
+// Restart while holding: re-bind a positively reconciled, protected position to
+// this incarnation before any protection step, which would otherwise halt it.
+// Without a hold window the original sticky restart halt is unchanged.
+string DemoResume(FxGateway &gateway,int index,DemoProtectionStore &store,long mono,string boot,bool confirmed,bool holding)
+{
+   if(index<0 || index>=gateway.Count()) return "INVALID_PARENT";
+   FxEntry entry=gateway.At(index);SProtection saved;
+   if(entry.work.action!="ENTER" || !store.Read(entry.work.id,saved)) return "NO_PROTECTION_STATE";
+   if(saved.boot==boot) return "CURRENT";
+   if(!holding) return "RESTART_HALT_RETAINED";
+   if(!confirmed || entry.state!="PROTECTED" || entry.open_volume<=0 || saved.phase!="PROTECTED") return "AWAIT_POSITIVE_RECONCILIATION";
+   return store.Resume(entry.work.id,mono,boot) ? "RESUMED" : "RESUME_REFUSED";
+}
 string DemoProtect(FxGateway &gateway,int index,DemoProtectionStore &store,DemoPort &port,
                    long mono,string boot,bool broker,bool confirmed,bool &attempted,bool campaign_close=false)
 {

@@ -275,3 +275,32 @@ def native_ready(active, now):
     assert call(active, payload=payload, nonce="d" * 64, now=now).operation == "WORK"
     assert active.native_ready(now)
     assert not active.native_ready(now + 2001)
+
+
+def test_hold_window_extends_management_not_entries(tmp_path):
+    c = bounded(tmp_path)
+    base = activation(c)
+    plain = base.validate(c.acceptance_budget, RELEASE, POLICY)
+    hold = base.expires_ms + 3 * 86_400_000
+    held = replace(base, management_until_ms=hold)
+    assert held.validate(c.acceptance_budget, RELEASE, POLICY) != plain
+    manifest = held.native_manifest().split("\t")
+    assert manifest[0] == "BOUNDED_DEMO_ACTIVATION_2" and manifest[-1] == str(hold)
+    assert len(manifest) == 12 and len(base.native_manifest().split("\t")) == 11
+    assert not held.entry_open(base.expires_ms - 10, 10)  # entry window unchanged
+    for bad in (
+        base.expires_ms + 59_999,  # inside the entry evidence window
+        base.starts_ms + 14 * 86_400_000 + 1,  # longer than 14 days
+        -1,
+    ):
+        with pytest.raises(ValueError, match="HOLD_INVALID"):
+            replace(base, management_until_ms=bad).validate(c.acceptance_budget, RELEASE, POLICY)
+
+
+def test_us_dst_rule_used_by_hold_windows():
+    from fx_talanta.demo.activation import us_dst
+
+    start = 1_772_953_200_000  # 2026-03-08 07:00 UTC, US daylight time begins
+    assert not us_dst(start - 1) and us_dst(start)
+    end = 1_793_512_800_000  # 2026-11-01 06:00 UTC, daylight time ends
+    assert us_dst(end - 1) and not us_dst(end)
