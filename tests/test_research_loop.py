@@ -220,3 +220,13 @@ def test_r04_hash_covers_its_helpers():
         cand.HELPERS["C18"] = original
     assert changed != cand.BATCH_R04[3].freeze()
     assert len({c.freeze() for c in cand.BATCH_R04}) == 4
+
+
+def test_mid_drift_diagnostic_measures_spread_cost(eurusd):
+    from tools.research import mid_drift_r04
+
+    signals = cand.BATCH_R04[2].signals(eurusd)
+    result = screener.simulate(eurusd, signals, screener.BASE["EURUSD"])
+    d = mid_drift_r04.mid_drift(eurusd, result.trades)
+    assert d["trades"] == len(result.trades) > 10
+    assert d["cost_r"] > 0  # half spreads plus slippage are always paid

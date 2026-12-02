@@ -210,3 +210,48 @@ which miss any spread widening at the fix minutes. The windows end before
 `batches/R-04/preregistration.json` SHA-256 `81947842b530…408d`, engine
 `a8706b057f29…6e27e`, warm-up 60 days, 8 tests. Candidate hashes: C15
 `4e6815369bd2…`, C16 `f2ad27e1133b…`, C17 `e4b00b1afd38…`, C18 `f7284a4e7999…`.
+
+**Results (2026-12-02).** No development pass, so validation had nothing to check
+(`validation.json` is empty). The holdout was not opened. Base net R with the
+bootstrap 95% interval (stress mean in brackets):
+
+| Test | n | Base mean net R [95% CI] | Stress mean | Verdict |
+| --- | ---: | --- | ---: | --- |
+| C15 EURUSD | 422 | −0.048 [−0.068, −0.026] | −0.070 | fail |
+| C15 USDJPY | 422 | +0.010 [−0.024, +0.045] | −0.011 | fail |
+| C16 EURUSD | 423 | +0.001 [−0.025, +0.029] | −0.020 | fail |
+| C16 USDJPY | 423 | +0.003 [−0.041, +0.047] | −0.019 | fail |
+| C17 EURUSD | 1536 | −0.010 [−0.036, +0.017] | −0.032 | fail |
+| C17 USDJPY | 1536 | −0.037 [−0.062, −0.013] | −0.059 | fail |
+| C18 EURUSD | 1536 | −0.017 [−0.031, −0.002] | −0.028 | fail |
+| C18 USDJPY | 1536 | −0.046 [−0.059, −0.033] | −0.057 | fail |
+
+A post-hoc diagnostic (`tools/research/mid_drift_r04.py`, development only; not a
+candidate, nothing to promote)
+replays the same trades at mid prices, to separate the effect from the spread:
+
+| Test | Mid drift R (t) | Spread + slippage R |
+| --- | --- | ---: |
+| C15 USDJPY | +0.053 (t 3.2) | 0.043 |
+| C16 USDJPY | +0.052 (t 2.4) | 0.050 |
+| C17 EURUSD | +0.031 (t 2.3) | 0.041 |
+| C16 EURUSD | +0.030 (t 2.3) | 0.029 |
+| C15 EURUSD | −0.018 (t −1.6) | 0.030 |
+| C17 USDJPY | +0.010 (t 0.8) | 0.047 |
+| C18 EURUSD | −0.000 (t 0.0) | 0.016 |
+| C18 USDJPY | −0.024 (t −3.6) | 0.022 |
+
+The fixing flows the literature describes show up at mid where the mechanism
+is strongest: dollar buying into the Tokyo gotobi fix on USDJPY, and its unwind
+afterwards. Each is about 2–3 pips per window, roughly the round-trip cost of
+about 1 pip spread plus slippage, so neither survives costs. The London-fix
+run-up is weaker than the cost. The post-fix "dollar weakens" leg (C18) goes
+the wrong way on USDJPY. Even with its sign reversed (not allowed: no retuning),
+it would clear base costs by about 0.002R, inside the noise. Eight tests ran, so
+the larger mid t-statistics are also what multiple testing alone would produce
+now and then.
+
+Conclusion: the four batches and the re-test, R-01 to R-04, now cover price
+patterns, carry, macro releases, multi-day trends and scheduled flows. On EURUSD
+and USDJPY at FOREX.com Standard costs, none of them beats costs. Where a real
+effect appears (R-04 gotobi), it is about the size of the spread.
