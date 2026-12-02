@@ -255,3 +255,39 @@ Conclusion: the four batches and the re-test, R-01 to R-04, now cover price
 patterns, carry, macro releases, multi-day trends and scheduled flows. On EURUSD
 and USDJPY at FOREX.com Standard costs, none of them beats costs. Where a real
 effect appears (R-04 gotobi), it is about the size of the spread.
+
+## Recommendation: stop rule research on EURUSD and USDJPY (2026-12-02)
+
+Stop strategy research with rule-based entries on EURUSD and USDJPY at
+FOREX.com Standard account costs. Across R-01 to R-04 and the 2006–2017
+re-test, 18 candidates gave 54 development tests. Of the 41 with at least 100
+trades, one interval cleared zero, by 0.001R: C09 EURUSD, which was later closed
+on its robustness checks. Eight lay wholly below zero. Of the 13 smaller tests,
+the only interval above zero rests on 5 trades (C13 EURUSD, 2006–2015).
+
+- **No gross edge.** At weekly holds, spread and slippage cost under 0.01R per
+  trade, yet carry, momentum and trend rules still came out near zero. Lower
+  costs would not rescue them.
+- **The one real effect is spread-sized.** At mid, Tokyo gotobi dollar buying on
+  USDJPY is worth +0.053R per window (t 3.2), against 0.043R of spread and
+  slippage. Its net is +0.010R [−0.024, +0.045], n=422.
+- **More batches buy little.** After 54 tests, a new 95% pass on the same data
+  is increasingly likely to be luck.
+
+What would justify a restart, each with a fresh preregistration and data its
+candidates have not seen:
+
+- **Lower costs:** a raw-spread account at roughly half today's round-trip cost
+  (about 0.5–0.6 pip all-in, an estimate). That is the only change that could
+  make the gotobi effect tradeable.
+- **More currencies:** history for several more pairs (GBP, AUD, CHF, CAD, NZD,
+  for example). That would allow cross-sectional strategies, which two pairs
+  cannot support. It means a new data project, not another batch.
+
+What would not justify a restart: new variants of rules already tested, other
+lookbacks or exits for failed candidates, or a reversed C18.
+
+Unchanged: the pipeline, the registrations and the batch records stay, and each
+batch reproduces from its commit. Both holdouts are still sealed and usable for
+any future candidate. The owner write-up is a Claude Doc:
+https://claude.ai/artifact/1zyhwbfZ1tMkW1kxNQx6xA
