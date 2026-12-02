@@ -27,7 +27,7 @@ a demo run says nothing about profitability.
 | 2 | Native: `TIGHTEN_STOP` may carry a take-profit, further in favour only; reconciliation checks both levels | Done |
 | 3 | Multi-day campaign mode: separate entry and management windows; positions survive EA restarts and weekends through reconciliation | Done |
 | 4 | Backend driver: on each completed M1 bar, reconcile, decide, and send a signed move or close | Done |
-| 5 | Demo run under a new owner authorization, then an evidence report comparing broker fills and moves with a replay of the same minutes | Needs owner approval |
+| 5 | Demo run under a new owner authorization, then an evidence report comparing broker fills and moves with a replay of the same minutes | Setup prepared; needs owner approval |
 
 ### Phase 1 (done)
 
@@ -146,6 +146,89 @@ The driver strategy is B01's entries with a ratchet exit (first target 1R, step
 authorization stating the entry count, lot size, risk budget and duration. The
 evidence report compares each broker fill and move with `replay` over the same
 minutes.
+
+#### Run setup (prepared, no order placed)
+
+`fx_talanta.demo.campaign` holds the run wiring. All of it is tested offline
+(`tests/test_demo_campaign.py`).
+
+- **Authorization.** `Authorization` records one owner statement: the hash of
+  the owner's words, the symbol, the entry mode, the number of entries, the lot
+  size, the risk in basis points, the entry window and the hold end. It refuses:
+  - more than one entry, more than 0.02 lot or off the 0.01 step, more than 25
+    bps, or an entry window outside 30 to 300 seconds;
+  - a window starting more than a day after the statement;
+  - a hold under an hour or over 5 days;
+  - a hold end outside Monday 01:00 to Friday 19:00 UTC, or inside the daily
+    20:00 to 01:00 UTC rollover;
+  - a hold that crosses a US daylight-saving change.
+
+  From it come the budget terms, and the EA's `ManagementUntilMs`: the hold end
+  plus 30 minutes.
+- **Bars.** `minute_bars` builds completed UTC minutes (BID and ASK high and low)
+  from broker ticks, with the pinned server-time offset removed.
+  `series_from_rates` builds the M1 history that B01 reads from broker rates.
+- **Entry.** `b01_screen.closes` now carries B01's trend, breakout and stop at
+  every M15 close; `signals` is built from it, and real-history signal counts
+  are unchanged (8,240 EURUSD and 8,012 USDJPY). `entry_signal` returns B01's
+  decision at the latest close, inside the authorized window and within B01's
+  60-second expiry. `entry_plan` and `entry_prices` give the ratchet plan and the
+  ENTER stop and backstop take-profit the driver checks.
+- **Midnight.** `DayRoll` rolls the daily loss state at UTC midnight through the
+  coordinator's `reconcile`. It needs broker equity observed within five minutes
+  either side of midnight, and uses the larger value as the boundary, so the new
+  day's loss is overstated rather than hidden. Without both observations the day
+  is not rolled: management waits and the broker SL/TP keep protecting the
+  position. The next midnight can roll again.
+- **Management.** `management_snapshot` binds each move or close to the current
+  quote, the day's loss state and every veto flag. It needs no quote-time
+  evidence, which expires 15 minutes after the entry window opens, because the
+  EA's native checks authorize management. `Manager.tick` rolls the day if due,
+  then steps the driver.
+
+The operator process follows the November 5 one-entry gate. Steps:
+
+1. Read-only broker audit: account flat, Algo Trading off.
+2. Clock probe, then quote-time policy.
+3. New budget journal and activation v2 carrying `management_until_ms`.
+4. Install the EA files and the `.set` file.
+5. Start the TLS listener.
+6. Publish the entry inside the window.
+7. Run `Manager.tick` on each completed minute until the position is closed and
+   reported CLOSED.
+
+Its script holds account details, so it stays under `.local` and is written for
+the authorized run.
+
+#### Entry window and B01's signal rate
+
+B01 signals about 5.3 times per weekday on EURUSD and 5.2 on USDJPY, over the
+registered development history. That is about 6% of M15 closes. An entry window
+is at most five minutes, so it covers one M15 close, and B01's signal expires
+60 seconds after the close. A single window therefore enters only about one time
+in seventeen. Options:
+
+- `B01_SIGNAL`: run windows until one catches a signal. Each window needs its
+  own activation and EA launch.
+- `B01_TREND`: enter at the window's close on B01's trend side, with B01's stop.
+  This exercises the same execution path but is not a B01 signal, and the report
+  must say so.
+- Lengthen the entry window. This would change the native budget's 300-second
+  limit and the 15-minute quote-time evidence limit, which are safety rules from
+  M2. It needs its own decision and native evidence.
+
+#### Owner authorization needed
+
+A new statement in chat, for this run only:
+
+- symbol: EURUSD or USDJPY;
+- entry mode: `B01_SIGNAL` or `B01_TREND`;
+- one entry;
+- lot size: 0.01 or 0.02;
+- risk per entry: up to 25 bps of eligible equity (earlier runs used 10);
+- entry window: start time (UTC) and length (30 to 300 seconds);
+- hold end: at most 5 days after the window, on a weekday between 01:00 and
+  19:00 UTC.
 
 ## Risks
 

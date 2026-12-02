@@ -8,6 +8,7 @@ this port exists to calibrate the screener against the reference replay.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import ROUND_CEILING, Decimal, localcontext
 
@@ -51,11 +52,22 @@ class _Atr:
             self.value = (self.value * Decimal(13) + true_range) / Decimal(14)
 
 
-def signals(series):
-    """All B01 candidates; the simulator applies one-position and entry rules."""
+@dataclass(frozen=True)
+class Close:
+    """One M15 close inside B01's session, after indicator warm-up."""
+
+    at: int  # close time, epoch seconds
+    trend: int  # +1 when EMA50 > EMA200 on H1, -1 when below, 0 when equal
+    breakout: int  # B01 signal side, or 0 when the close breaks no channel
+    stop_points: int  # 1.5 x ATR(14) on M15, rounded up; 0 when not positive
+    reference_bid: int
+    day_end: int
+
+
+def closes(series):
+    """Each eligible M15 close with B01's trend, breakout and stop distance."""
     scale = Decimal(series.scale)
     m15, h1 = resample(series, 15), resample(series, 60)
-    out = []
     with localcontext() as context:
         context.prec = 34
         price = [Decimal(v) / scale for v in m15.close]
@@ -87,32 +99,36 @@ def signals(series):
                 continue
             if at - h1_last_close >= 3600:
                 continue
+            trend = 1 if fast.value > slow.value else -1 if fast.value < slow.value else 0
             preceding = range(i - 20, i)
-            if fast.value > slow.value and price[i] > max(highs[k] for k in preceding):
-                side = 1
-            elif fast.value < slow.value and price[i] < min(lows[k] for k in preceding):
-                side = -1
+            if trend > 0 and price[i] > max(highs[k] for k in preceding):
+                breakout = 1
+            elif trend < 0 and price[i] < min(lows[k] for k in preceding):
+                breakout = -1
             else:
-                continue
+                breakout = 0
             distance = (atr.value * Decimal("1.5") * scale).to_integral_value(
                 rounding=ROUND_CEILING
             )
-            if distance <= 0:
-                continue
-            stop_points = int(distance)
-            out.append(
-                Signal(
-                    available_at=at,
-                    side=side,
-                    stop_points=stop_points,
-                    target_points=2 * stop_points,
-                    exit_at=min(at + 16 * 900, day_end),
-                    expires_at=at + 60,
-                    reference_bid=m15.close[i],
-                    tag=VERSION,
-                )
-            )
-    return out
+            yield Close(at, trend, breakout, max(int(distance), 0), m15.close[i], day_end)
+
+
+def signals(series):
+    """All B01 candidates; the simulator applies one-position and entry rules."""
+    return [
+        Signal(
+            available_at=c.at,
+            side=c.breakout,
+            stop_points=c.stop_points,
+            target_points=2 * c.stop_points,
+            exit_at=min(c.at + 16 * 900, c.day_end),
+            expires_at=c.at + 60,
+            reference_bid=c.reference_bid,
+            tag=VERSION,
+        )
+        for c in closes(series)
+        if c.breakout and c.stop_points > 0
+    ]
 
 
 def engine_sha256():
