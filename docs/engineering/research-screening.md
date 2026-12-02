@@ -258,6 +258,10 @@ effect appears (R-04 gotobi), it is about the size of the spread.
 
 ## Recommendation: stop rule research on EURUSD and USDJPY (2026-12-02)
 
+**Decision: approved by the owner (arthurcui) on 2026-12-02.** Rule research on
+these two pairs at these costs is stopped until one of the restart conditions
+below is met.
+
 Stop strategy research with rule-based entries on EURUSD and USDJPY at
 FOREX.com Standard account costs. Across R-01 to R-04 and the 2006–2017
 re-test, 18 candidates gave 54 development tests. Of the 41 with at least 100
