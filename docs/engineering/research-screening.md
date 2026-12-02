@@ -322,3 +322,36 @@ C16 USDJPY (+0.07R, the gotobi unwind already seen at mid) and C17 USDJPY
 After a signal, price ran in the chosen direction as often, and as far, as
 against it. No target, trailing stop or ratchet can turn such entries into
 profit. The entries failed, not the exits.
+
+### Desk check: net carry across eight majors (2026-12-02)
+
+Before fetching any more price history, this check asks whether a
+cross-sectional carry strategy could plausibly beat broker financing. It uses
+policy rates only, with no price data and no backtest. Rates are month-end
+values for 2006-01 to 2025-06. USD, EUR (ECB deposit rate) and JPY come from
+`macro_calendar.py`. GBP, AUD, NZD, CAD and CHF come from the BIS policy-rate
+series (`stats.bis.org/api/v1/data/WS_CBPOL/M.GB+AU+NZ+CA+CH/all`, read
+2026-12-02). Where BIS overlaps `macro_calendar.py`, USD agrees except in 4
+months with a meeting at month end. BIS reports the ECB main refinancing rate,
+so it is shown as a sensitivity: it changes the results by under 0.1 point. Net
+carry is the rate differential minus the modeled broker markup: 1.4% a year
+base, 2.1% stress, assumed equal on crosses, which is not verified.
+
+| Strategy, each month | Gross %/yr | Net base | Net stress | Months with net > 1% (base) |
+| --- | ---: | ---: | ---: | ---: |
+| Best single cross (highest-rate vs lowest-rate currency) | 3.91 | +2.51 | +1.81 | 89% |
+| Basket: top 3 vs bottom 3 currencies, 2006–2025 | 2.59 | +1.19 | +0.49 | 43% |
+| Basket: top 3 vs bottom 3, 2009–2025 only | 2.20 | +0.80 | +0.10 | — |
+
+Income can pay for a concentrated carry trade, mostly NZD/JPY, AUD/JPY, NZD/CHF,
+CAD/CHF and GBP/JPY, at about 2.5% a year net. A diversified basket earned under
+1% a year net after 2008 (0.1% at stress), and it was negative in 2020–2021.
+Income is only half of a carry trade. Exchange-rate moves on these crosses run
+about 10–15% a year, and carry trades crash (AUD/JPY lost about 40% in 2008),
+so 2.5% of income is a thin cushion. It is not evidence of a profitable strategy.
+
+Reading: the "more pairs" restart condition survives only for a concentrated
+version, a few high-yield crosses. That makes it a bet on carry-crash timing,
+not a diversified factor. The first fact to establish is FOREX.com's actual
+rollover markup on crosses. A markup much above 1.4% closes this direction
+without any data fetch.
