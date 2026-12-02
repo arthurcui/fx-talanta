@@ -481,3 +481,42 @@ some months, so they may fall short of 60.
 3. BIS daily rates added to the macro calendar, with tests.
 4. `rotation.py`, C19–C21, loop support and tests. Preregister, then commit.
 5. Run development; run validation only on passes. Record and commit.
+
+### R-05 build status (2026-12-02): code ready, not preregistered
+
+Steps 3 and 4 of the order of work are built. Preregistration still needs the
+data registration, which needs the Friday fetch.
+
+- `policy_rates_bis.py`: change dates for GBP, AUD, NZD, CAD and CHF from the
+  BIS daily series (read 2026-12-02), from the last change before 2004 onward.
+  The BIS Australian series carries measured overnight-rate noise before 2011
+  (7.2498 for a 7.25 target, for example), so AUD values are rounded to the
+  nearest 0.05, the RBA's smallest step. A lookup past the BIS retrieval date
+  raises.
+- `carry.py`: rates for all eight currencies, synthetic two-leg crosses, the
+  monthly simulator, metrics, verdicts and C19–C21. Two details beyond the plan:
+  - A fill that falls on a market holiday moves to the next open minute, up to
+    3 days later. The entry keeps a 5-pip spread guard per leg.
+  - A hold counts only if both its entry and its exit fall inside the period, so
+    the period's last month is never held into the next period.
+- `loop.py`: `--batch R-05` runs the carry simulator with a 400-day warm-up and
+  writes a preregistration with candidate hashes, costs, criteria and the rate
+  sources. It refuses a registration that lacks any of the seven pairs. The
+  engine hash now also covers `carry` and `policy_rates_bis`. As planned, this
+  retires the R-01 to R-04 batch records; their commits reproduce them.
+- `fetch_history.py` accepts GBPUSD, AUDUSD, NZDUSD, USDCAD and USDCHF via
+  `--symbols`, while the default stays EURUSD and USDJPY. `m1.SCALES` is
+  deliberately unchanged: the demo trading code uses it to decide which
+  symbols it accepts.
+
+Fetch command for after the demo trade ends (owner approval needed):
+
+    python tools/research/fetch_history.py --source mt5 --server-tz nyclose \
+        --symbols EURUSD USDJPY GBPUSD AUDUSD NZDUSD USDCAD USDCHF \
+        --start 2005-01-01 --end 2025-06-30 --out ../fx-history-carry-mt5
+
+Then: `model_spread.py` for the zero-spread years, then register with
+`--start 2006-01-01 --development-end 2016-01-01 --validation-end 2021-01-01
+--end 2025-07-01`. Then a quality report, then `--batch R-05 --stage
+preregister`. Commit the preregistration, and only then run `--stage
+development`.
