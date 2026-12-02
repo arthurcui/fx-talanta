@@ -26,7 +26,9 @@ def eurusd(data_root):
 
 
 @pytest.mark.parametrize(
-    "candidate", cand.BATCH_R01 + cand.BATCH_R02 + cand.BATCH_R03, ids=lambda c: c.id
+    "candidate",
+    cand.BATCH_R01 + cand.BATCH_R02 + cand.BATCH_R03 + cand.BATCH_R04,
+    ids=lambda c: c.id,
 )
 def test_signals_use_only_closed_bars(candidate, eurusd):
     """Signals known by a cut-off must not change when later data is added."""
@@ -159,3 +161,62 @@ def test_r03_preregistration_uses_longer_warmup_and_dated_financing(data_root, t
     body = loop.preregistration(reg, "R-03", items, financing)
     assert body["warmup_days"] == 150 and "financing" in body
     assert loop.preregistration(reg, "R-01", cand.BATCH_R01)["warmup_days"] == 60
+
+
+def test_gotobi_days_move_back_to_the_previous_weekday():
+    days = cand._gotobi_days(date(2023, 2, 1), date(2023, 4, 30))
+    # 2023-02: 5th Sun -> 3rd; 25th Sat -> 24th; Feb has 28 days -> 28th (Tue).
+    assert days[:6] == [date(2023, 2, d) for d in (3, 10, 15, 20, 24, 28)]
+    # 2023-04: 30th Sun -> 28th; 15th Sat -> 14th.
+    assert date(2023, 4, 28) in days and date(2023, 4, 14) in days
+    assert all(d.weekday() < 5 for d in days)
+
+
+def test_fixing_windows_follow_local_time():
+    # London summer time 2024: 31 March to 27 October.
+    assert cand._london_offset(date(2024, 3, 29)) == 0
+    assert cand._london_offset(date(2024, 4, 1)) == 1
+    assert cand._london_offset(date(2024, 10, 25)) == 1
+    assert cand._london_offset(date(2024, 10, 28)) == 0
+    assert cand._wall(date(2024, 3, 5), 8, 0, 9) == _epoch("2024-03-04T23:00:00")
+    assert cand._wall(date(2024, 4, 2), 16, 5, 1) == _epoch("2024-04-02T15:05:00")
+
+
+def test_r04_windows_sides_and_exits(eurusd):
+    signals = {c.id: c.signals(eurusd) for c in cand.BATCH_R04}
+    assert all(signals.values()), {k: len(v) for k, v in signals.items()}
+    assert {s.side for s in signals["C15"]} == {-1}  # buy USD = short EURUSD
+    assert {s.side for s in signals["C16"] + signals["C18"]} == {1}
+    for s in signals["C15"]:
+        moment = datetime.fromtimestamp(s.available_at, UTC)
+        assert (moment.hour, moment.minute) == (23, 0)
+        assert s.exit_at - s.available_at == 115 * 60
+        jst = datetime.fromtimestamp(s.available_at + 9 * 3600, UTC).date()
+        assert jst in cand._gotobi_days(jst, jst)
+    for s in signals["C17"]:
+        assert s.exit_at - s.available_at == 87 * 60
+        assert datetime.fromtimestamp(s.available_at, UTC).hour in (13, 14)
+    for s in signals["C18"]:
+        start = datetime.fromtimestamp(s.available_at, UTC)
+        end = datetime.fromtimestamp(s.exit_at, UTC)
+        assert (start.hour, start.minute) in ((15, 5), (16, 5))
+        assert (end.hour, end.minute) in ((20, 30), (21, 30))
+    assert len(signals["C17"]) > 3 * len(signals["C15"])
+
+
+def test_r04_signals_are_flipped_for_usdjpy(data_root):
+    manifest = json.loads((data_root / "manifest.json").read_text())
+    usdjpy = m1.load(data_root, "USDJPY", manifest["files"])
+    assert {s.side for s in cand.BATCH_R04[0].signals(usdjpy)} == {1}
+    assert {s.side for s in cand.BATCH_R04[3].signals(usdjpy)} == {-1}
+
+
+def test_r04_hash_covers_its_helpers():
+    original = cand.HELPERS["C18"]
+    try:
+        cand.HELPERS["C18"] = original[:-2]
+        changed = cand.BATCH_R04[3].freeze()
+    finally:
+        cand.HELPERS["C18"] = original
+    assert changed != cand.BATCH_R04[3].freeze()
+    assert len({c.freeze() for c in cand.BATCH_R04}) == 4

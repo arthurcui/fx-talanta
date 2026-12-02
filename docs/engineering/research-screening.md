@@ -112,6 +112,8 @@ development passes. The holdout is never part of a batch run.
   control (`tools/research/controls_r03.py`, development only) differed from the
   ratchet by less than the noise in every pair.
 
+- **R-04** (scheduled fixing flows, C15–C18): see the plan below.
+
 The engine hash covers the screener, candidates and macro modules. Changing any
 of them retires earlier batches; their commit reproduces them.
 
@@ -142,3 +144,69 @@ optimistic.
 
 Conclusion: across 2006–2025, these price-based rules on EURUSD and USDJPY do
 not beat costs.
+
+## R-04 plan: scheduled fixing flows (written before any R-04 code or result)
+
+**Why this direction.** The registrations hold only EURUSD and USDJPY (2005–2026),
+so a cross-sectional ranking has two members and gives nothing to rank. A longer
+horizon would not help either: at the weekly horizon spread and slippage already
+cost under 0.01R (a 3 ATR stop is about 200 pips), yet R-01 to R-03 and the
+2006–2017 re-test found no gross edge. The rules failed on signal, not on costs.
+Every family tried so far reads the pair's own price path or policy rates. One
+untested family has a structural reason that doesn't depend on price patterns:
+**predictable flows at scheduled fixings.**
+
+- Krohn, Mueller and Whelan (Journal of Finance, 2024), "Foreign exchange
+  fixings and returns around the clock": the dollar tends to appreciate into
+  the major fixes (Tokyo 9:55 JST, London WM/Refinitiv 16:00) and to depreciate
+  afterwards. They tie this to dealers who pre-position for fixing orders and
+  unwind afterwards.
+- Tokyo "gotobi" days (the 5th, 10th, ..., 25th and 30th, moved to the
+  previous business day): Japanese importers buy dollars at the 9:55 JST fix,
+  and USD/JPY tends to rise into it and give back the move afterwards (Ito and
+  Yamada, "Puzzles in the Tokyo fixing in the forex market", 2017).
+- Breedon and Ranaldo (2013): currencies tend to weaken during their home
+  trading hours. That fits a dollar that falls through the New York afternoon
+  after the London fix.
+
+These are timing rules with no price-based entry filter. The side is always
+"buy USD" or "sell USD", which means long USDJPY and short EURUSD for a dollar
+buy. Costs matter here: windows last 1–5.5 hours, and the round-trip cost is
+about 1.2 pips at base and 2 pips at stress. That is the point of the test:
+the documented effects are a few pips per window, about the size of the costs.
+The rule is preregistered as written. Neither the windows nor the stops have
+been looked at on this data.
+
+**Candidates.** Every candidate enters on the first minute open at or after
+the window start, within 10 minutes, under the usual spread and adverse-move
+guards. It exits at the first minute open at or after the window end. The stop
+is a protective multiple of the last closed D1 ATR(20), and there is no
+target. No window crosses the 17:00 New York rollover.
+
+| ID | Days | Side | Window | Stop |
+| --- | --- | --- | --- | --- |
+| C15 | Tokyo gotobi weekdays | buy USD | 08:00–09:55 JST (23:00–00:55 UTC) | 0.5 ATR |
+| C16 | Tokyo gotobi weekdays | sell USD | 10:00–13:00 JST (01:00–04:00 UTC) | 0.5 ATR |
+| C17 | every weekday | buy USD | 14:30–15:57 London | 0.5 ATR |
+| C18 | every weekday | sell USD | 16:05 London to 16:30 New York | 1.0 ATR |
+
+Gotobi days are computed from the calendar only: the 5th, 10th, 15th, 20th,
+25th and the 30th (or the last day of a shorter month), each moved back to the
+previous weekday. Japanese public holidays are not modeled, so a few windows
+fall on days without a Tokyo fix; that noise works against the candidate.
+London and New York times follow their own daylight-saving rules.
+
+**Batch.** R-04 runs on registration `43b62f05ee2fdc04` (development 2018–2023,
+validation 2024 to 2025-06, holdout sealed), with dated financing (no window
+holds overnight, so financing is zero) and the standard costs and criteria:
+4 candidates × 2 pairs = 8 tests. Development uses the screener verdict
+(≥100 trades, base 95% interval above 0, stress mean above 0). Validation looks
+once, only at development passes (≥30 trades, base and stress means above 0).
+The holdout is not opened. Spreads before 2022-09 are modeled hourly medians,
+which miss any spread widening at the fix minutes. The windows end before
+16:00 London or start after it, partly for that reason.
+
+**Preregistration** (written 2026-12-02, before any R-04 result):
+`batches/R-04/preregistration.json` SHA-256 `81947842b530…408d`, engine
+`a8706b057f29…6e27e`, warm-up 60 days, 8 tests. Candidate hashes: C15
+`4e6815369bd2…`, C16 `f2ad27e1133b…`, C17 `e4b00b1afd38…`, C18 `f7284a4e7999…`.

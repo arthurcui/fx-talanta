@@ -40,6 +40,7 @@ BATCHES = {
     "R-01": (cand.BATCH_R01, None),
     "R-02": (cand.BATCH_R02, macro.FINANCING),
     "R-03": (cand.BATCH_R03, macro.FINANCING),
+    "R-04": (cand.BATCH_R04, macro.FINANCING),
     # The same frozen candidates re-tested on the 2006-2017 registration (run these
     # batch names only against that registration).
     "R-01E": (cand.BATCH_R01, None),

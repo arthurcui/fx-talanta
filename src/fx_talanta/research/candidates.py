@@ -1,4 +1,4 @@
-"""Research batches R-01 to R-03: candidate strategies for the M1 screener.
+"""Research batches R-01 to R-04: candidate strategies for the M1 screener.
 
 Authored in a Claude Code session (model claude-opus-5-5) as research hypotheses,
 not by the R1 product's authenticated generation flow. Each candidate is frozen by
@@ -14,8 +14,9 @@ from __future__ import annotations
 import hashlib
 import inspect
 import json
+from calendar import monthrange
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from math import ceil, sqrt
 
 from fx_talanta.research import macro, macro_calendar
@@ -567,6 +568,130 @@ def c14_tsmom_trailing(series, lookback_days=60, atr_n=20, stop_atr=3.0, hold_da
     return out
 
 
+# --- R-04: scheduled fixing flows ----------------------------------------------------
+# Calendar-timed windows around the Tokyo 9:55 JST and London 16:00 fixes. The side
+# is "buy USD" (+1) or "sell USD" (-1), mapped per pair: long USDJPY, short EURUSD.
+
+
+def _london_offset(day):
+    """Hours London is ahead of UTC on ``day`` (summer time from the last Sunday of
+    March to the last Sunday of October; the 01:00 UTC switch never touches our windows)."""
+    start = date(day.year, 3, 31)
+    end = date(day.year, 10, 31)
+    start -= timedelta((start.weekday() + 1) % 7)
+    end -= timedelta((end.weekday() + 1) % 7)
+    return 1 if start <= day < end else 0
+
+
+def _wall(day, hour, minute, offset_hours):
+    """Epoch of a local wall-clock time on ``day`` given the local UTC offset."""
+    moment = datetime(day.year, day.month, day.day, hour, minute, tzinfo=UTC)
+    return int(moment.timestamp()) - offset_hours * 3600
+
+
+def _gotobi_days(first, last):
+    """Tokyo gotobi weekdays between two dates: the 5th, 10th, 15th, 20th, 25th and
+    30th (last day of a shorter month), each moved back to the previous weekday."""
+    out, year, month = set(), first.year, first.month
+    while (year, month) <= (last.year, last.month):
+        length = monthrange(year, month)[1]
+        for target in (5, 10, 15, 20, 25, min(30, length)):
+            d = date(year, month, target)
+            while d.weekday() >= 5:
+                d -= timedelta(1)
+            if first <= d <= last:
+                out.add(d)
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+    return sorted(out)
+
+
+def _weekdays(first, last):
+    d = first
+    while d <= last:
+        if d.weekday() < 5:
+            yield d
+        d += timedelta(1)
+
+
+def _window_signals(series, windows, usd, atr_n, stop_atr, tag):
+    """One time-exit signal per (start, end) window, sized by the last closed D1 ATR."""
+    if not len(series):
+        return []
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    side = usd * {"USDJPY": 1, "EURUSD": -1}[series.symbol]  # buying USD
+    first, last = series.minute[0], series.minute[-1]
+    out = []
+    for start, end in windows:
+        if start < first or start > last:
+            continue
+        k = bisect(at, start + 1) - 1  # last D1 bar closed at or before the start
+        if k < 0 or atr[k] is None:
+            continue
+        bid = _bid_at(series, start)
+        if bid is None:
+            continue
+        out.append(
+            Signal(
+                available_at=start,
+                side=side,
+                stop_points=ceil(stop_atr * atr[k]),
+                target_points=None,
+                exit_at=end,
+                expires_at=start + 600,
+                reference_bid=bid,
+                tag=tag,
+            )
+        )
+    return out
+
+
+def _span(series):
+    """UTC dates covered by the series, padded a day each side for windows that
+    start on the previous UTC date."""
+    first = _utc(series.minute[0]).date() - timedelta(1)
+    last = _utc(series.minute[-1]).date() + timedelta(1)
+    return first, last
+
+
+def c15_gotobi_runup(series, atr_n=20, stop_atr=0.5):
+    if not len(series):
+        return []
+    windows = [  # 08:00 to 09:55 JST on the gotobi day
+        (_wall(d, 8, 0, 9), _wall(d, 9, 55, 9)) for d in _gotobi_days(*_span(series))
+    ]
+    return _window_signals(series, windows, 1, atr_n, stop_atr, "C15")
+
+
+def c16_gotobi_after_fix(series, atr_n=20, stop_atr=0.5):
+    if not len(series):
+        return []
+    windows = [  # 10:00 to 13:00 JST on the gotobi day
+        (_wall(d, 10, 0, 9), _wall(d, 13, 0, 9)) for d in _gotobi_days(*_span(series))
+    ]
+    return _window_signals(series, windows, -1, atr_n, stop_atr, "C16")
+
+
+def c17_london_fix_runup(series, atr_n=20, stop_atr=0.5):
+    if not len(series):
+        return []
+    windows = []
+    for d in _weekdays(*_span(series)):
+        offset = _london_offset(d)
+        windows.append((_wall(d, 14, 30, offset), _wall(d, 15, 57, offset)))
+    return _window_signals(series, windows, 1, atr_n, stop_atr, "C17")
+
+
+def c18_after_london_fix(series, atr_n=20, stop_atr=1.0):
+    if not len(series):
+        return []
+    windows = []
+    for d in _weekdays(*_span(series)):
+        start = _wall(d, 16, 5, _london_offset(d))
+        windows.append((start, macro.new_york(d.isoformat(), 16, 30)))
+    return _window_signals(series, windows, -1, atr_n, stop_atr, "C18")
+
+
 RULES = {
     "C01": c01_donchian_d1,
     "C02": c02_london_breakout,
@@ -582,13 +707,24 @@ RULES = {
     "C12": c12_h4_pullback_ratchet,
     "C13": c13_squeeze_breakout,
     "C14": c14_tsmom_trailing,
+    "C15": c15_gotobi_runup,
+    "C16": c16_gotobi_after_fix,
+    "C17": c17_london_fix_runup,
+    "C18": c18_after_london_fix,
 }
 
 # Sources frozen with a candidate beyond the shared helpers (R-01 candidates have none).
 _R02_SOURCES = (macro, macro_calendar)
 DEPENDS = {cid: _R02_SOURCES for cid in ("C06", "C07", "C08", "C09", "C10")}
 # Extra helper functions frozen with a candidate (R-01/R-02 hashes are unchanged).
-HELPERS = {"C12": (_ema,)}
+_R04_HELPERS = (_window_signals, _bid_at, _span, _wall)
+HELPERS = {
+    "C12": (_ema,),
+    "C15": (*_R04_HELPERS, _gotobi_days),
+    "C16": (*_R04_HELPERS, _gotobi_days),
+    "C17": (*_R04_HELPERS, _weekdays, _london_offset),
+    "C18": (*_R04_HELPERS, _weekdays, _london_offset, macro.new_york, macro._us_dst),
+}
 
 BATCH_R01 = (
     Candidate(
@@ -674,5 +810,32 @@ BATCH_R03 = (
         "Time-series momentum at a quarterly horizon: the 60-day return sign, entered at "
         "the Monday bar, with no target and a stop trailing 3 ATR D1 behind the best "
         "price; 8-week maximum hold.",
+    ),
+)
+
+BATCH_R04 = (
+    Candidate(
+        "C15",
+        "Tokyo gotobi fix run-up: on gotobi weekdays (5th, 10th, 15th, 20th, 25th, 30th or "
+        "the month's last day, moved back to the previous weekday) importers buy USD at the "
+        "9:55 JST fix and dealers pre-position, so USD rises from 08:00 to 09:55 JST; buy USD "
+        "(long USDJPY, short EURUSD), time exit, 0.5 D1 ATR protective stop.",
+    ),
+    Candidate(
+        "C16",
+        "Tokyo gotobi fix unwind: on the same days the pre-fix USD buying reverses after the "
+        "fix; sell USD from 10:00 to 13:00 JST, time exit, 0.5 D1 ATR protective stop.",
+    ),
+    Candidate(
+        "C17",
+        "London 16:00 fix run-up (Krohn, Mueller and Whelan 2024): USD appreciates into the "
+        "WM/Refinitiv fix; buy USD every weekday from 14:30 to 15:57 London time, time exit, "
+        "0.5 D1 ATR protective stop.",
+    ),
+    Candidate(
+        "C18",
+        "After the London fix USD depreciates through the New York afternoon (fix unwind, "
+        "home-hours depreciation; Breedon and Ranaldo 2013); sell USD every weekday from "
+        "16:05 London to 16:30 New York, before the rollover, time exit, 1.0 D1 ATR stop.",
     ),
 )
