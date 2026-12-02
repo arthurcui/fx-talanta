@@ -295,3 +295,30 @@ Unchanged: the pipeline, the registrations and the batch records stay, and each
 batch reproduces from its commit. Both holdouts are still sealed and usable for
 any future candidate. The owner write-up is a Claude Doc:
 https://claude.ai/artifact/1zyhwbfZ1tMkW1kxNQx6xA
+
+### Post-hoc check: were profits left on the table by the exits? (2026-12-02)
+
+The owner asked whether the batches failed because the exits took too little
+profit, rather than because of costs. `tools/research/excursion_check.py` follows
+the mid price after every trade that the 18 frozen candidates took on
+development data (2018–2023, 18,012 trades), up to each signal's own time exit.
+It scores the path twice, once for the chosen side and once for the opposite
+side at the same moment. That gives a "random direction" baseline in the same
+volatility and hours. It reads development only, ignores costs, and creates no
+candidate.
+
+Pooled over all trades, the chosen side did no better than the opposite side:
+
+| Measure (chosen side minus same-time baseline) | Mean | 95% interval |
+| --- | ---: | --- |
+| Max favourable minus max adverse move | +0.001R | [−0.024, +0.026] |
+| P(+1R before −1R) | −0.001 | [−0.006, +0.003] |
+| P(+2R before −1R) | +0.000 | [−0.003, +0.004] |
+| P(+3R before −1R) | +0.001 | [−0.002, +0.003] |
+
+Per test, three of 36 excursion intervals exclude zero: C09 EURUSD (+0.10R),
+C16 USDJPY (+0.07R, the gotobi unwind already seen at mid) and C17 USDJPY
+(−0.04R, the wrong way). That is about the number chance alone would produce.
+After a signal, price ran in the chosen direction as often, and as far, as
+against it. No target, trailing stop or ratchet can turn such entries into
+profit. The entries failed, not the exits.

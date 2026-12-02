@@ -230,3 +230,21 @@ def test_mid_drift_diagnostic_measures_spread_cost(eurusd):
     d = mid_drift_r04.mid_drift(eurusd, result.trades)
     assert d["trades"] == len(result.trades) > 10
     assert d["cost_r"] > 0  # half spreads plus slippage are always paid
+
+
+def test_excursion_check_scores_direction_symmetrically():
+    from array import array
+
+    from tools.research import excursion_check
+
+    # Mid rises 10 points a minute for 40 minutes; spread 2 points.
+    bid = array("q", [100_000 + 10 * i for i in range(40)])
+    ask = array("q", [b + 2 for b in bid])
+    series = m1.Series(
+        "EURUSD", array("q", [60 * i for i in range(40)]), bid, bid, bid, bid, ask, ask, ask, ask
+    )
+    edge, own, other = excursion_check.path_scores(series, 0, 40, 1, 100)
+    assert edge == pytest.approx(3.9)  # +390 points favourable, nothing adverse, 100-point stop
+    assert own == {1: True, 2: True, 3: True} and other == {1: False, 2: False, 3: False}
+    short_edge, short_own, _ = excursion_check.path_scores(series, 0, 40, -1, 100)
+    assert short_edge == -edge and short_own == other
