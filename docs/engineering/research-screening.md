@@ -355,3 +355,34 @@ version, a few high-yield crosses. That makes it a bet on carry-crash timing,
 not a diversified factor. The first fact to establish is FOREX.com's actual
 rollover markup on crosses. A markup much above 1.4% closes this direction
 without any data fetch.
+
+**Cross markups, checked 2026-12-02.** Source: the FOREX.com Canada
+rollover-rates page, read 2026-12-02 at 14:18 ET ("indicative", per 10K base
+units). Base-currency prices came from FOREX.com instrument pages the same day.
+That Wednesday's figures are the triple roll, so they are divided by 3, and
+EUR/USD and USD/JPY reproduce the 2026-11-30 values. The markup is half the
+combined long and short charge, as an annual percentage of notional, the same
+method that gave the 1.4% base:
+
+| Pair | Markup %/yr | Pair | Markup %/yr |
+| --- | ---: | --- | ---: |
+| USD/JPY | 1.40 | NZD/CHF | 1.50 |
+| GBP/JPY | 1.46 | NZD/JPY | 1.51 |
+| CAD/CHF | 1.47 | AUD/NZD | 1.51 |
+| AUD/JPY | 1.47 | AUD/CAD | 1.54 |
+| AUD/CHF | 1.46 | GBP/CHF | 1.45 |
+| EUR/USD | 1.48 | NZD/CAD | 1.58 |
+
+The carry crosses cost 1.46–1.51% a year, about 0.1 point above the 1.4% base
+and well inside the 2.1% stress. USD/CAD (0.5% in the raw table) settles T+1,
+so 2026-12-02 was not its triple day; it is excluded. This is one day's
+snapshot, and past markups are unknown. Values are taken as USD, like the
+earlier table; if they are in the account's CAD, every markup, including the
+EUR/USD and USD/JPY baseline, scales down by the same factor (about 0.7).
+
+Result: financing does not close the concentrated-carry direction. On the
+policy-rate history, the best cross still nets about 2.4% a year at the measured
+markup. The diversified basket stays under 1% a year after 2008. The open
+question is now price risk: whether exchange-rate moves on the high-yield
+crosses ate that income. Only a backtest on their price history can answer
+that.
