@@ -386,3 +386,98 @@ markup. The diversified basket stays under 1% a year after 2008. The open
 question is now price risk: whether exchange-rate moves on the high-yield
 crosses ate that income. Only a backtest on their price history can answer
 that.
+
+## R-05 plan: concentrated carry across eight currencies (draft, not preregistered)
+
+Written 2026-12-02, before any data for these currencies has been fetched or
+looked at. Only policy rates (the desk check above) and today's FOREX.com
+rollover table have been seen.
+
+**Question.** Does holding the highest-carry cross earn its income, about 2.4%
+a year after the measured 1.5% markup, without exchange-rate moves taking it
+back? This was untested here: R-01 to R-04 traded only EURUSD and USDJPY, one
+pair at a time.
+
+**Prior.** Low. Published work finds developed-market carry weak after 2008,
+the desk check puts the diversified basket under 1% a year, and concentrated
+carry crashes (2008, 2015 CHF, 2020). The batch exists to settle the question,
+not because a pass is expected.
+
+### Data
+
+1. Add GBPUSD, AUDUSD, NZDUSD, USDCAD and USDCHF to the fetcher and to
+   `m1.SCALES` (all 1e-5 points). EURUSD and USDJPY are already supported.
+2. Fetch M1 bid/ask for all seven USD pairs, 2005-01-01 to 2025-07-01, from the
+   FOREX.com MT5 terminal (`--source mt5`, `--server-tz nyclose`, as for the
+   2006–2017 re-test). This must wait until the demo trade ends (Friday
+   2026-12-04 14:30 UTC) and needs the owner's go-ahead, because it attaches to
+   the terminal. Broker spreads stored as zero (before about 2022-09) are
+   modeled with `model_spread.py`, as before. Dukascopy is the fallback for
+   gaps only: it throttled the earlier fetch too hard for 20 years of five pairs.
+3. Crosses are synthetic, built from the two USD legs: AUD/JPY is long AUDUSD
+   plus long USDJPY at equal USD notional. The P&L is exactly that of the
+   two-leg trade. Spread is charged as the sum of both legs' spreads, which is
+   more conservative than a real cross. At monthly holds this costs about
+   2–4 pips against monthly ranges of hundreds of pips.
+4. Register the seven pairs as one new dataset: development 2006-01-01 to
+   2016-01-01 (120 months), validation 2016-01-01 to 2021-01-01 (60 months),
+   holdout 2021-01-01 to 2025-07-01 (54 months, sealed). The end is set by the
+   BoJ rates, which are verified through 2025-07-01.
+
+### Rates and financing
+
+- GBP, AUD, NZD, CAD and CHF policy rates, dated by day, from the BIS daily
+  series (`WS_CBPOL`, `D.<area>`), added to the macro calendar with
+  provenance. USD, EUR (deposit rate) and JPY stay as they are. As now, a rate
+  is known from 00:00 UTC on the day after its date.
+- Financing per night = −(rate differential − markup), on the cross notional,
+  charged once per cross, not per leg. The markup is 1.5% a year base (the
+  measured 1.46–1.51%) and 2.1% stress.
+
+### Engine
+
+A small monthly portfolio simulator, `rotation.py`, beside the M1 screener:
+
+- **Rebalance:** first weekday of each month at 08:00 UTC, with the decision on
+  rates known then.
+- **Fills:** both legs at the next minute open, at ask for buys and bid for
+  sells, plus slippage of 0.1 pip base and 0.5 pip stress per leg per side.
+- **Holding:** one cross at a time, held to the next rebalance. There is no
+  stop; the result is measured on unlevered notional.
+- **Metrics:** monthly net return, with the same bootstrap interval as the
+  screener, plus annualized return, volatility, Sharpe, maximum drawdown and
+  worst month.
+
+It goes into the engine hash, so earlier batches retire again and their commits
+reproduce them.
+
+### Candidates (3 tests)
+
+| ID | Rule, rebalanced monthly |
+| --- | --- |
+| C19 | Hold the cross with the largest policy-rate differential among the 28 crosses of USD, EUR, JPY, GBP, AUD, NZD, CAD and CHF, long the higher-rate currency. |
+| C20 | C19, but flat when the chosen cross's 20-day realized volatility is above its median over the prior 252 days (carry crashes come with rising volatility). |
+| C21 | C19, but flat when the cross's 63-day return runs against the carry direction (carry with trend). |
+
+The diversified top-3-vs-bottom-3 basket is left out. The desk check already
+puts its income under 1% a year after 2008, below what price risk can leave room for.
+
+### Criteria
+
+- **Development pass:** at least 60 monthly holds, a base-cost 95% interval of
+  mean monthly net return above zero, and a positive stress-cost mean.
+- **Validation (development passes only):** at least 30 holds, with base and
+  stress means above zero.
+- The holdout stays sealed until a single logged access per frozen finalist.
+
+The 60-hold minimum, instead of the screener's 100 trades, is set here, before
+any result, because each hold lasts about a month. C20 and C21 can be flat in
+some months, so they may fall short of 60.
+
+### Order of work
+
+1. Owner approves the MT5 fetch, after 2026-12-04 14:30 UTC.
+2. Fetcher symbols, scales and spread modeling; fetch, register, quality report.
+3. BIS daily rates added to the macro calendar, with tests.
+4. `rotation.py`, C19–C21, loop support and tests. Preregister, then commit.
+5. Run development; run validation only on passes. Record and commit.
