@@ -217,12 +217,15 @@ in seventeen. Options:
   limit and the 15-minute quote-time evidence limit, which are safety rules from
   M2. It needs its own decision and native evidence.
 
+Decision (owner, 2026-12-01): the run uses `B01_TREND`. The evidence report must
+label the entry a trend entry at a scheduled close, not a B01 signal.
+
 #### Owner authorization needed
 
 A new statement in chat, for this run only:
 
 - symbol: EURUSD or USDJPY;
-- entry mode: `B01_SIGNAL` or `B01_TREND`;
+- entry mode: `B01_TREND` (decided);
 - one entry;
 - lot size: 0.01 or 0.02;
 - risk per entry: up to 25 bps of eligible equity (earlier runs used 10);
