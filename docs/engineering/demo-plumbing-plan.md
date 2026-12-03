@@ -231,6 +231,31 @@ they were recorded under. The native clock suites pass in an isolated copy.
 The safety, gateway, shadow, integration and demo suites compile, but were not
 rerun with their fixture exports.
 
+Decision (owner, 2026-12-03): the run is unattended. The 3 Dec 18:00 UTC run
+failed because the EA started while Algo Trading was off (init code 1). The
+operator script now restarts the owner's terminal itself (`demo/launch.py`,
+order fixed by `demo/auto_run.py`):
+
+- E-15 min: if Algo Trading is on, restart with it off. E-9: prepare. E-8:30:
+  start serve.
+- E-3: close the terminal (it saves its profile). Refuse if any saved chart
+  holds an expert other than this run's. Restart with a start-up file that
+  attaches this run's EA and preset on one chart with Algo Trading on. The file
+  has no login, server or password; the terminal uses its saved account.
+- The EA must reach the backend by E+30 s, or the terminal is restored at once.
+  MT5 logs "loaded successfully" before `OnInit` runs, so that line alone is
+  not proof of a start.
+- When serve exits, restart with Algo Trading off, remove charts that held
+  only this run's EA, then audit.
+
+Serve no longer waits until the hard stop when an entry was published but
+the EA never confirmed it. Ten minutes after the window it checks the broker,
+and if nothing is open it exits. Each run still needs its own chat
+authorization. Dry run in an isolated portable copy (network blocked, no
+account): the start-up file attached the EA with its preset, and the restore
+restart attached nothing. Offline, the EA could not initialize, so the first
+real run is also the first end-to-end test.
+
 #### Owner authorization needed
 
 A new statement in chat, for this run only:
