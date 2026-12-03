@@ -12,6 +12,7 @@ from fx_talanta.connected_shadow.service import (
     hold_receipt,
     validate_receipt,
 )
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.store import SQLiteStore
 from fx_talanta.shadow.wire import Frame, digest
 from tests.test_connected_inputs import NOW, binding, capture
@@ -91,7 +92,7 @@ def test_real_quote_age_boundary_missing_native_data_and_forged_verdict(service)
     with pytest.raises(ValueError, match="NATIVE_RECEIPT_MISMATCH"):
         validate_receipt(good.replace("REQUIRED_INPUTS", "ACCEPTED"), work, NOW)
     with pytest.raises(ValueError, match="CLOCK"):
-        hold_receipt(work, NOW, 101, NOW - 100)
+        hold_receipt(work, NOW, MAX_CLOCK_ERROR_MS + 1, NOW - 100)
 
 
 def test_receipt_causality_compares_both_clock_intervals_without_quote_credit(service):

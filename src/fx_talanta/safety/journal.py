@@ -11,6 +11,8 @@ import sqlite3
 from contextlib import contextmanager
 from pathlib import Path
 
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
+
 
 def canonical(value) -> str:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
@@ -89,7 +91,7 @@ class SafetyJournal:
         if (
             not owner
             or not reconciled
-            or not 0 <= clock_error_ms <= 100
+            or not 0 <= clock_error_ms <= MAX_CLOCK_ERROR_MS
             or not 100 < ttl_ms <= 5000
         ):
             raise ValueError("unverified lease request")
@@ -143,7 +145,7 @@ class SafetyJournal:
             if (
                 epoch != actual_epoch
                 or owner != actual_owner
-                or not 0 <= clock_error_ms <= 100
+                or not 0 <= clock_error_ms <= MAX_CLOCK_ERROR_MS
                 or now_ms - clock_error_ms < last
                 or now_ms + clock_error_ms >= min(expiry, expires_ms)
             ):

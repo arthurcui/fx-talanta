@@ -13,6 +13,7 @@ from fx_talanta.dashboard.current_broker import CurrentBrokerView, CurrentConfig
 from fx_talanta.dashboard.demo import AT, demo
 from fx_talanta.dashboard.quote_clock import QuoteClock, QuoteSample, host_identity, project_quotes
 from fx_talanta.dashboard.service import InspectionService
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from tools.qualification.current_broker_capture import capture
 from tools.qualification.inspection_quote_clock import anchor_offset
 
@@ -80,7 +81,7 @@ def test_clock_loss_never_retains_verified_age(fault, expected):
     if fault == "host":
         host = "c" * 64
     if fault == "uncertainty":
-        p = p.model_copy(update={"initial_error_ms": 100})
+        p = p.model_copy(update={"initial_error_ms": MAX_CLOCK_ERROR_MS})
     result = project_quotes((quote(0.1),), p, now, mono, host, True)
     assert result["freshness"] == expected
     assert result["quotes"][0]["age_seconds"] is None

@@ -1,5 +1,6 @@
 #property strict
 #include "../../../mql5/connected/Inbox.mqh"
+#include "../../../mql5/safety/ClockLimit.mqh"
 int checks=0,failures=0,output=INVALID_HANDLE;
 void Check(string name,bool ok)
 {
@@ -60,7 +61,7 @@ int OnInit()
    Check("two-second-one-ms-over",r[6]=="2001" && r[9]=="QUOTE_STALE");
    boundary=CoReceipt(obs,scope,binding,stamp+100,10,stamp+101); StringSplit(boundary,'\t',r);
    Check("native-future",r[9]=="QUOTE_STALE");
-   Check("clock-over-limit",CoReceipt(obs,scope,binding,stamp+100,101,stamp+20)=="");
+   Check("clock-over-limit",CoReceipt(obs,scope,binding,stamp+100,FX_MAX_CLOCK_ERROR_MS+1,stamp+20)=="");
    Check("future-measurement-deferred",CoReceipt(obs,scope,binding,stamp-1,10,stamp+20)=="");
    Check("receipt-tamper",!CoReceiptValid(obs,receipt+"0",scope,binding));
    string path="connected-test-"+IntegerToString((long)GetTickCount64())+"-"+IntegerToString((long)GetMicrosecondCount())+".journal";

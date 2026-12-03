@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 from pydantic import Field, model_validator
 
 from fx_talanta.domain.models import AccountIdentity, FrozenModel, Record, Timestamp
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 
 
 class Channel(FrozenModel):
@@ -28,7 +29,10 @@ class Channel(FrozenModel):
         invalid = any(v is not None and v < 0 for v in (age, receipt_age, delay)) or (
             self.received_at is not None and self.received_at > now
         )
-        clock_ok = self.clock_uncertainty_ms is not None and self.clock_uncertainty_ms <= 100
+        clock_ok = (
+            self.clock_uncertainty_ms is not None
+            and self.clock_uncertainty_ms <= MAX_CLOCK_ERROR_MS
+        )
         freshness = (
             "CLOCK_UNVERIFIED"
             if invalid or not clock_ok

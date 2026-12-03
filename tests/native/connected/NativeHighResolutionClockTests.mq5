@@ -1,5 +1,6 @@
 #property strict
 #include "../../../mql5/connected/HighResolutionClock.mqh"
+#include "../../../mql5/safety/ClockLimit.mqh"
 int checks=0,failures=0,output=INVALID_HANDLE;
 void Check(string name,bool ok)
 {
@@ -33,21 +34,21 @@ int OnInit()
    Check("one-microsecond-rtt",tiny.SyncUs(stamp,10,1000,1001) && tiny.NowUs(1001,utc,error) && utc==stamp && error==14);
 
    ShHighResolutionClock boundary;
-   Check("98ms-zero-rtt-sync",boundary.SyncUs(stamp,98,100,100));
-   Check("exact-100ms-bound",boundary.NowUs(100,utc,error) && utc==stamp && error==100);
-   Check("aging-over-100ms-denied",!boundary.NowUs(101,utc,error) && utc==0 && error==0 && boundary.Reason()=="CLOCK_EXPIRED");
+   Check("limit-minus-guard-zero-rtt-sync",boundary.SyncUs(stamp,FX_MAX_CLOCK_ERROR_MS-2,100,100));
+   Check("exact-limit-bound",boundary.NowUs(100,utc,error) && utc==stamp && error==FX_MAX_CLOCK_ERROR_MS);
+   Check("aging-over-limit-denied",!boundary.NowUs(101,utc,error) && utc==0 && error==0 && boundary.Reason()=="CLOCK_EXPIRED");
    Check("fresh-resync",boundary.SyncUs(stamp+1,10,101,101));
    Check("one-microsecond-before-five-seconds",boundary.NowUs(5000100,utc,error) && utc==stamp+5000 && error==13);
    Check("exact-five-seconds-expired",!boundary.NowUs(5000101,utc,error) && utc==0 && error==0);
    Check("expired-never-revives",!boundary.NowUs(200,utc,error));
 
    ShHighResolutionClock invalid;
-   Check("99ms-zero-rtt-rejected",!invalid.SyncUs(stamp,99,1,1) && invalid.LastSyncBoundMs()==101);
-   Check("rtt-budget-excess",!invalid.SyncUs(stamp,0,1,198001) && invalid.LastSyncBoundMs()==102);
-   Check("exact-rtt-cap-still-fails-uncertainty",!invalid.SyncUs(stamp,0,1,2000001) && invalid.LastSyncBoundMs()==1003);
+   Check("over-limit-zero-rtt-rejected",!invalid.SyncUs(stamp,FX_MAX_CLOCK_ERROR_MS-1,1,1) && invalid.LastSyncBoundMs()==FX_MAX_CLOCK_ERROR_MS+1);
+   Check("rtt-budget-excess",!invalid.SyncUs(stamp,FX_MAX_CLOCK_ERROR_MS-1000,1,1998001) && invalid.LastSyncBoundMs()==FX_MAX_CLOCK_ERROR_MS+2);
+   Check("exact-rtt-cap-still-fails-uncertainty",!invalid.SyncUs(stamp,FX_MAX_CLOCK_ERROR_MS-1002,1,2000001) && invalid.LastSyncBoundMs()==FX_MAX_CLOCK_ERROR_MS+1);
    Check("rtt-over-two-seconds",!invalid.SyncUs(stamp,0,1,2000002) && invalid.LastSyncBoundMs()==-1);
    Check("negative-error",!invalid.SyncUs(stamp,-1,1,1));
-   Check("server-error-over-100ms",!invalid.SyncUs(stamp,101,1,1));
+   Check("server-error-over-limit",!invalid.SyncUs(stamp,FX_MAX_CLOCK_ERROR_MS+1,1,1));
    Check("receive-before-send",!invalid.SyncUs(stamp,0,2,1) && invalid.Reason()=="CLOCK_REGRESSION");
    Check("negative-counter",!invalid.SyncUs(stamp,0,-1,1));
    Check("zero-server-clock",!invalid.SyncUs(0,0,1,1));

@@ -7,6 +7,7 @@
 #include "../../../mql5/safety/StateStore.mqh"
 #include "../../../mql5/safety/Exposure.mqh"
 #include "../../../mql5/gateway/Core.mqh"
+#include "../../../mql5/safety/ClockLimit.mqh"
 int checks=0,failures=0;
 void Check(bool ok,string name)
 {
@@ -100,7 +101,7 @@ void Controls()
    Check(SFence(2,2,5000,4990,10,0,1,true,true,true)=="EXPIRED","lease-expiry-boundary");
    Check(SFence(2,2,5000,1000,10,1,1,true,true,true)=="SEQUENCE_CONFLICT","replayed-sequence");
    Check(SFence(2,2,5000,1000,10,0,1,true,true,false)=="AUTHENTICATION_FAILURE","bad-auth");
-   Check(SFence(2,2,5000,1000,101,0,1,true,true,true)=="CLOCK_UNVERIFIED","fence-clock");
+   Check(SFence(2,2,5000,1000,FX_MAX_CLOCK_ERROR_MS+1,0,1,true,true,true)=="CLOCK_UNVERIFIED","fence-clock");
    Check(SFence(2,2,5000,1000,10,0,1,false,true,true)=="STARTUP_RECONCILE","restart-fence");
    int auth=FileOpen("m2c-hmac.txt",FILE_WRITE|FILE_TXT|FILE_ANSI,0,CP_UTF8);
    FileWriteString(auth,SHmac("kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk","fixture")+"\n"); FileFlush(auth); FileClose(auth);

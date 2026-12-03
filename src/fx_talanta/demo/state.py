@@ -5,6 +5,7 @@ from decimal import Decimal
 from uuid import uuid5
 
 from fx_talanta.domain.ea_protocol import Envelope, ExecutionState, ReconciliationResult
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.wire import digest, hex64, integer
 
 
@@ -20,7 +21,7 @@ def decode_state(payload, request, now, previous=None):
     )
     if (
         revision < 1
-        or error > 100
+        or error > MAX_CLOCK_ERROR_MS
         or at > now + error
         or at < int(p.created_at.timestamp() * 1000) - error
         or not hex64(f[13])

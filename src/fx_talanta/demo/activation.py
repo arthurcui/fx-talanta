@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from fx_talanta.connected_shadow.inputs import canonical_hash
 from fx_talanta.demo.acceptance_budget import AcceptanceBudget, hex64
 from fx_talanta.research.screener import _us_dst
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.store import canonical
 from fx_talanta.shadow.wire import digest
 
@@ -51,7 +52,7 @@ class QuoteTimePolicy:
     def age_upper(self, raw_tick_ms, now_ms, error_ms):
         if (
             any(type(x) is not int for x in (raw_tick_ms, now_ms, error_ms))
-            or not 0 <= error_ms <= 100
+            or not 0 <= error_ms <= MAX_CLOCK_ERROR_MS
             or now_ms - error_ms < self.starts_ms
             or now_ms + error_ms >= self.expires_ms
             or raw_tick_ms - self.offset_ms > now_ms - error_ms
@@ -165,7 +166,7 @@ class DemoActivation:
         return (
             type(now) is int
             and type(error) is int
-            and 0 <= error <= 100
+            and 0 <= error <= MAX_CLOCK_ERROR_MS
             and self.starts_ms <= now - error
             and now + error < self.expires_ms
         )

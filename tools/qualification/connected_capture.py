@@ -19,6 +19,7 @@ from fx_talanta.acceptance.probe import ProbeSDK, running_pids, write_json
 from fx_talanta.connected_shadow.inputs import canonical_hash, capture_once, normalize
 from fx_talanta.observer.contracts import Binding
 from fx_talanta.observer.mt5 import ObservationFailure, SDKClock, validate_terminal
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -51,7 +52,7 @@ def corroborate(
         raise ValueError("two pinned forex demo symbols required")
     if module.__version__ != binding.sdk_version:
         raise ObservationFailure("SDK_MISMATCH")
-    if type(host_bound_ms) is not int or not 0 <= host_bound_ms <= 100:
+    if type(host_bound_ms) is not int or not 0 <= host_bound_ms <= MAX_CLOCK_ERROR_MS:
         raise ObservationFailure("CLOCK_UNVERIFIED")
     pids = process_check(binding)
     if len(pids) != 1:

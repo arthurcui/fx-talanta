@@ -6,6 +6,8 @@ import struct
 import time
 from datetime import UTC, datetime
 
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
+
 EPOCH = 2208988800
 
 
@@ -74,7 +76,7 @@ def probe():
         "checked_at": datetime.now(UTC).isoformat(),
         "sources": sources,
         "error_bound_ms": bound,
-        "passed": bound <= 100,
+        "passed": bound <= MAX_CLOCK_ERROR_MS,
         "limitation": (
             "Unauthenticated NTP corroboration; bounded observation, "
             "not long-term clock qualification"

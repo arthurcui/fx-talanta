@@ -11,6 +11,7 @@ from typing import Annotated, Literal
 from pydantic import Field
 
 from fx_talanta.domain.models import Amount, FrozenModel
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 
 D = Decimal
 Number = Annotated[Amount, Field(ge=0, le=100000000)]
@@ -97,7 +98,7 @@ def state_reason(flags: int) -> str | None:
     return None
 
 
-def evaluate(v: SafetyInput) -> dict[str, str]:
+def evaluate(v: SafetyInput, *, clock_limit_ms: int = MAX_CLOCK_ERROR_MS) -> dict[str, str]:
     """Return an upper bound only. Current-to-stop risk includes reserved remainder.
 
     Existing exposure must include ALL positions (also external/unowned), pending,
@@ -117,7 +118,7 @@ def evaluate(v: SafetyInput) -> dict[str, str]:
         return hold("REQUIRED_INPUTS")
     if v.blackout or not v.session_open:
         return hold("BLACKOUT_OR_SESSION")
-    if v.clock_error_ms > 100:
+    if v.clock_error_ms > clock_limit_ms:
         return hold("CLOCK_UNVERIFIED")
     if v.expires_in_ms <= v.clock_error_ms:
         return hold("EXPIRED")

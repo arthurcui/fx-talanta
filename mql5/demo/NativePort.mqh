@@ -1,5 +1,6 @@
 #ifndef FX_DEMO_NATIVE_PORT
 #define FX_DEMO_NATIVE_PORT
+#include "../safety/ClockLimit.mqh"
 #include "Runtime.mqh"
 #include "AcceptanceBudget.mqh"
 #include "Activation.mqh"
@@ -43,7 +44,7 @@ public:
       // Entries keep the short operating-evidence window; stop moves and closes
       // of a held position stay valid until the activation's hold ends.
       long action_until=DemoActionValidUntil(w.action,valid_until,activation==NULL ? 0 : activation.ManagementUntil());
-      if(now_ms+error_ms>=action_until || MathAbs(offset_ms)>50400000 || !mapped || error_ms<0 || error_ms>100 || state==NULL ||
+      if(now_ms+error_ms>=action_until || MathAbs(offset_ms)>50400000 || !mapped || error_ms<0 || error_ms>FX_MAX_CLOCK_ERROR_MS || state==NULL ||
          AccountInfoInteger(ACCOUNT_TRADE_MODE)!=ACCOUNT_TRADE_MODE_DEMO ||
          IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN))!=login || AccountInfoString(ACCOUNT_SERVER)!=server ||
          PositionsTotal()>1024 || OrdersTotal()>1024) return false;
@@ -118,7 +119,7 @@ public:
    virtual bool Immediate(const FxWork &w,string risk,const FxContext &c)
    {
       long at=0;int error=0;
-      if(clock==NULL || !clock.NowUs((long)GetMicrosecondCount(),at,error) || error>100 || at<c.now_ms ||
+      if(clock==NULL || !clock.NowUs((long)GetMicrosecondCount(),at,error) || error>FX_MAX_CLOCK_ERROR_MS || at<c.now_ms ||
          at+error>=w.expires_ms || at+error-c.tick_ms>2000) return false;
       if(w.action!="ENTER") return true;
       if(budget==NULL || !DemoEntryWindowOpen(budget,at,error,GetTickCount64(),entry_deadline_mono))return false;

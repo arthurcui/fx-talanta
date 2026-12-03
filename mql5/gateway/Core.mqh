@@ -1,5 +1,6 @@
 #ifndef FX_CORE_MQH
 #define FX_CORE_MQH
+#include "../safety/ClockLimit.mqh"
 #include "Wire.mqh"
 
 struct FxContext
@@ -72,7 +73,7 @@ string FxValidate(const FxWork &w,const FxContext &c,long &volume,const bool dem
    if(w.broker!=c.broker || w.server!=c.server || w.login!=c.login || w.currency!=c.currency) return "ACCOUNT_MISMATCH";
    if(w.release!=c.release || w.policy!=c.policy) return "RELEASE_POLICY_MISMATCH";
    if(w.broker_symbol!=c.symbol || (!demo && w.broker_symbol!="FXT_"+w.symbol)) return "SYMBOL_MISMATCH";
-   if(c.clock_error_ms<0 || c.clock_error_ms>100) return "CLOCK_UNCERTAIN";
+   if(c.clock_error_ms<0 || c.clock_error_ms>FX_MAX_CLOCK_ERROR_MS) return "CLOCK_UNCERTAIN";
    if(w.created_ms>c.now_ms-c.clock_error_ms) return "FUTURE_MESSAGE";
    if(w.expires_ms<=c.now_ms+c.clock_error_ms) return "EXPIRED";
    if(!c.connected || !c.session_open) return "CHANNEL_UNAVAILABLE";

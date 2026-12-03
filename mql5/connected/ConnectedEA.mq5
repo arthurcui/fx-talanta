@@ -2,6 +2,7 @@
 #property version "1.00"
 #include "Inbox.mqh"
 #include "HighResolutionClock.mqh"
+#include "../safety/ClockLimit.mqh"
 // No order, position mutation, login, symbol selection or clock adjustment API.
 input bool EnableConnected=false;
 input bool BootstrapNewInbox=false;
@@ -122,7 +123,7 @@ void OnTimer()
    {
       string f[];
       bool clock_payload=op=="WORK" && StringSplit(response,'\t',f)==4 && f[0]=="connected/1" && f[1]=="CLOCK" &&
-         FxInteger(f[2]) && FxInteger(f[3]) && StringToInteger(f[3])<=100;
+         FxInteger(f[2]) && FxInteger(f[3]) && StringToInteger(f[3])<=FX_MAX_CLOCK_ERROR_MS;
       ok=clock_payload && co_clock.SyncUs(StringToInteger(f[2]),(int)StringToInteger(f[3]),sent_us,received_us);
       if(clock_payload)
          CoLog("CLOCK_SYNC_SERVER_ERROR_MS_"+f[3]+"_RTT_US_"+IntegerToString(rtt_us)+

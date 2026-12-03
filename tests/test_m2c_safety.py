@@ -8,6 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from fx_talanta.domain.ea_protocol import Envelope, payload_hash
+from fx_talanta.safety.clock_limit import LEGACY_CLOCK_ERROR_MS, MAX_CLOCK_ERROR_MS
 from fx_talanta.safety.control import LossState, Protection, losses, protection_step
 from fx_talanta.safety.journal import SafetyJournal, canonical, seal
 from fx_talanta.safety.preflight import shadow_preflight
@@ -23,12 +24,22 @@ def vector(**patch):
 
 @pytest.mark.parametrize("case", SOURCE["cases"], ids=lambda c: c["id"])
 def test_reviewed_risk_outcomes(case):
-    result = evaluate(vector(**case["input"]))
+    # Reviewed M2C vectors (also replayed natively) were recorded under the 100 ms limit.
+    result = evaluate(vector(**case["input"]), clock_limit_ms=LEGACY_CLOCK_ERROR_MS)
     assert result["reason"] == case["expected"]["reason"]
     if result["reason"] == "ACCEPTED":
         assert D(result["volume"]) == D(case["expected"]["volume"])
         assert D(result["volume"]) <= vector(**case["input"]).request_volume
         assert D(result["risk"]) <= vector(**case["input"]).request_risk
+
+
+def test_current_clock_limit_is_two_seconds_and_freshness_still_applies():
+    assert MAX_CLOCK_ERROR_MS == 2000
+    # 110 ms, as measured on the owner's demo PC, no longer blocks a fresh quote.
+    assert evaluate(vector(clock_error_ms=110, quote_age_ms=500))["reason"] == "ACCEPTED"
+    assert evaluate(vector(clock_error_ms=MAX_CLOCK_ERROR_MS + 1))["reason"] == "CLOCK_UNVERIFIED"
+    # A large clock error still leaves no room under the two-second quote ceiling.
+    assert evaluate(vector(clock_error_ms=1500, quote_age_ms=1500))["reason"] == "QUOTE_STALE"
 
 
 @pytest.mark.parametrize(

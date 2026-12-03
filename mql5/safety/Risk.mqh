@@ -1,3 +1,4 @@
+#include "ClockLimit.mqh"
 // Independent M2C arithmetic. No trade, account, transport or terminal calls.
 // The input is a validated reconciled snapshot, not a model or work override.
 #ifndef FX_SAFETY_RISK
@@ -32,7 +33,7 @@ string SRisk(string &k[],string &r[],double &volume,double &loss,double &gross_o
    if(SV(k,r,"inputs_ok")==0) return "REQUIRED_INPUTS";
    if(SV(k,r,"blackout")!=0 || SV(k,r,"session_open")==0) return "BLACKOUT_OR_SESSION";
    double error=SV(k,r,"clock_error_ms"),age=SV(k,r,"quote_age_ms"),conversion=SV(k,r,"conversion_age_ms");
-   if(error>100) return "CLOCK_UNVERIFIED";
+   if(error>FX_MAX_CLOCK_ERROR_MS) return "CLOCK_UNVERIFIED";
    if(SV(k,r,"expires_in_ms")<=error) return "EXPIRED";
    if(age<error || age>2000-error) return "QUOTE_STALE";
    if(conversion<error || conversion>2000-error) return "CONVERSION_STALE";

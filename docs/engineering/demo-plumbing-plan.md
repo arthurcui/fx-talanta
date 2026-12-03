@@ -220,6 +220,17 @@ in seventeen. Options:
 Decision (owner, 2026-12-01): the run uses `B01_TREND`. The evidence report must
 label the entry a trend entry at a scheduled close, not a B01 signal.
 
+Decision (owner, 2026-12-03): the clock-uncertainty limit rises from 100 ms to
+2 s everywhere (`safety/clock_limit.py`, `mql5/safety/ClockLimit.mqh`). The
+3 Dec 16:00 UTC run reached the EA, accepted a B01 sell and its risk check, but
+the EA measured 103–118 ms on the owner's PC and refused readiness. The rest
+stays unchanged: entry window, two-second quote freshness (which still blocks
+entries when the clock error is large), instruction expiry and the risk cap.
+Replays of M2 native evidence pass `LEGACY_CLOCK_ERROR_MS` (100 ms), the limit
+they were recorded under. The native clock suites pass in an isolated copy.
+The safety, gateway, shadow, integration and demo suites compile, but were not
+rerun with their fixture exports.
+
 #### Owner authorization needed
 
 A new statement in chat, for this run only:

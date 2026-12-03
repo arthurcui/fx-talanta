@@ -4,6 +4,7 @@ import json
 from decimal import Decimal
 
 from fx_talanta.domain.ea_protocol import Envelope, ExecutionRequest
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.safety.risk import SafetyInput, evaluate
 from fx_talanta.shadow.wire import digest, hex64, integer
 
@@ -88,7 +89,7 @@ def parse_work(text):
     return f, snapshot
 
 
-def assess(work, now, local_clock_error_ms=0):
+def assess(work, now, local_clock_error_ms=0, *, clock_limit_ms=MAX_CLOCK_ERROR_MS):
     f, snapshot = parse_work(work)
     if not 0 <= local_clock_error_ms <= 100000000:
         raise ValueError("CLOCK_UNVERIFIED")
@@ -107,7 +108,7 @@ def assess(work, now, local_clock_error_ms=0):
             expires_in_ms=min(snapshot.expires_in_ms - elapsed, int(f[8]) - now),
         )
         try:
-            result = evaluate(SafetyInput.model_validate(values))
+            result = evaluate(SafetyInput.model_validate(values), clock_limit_ms=clock_limit_ms)
             reason, volume = result["reason"], str(result.get("volume", "0"))
         except ValueError:
             reason, volume = "STALE_SNAPSHOT", "0"
@@ -128,7 +129,7 @@ def assess(work, now, local_clock_error_ms=0):
     )
 
 
-def parse_receipt(text, work):
+def parse_receipt(text, work, *, clock_limit_ms=MAX_CLOCK_ERROR_MS):
     f, _ = parse_work(work)
     r = text.split("\t")
     if (
@@ -145,7 +146,7 @@ def parse_receipt(text, work):
     if not volume.is_finite() or volume < 0 or abs(age) > 10**15:
         raise ValueError("INVALID_RECEIPT")
     # Independent backend recomputation: an EA cannot broaden a verdict.
-    expected = assess(work, int(r[5]), integer(r[8])).split("\t")
+    expected = assess(work, int(r[5]), integer(r[8]), clock_limit_ms=clock_limit_ms).split("\t")
     if r[4] != expected[4] or age != int(expected[6]) or volume != Decimal(expected[7]):
         raise ValueError("NATIVE_VERDICT_MISMATCH")
     return r

@@ -1,5 +1,6 @@
 #property strict
 #include "../../../mql5/connected/Clock.mqh"
+#include "../../../mql5/safety/ClockLimit.mqh"
 int checks=0,failures=0,output=INVALID_HANDLE;
 void Check(string name,bool ok)
 {
@@ -19,16 +20,16 @@ int OnInit()
    Check("aged-interval",c.Now(1022,utc,error) && utc==stamp+11 && error==54);
    Check("both-asymmetric-extremes",utc-error<=stamp-10+1 && utc+error>=stamp+10+21+1);
    ShClock boundary;
-   Check("exact-error-sync",boundary.Sync(stamp,68,100,100));
-   Check("exact-error-accepted",boundary.Now(100,utc,error) && utc==stamp && error==100);
+   Check("exact-error-sync",boundary.Sync(stamp,FX_MAX_CLOCK_ERROR_MS-32,100,100));
+   Check("exact-error-accepted",boundary.Now(100,utc,error) && utc==stamp && error==FX_MAX_CLOCK_ERROR_MS);
    Check("aging-over-limit",!boundary.Now(101,utc,error) && boundary.Reason()=="CLOCK_EXPIRED");
    Check("fresh-resync",boundary.Sync(stamp+1,10,101,101));
    Check("just-before-expiry",boundary.Now(5100,utc,error) && utc==stamp+5000 && error==43);
    Check("exact-expiry",!boundary.Now(5101,utc,error));
    Check("expired-never-revives",!boundary.Now(200,utc,error));
    ShClock invalid;
-   Check("server-error-excess",!invalid.Sync(stamp,69,1,1));
-   Check("rtt-error-excess",!invalid.Sync(stamp,0,1,138));
+   Check("server-error-excess",!invalid.Sync(stamp,FX_MAX_CLOCK_ERROR_MS-31,1,1));
+   Check("rtt-error-excess",!invalid.Sync(stamp,FX_MAX_CLOCK_ERROR_MS/2,1,FX_MAX_CLOCK_ERROR_MS-60));
    Check("rtt-excess",!invalid.Sync(stamp,0,1,2002));
    Check("negative-error",!invalid.Sync(stamp,-1,1,1));
    Check("negative-rtt",!invalid.Sync(stamp,0,2,1));

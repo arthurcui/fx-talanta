@@ -1,5 +1,6 @@
 #ifndef FX_CONNECTED_CLOCK
 #define FX_CONNECTED_CLOCK
+#include "../safety/ClockLimit.mqh"
 // Authenticated response/nonce/server clock validation belongs to the caller.
 // Counter granularity guard: GetTickCount64 uses the Windows system timer.
 // https://www.mql5.com/en/book/common/timing/timing_count
@@ -17,7 +18,7 @@ private:
       long elapsed=mono-anchor_mono;
       if(elapsed<0 || elapsed>=5000) return false;
       error=anchor_error+(int)((elapsed*100+999999)/1000000);
-      if(error>100) return false;
+      if(error>FX_MAX_CLOCK_ERROR_MS) return false;
       utc=anchor_utc+elapsed; return true;
    }
 public:
@@ -25,7 +26,7 @@ public:
    string Reason(){ return reason; }
    bool Sync(long server_ms,int error_ms,long sent_mono,long recv_mono)
    {
-      if(server_ms<1 || server_ms>8999999999995000 || error_ms<0 || error_ms>100 ||
+      if(server_ms<1 || server_ms>8999999999995000 || error_ms<0 || error_ms>FX_MAX_CLOCK_ERROR_MS ||
          sent_mono<0 || recv_mono<0 || sent_mono>9000000000000000 || recv_mono>9000000000000000)
          return Reject("CLOCK_UNVERIFIED");
       if(sent_mono<last_mono || recv_mono<sent_mono) return Reject("CLOCK_REGRESSION");
@@ -33,7 +34,7 @@ public:
       if(rtt>2000) return Reject("CLOCK_UNVERIFIED");
       long midpoint=server_ms+rtt/2;
       int uncertainty=error_ms+(int)((rtt+1)/2)+32;
-      if(uncertainty>100) return Reject("CLOCK_UNVERIFIED");
+      if(uncertainty>FX_MAX_CLOCK_ERROR_MS) return Reject("CLOCK_UNVERIFIED");
       long previous=0; int previous_error=0;
       if(valid && Estimate(recv_mono,previous,previous_error) &&
          (midpoint+uncertainty<previous-previous_error || midpoint-uncertainty>previous+previous_error))

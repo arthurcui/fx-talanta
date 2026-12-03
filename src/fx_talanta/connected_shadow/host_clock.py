@@ -10,6 +10,8 @@ import threading
 import time
 from datetime import datetime
 
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
+
 MS = 1_000_000
 MAX_LIFETIME_NS = 60_000 * MS
 STEP_GUARD_NS = 5 * MS
@@ -82,7 +84,7 @@ class HostClock:
                 + math.ceil(half / MS)
                 + int(bool(estimate_ns % MS))
             )
-            if uncertainty > 100:
+            if uncertainty > MAX_CLOCK_ERROR_MS:
                 self._fail("HOST_CLOCK_SAMPLE_DELAYED" if half else "HOST_CLOCK_UNVERIFIED")
             self.last_mono = after
             return estimate_ns // MS, uncertainty
