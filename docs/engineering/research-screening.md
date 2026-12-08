@@ -626,3 +626,18 @@ best one (IBKR) does not lift the gotobi net to significance even in sample.
 The stop recommendation stands. The R-04 validation and holdout periods are still
 unseen by C15 and C16. If costs fall later, they remain usable for one
 preregistered re-test.
+
+## Status: research closed (2026-12-08)
+
+**The owner (arthurcui) closed rule research on 2026-12-08.** Neither restart
+condition can be met with the accounts and data available: R-05 (more pairs)
+was dropped before preregistration, and no Canadian account meets the cost
+condition. The owner write-up has been updated to match:
+https://claude.ai/artifact/1zyhwbfZ1tMkW1kxNQx6xA
+
+Kept as they are: the pipeline, the registrations, every batch record and the
+R-05 code, each reproducible from its commit. The seven-pair MT5 history in
+`../fx-history-carry-mt5` stays as an unregistered archive. The partial
+Dukascopy gap-fill cache was deleted. Both holdouts are still sealed. A future
+restart still needs a fresh preregistration and data its candidates have not
+seen.
