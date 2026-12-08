@@ -256,6 +256,21 @@ account): the start-up file attached the EA with its preset, and the restore
 restart attached nothing. Offline, the EA could not initialize, so the first
 real run is also the first end-to-end test.
 
+#### Paused (owner, 2026-12-08)
+
+The demo runs are paused. Rule research closed the same day with no strategy
+that holds up in testing (see `research-screening.md`, "Status: research
+closed"), so there is nothing worth trading. No further run is authorized.
+Nothing is scheduled: each run needs its own authorization in chat, and the
+Claude reminder tasks have already fired and are off.
+
+State at the pause, from a read-only check on 2026-12-08 (no request sent):
+FOREX.comCA-Demo 531, demo account, no open positions and no pending orders.
+Algo Trading was on in the open terminal; the owner switches it off by hand.
+The code, the operator steps above and every evidence record stay as they
+are. Resuming needs a fresh owner decision and then the usual per-run
+authorization below.
+
 #### Owner authorization needed
 
 A new statement in chat, for this run only:
