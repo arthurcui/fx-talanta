@@ -113,6 +113,8 @@ development passes. The holdout is never part of a batch run.
   ratchet by less than the noise in every pair.
 
 - **R-04** (scheduled fixing flows, C15–C18): see the plan below.
+- **R-05** (concentrated carry, C19–C21): dropped before preregistration on
+  2026-12-08; see "R-05 dropped" at the end. It never ran.
 
 The engine hash covers the screener, candidates and macro modules. Changing any
 of them retires earlier batches; their commit reproduces them.
@@ -520,3 +522,49 @@ Then: `model_spread.py` for the zero-spread years, then register with
 --end 2025-07-01`. Then a quality report, then `--batch R-05 --stage
 preregister`. Commit the preregistration, and only then run `--stage
 development`.
+
+## R-05 dropped before preregistration (2026-12-08)
+
+**Decision: the owner (arthurcui) dropped R-05 on 2026-12-08.** Nothing was
+preregistered, no batch stage ran, no price data for the batch was used, and
+both holdouts are still sealed. The reason is the design, not a result: the
+batch could not answer its own question, and either outcome would have changed
+nothing.
+
+- **It is underpowered.** The desk check puts the best cross at about +2.4% a
+  year net, or about 0.2% a month. These crosses move about 10–15% a year, about
+  3.5% a month. Over 120 development months, the standard error of the mean
+  monthly return is about 0.32%, so the 95% interval is about ±0.6%, three times
+  the effect sought. Even if carry pays exactly the desk-check income, the
+  expected t is about 0.6, and the interval clears zero about 10% of the time.
+  The 2008 crash inside development makes it worse. A fail would teach nothing,
+  and a pass would most likely be luck. (A Sharpe of 0.2 needs about 100 years
+  of monthly data to reach t = 2.)
+- **A pass would not be tradeable.** About 2.4% a year at about 12% volatility
+  is a Sharpe near 0.2, with drawdowns like AUD/JPY's ~40% in 2008. Meaningful
+  money would need leverage on a strategy known for crashing.
+- **It does not extend the stop finding.** R-01 to R-04 and the excursion check
+  found no timing or direction edge in rule entries. Carry is a known risk
+  premium. Published decades-long studies answer it better than a 10-year
+  sample here can.
+
+State left behind, for anyone reopening it:
+
+- The code from the R-05 build (`policy_rates_bis.py`, `carry.py`, `--batch
+  R-05` in `loop.py`, the fetcher symbols) stays committed and tested. It still
+  sits in the engine hash, so R-01 to R-04 reproduce from their own commits as
+  before.
+- MT5 M1 history for the seven USD pairs, 2005-01 to 2025-06, is in
+  `../fx-history-carry-mt5` (outside the repo). The broker has no bars at all
+  for USDCAD 2015, NZDUSD 2020-01 to 2020-11 (the one-bar 2020-12 file was
+  removed), EURUSD 2021, and USDJPY, AUDUSD and USDCHF 2025-01 to 2025-06. The
+  manifest lists those months with zero rows. A
+  Dukascopy gap fill was stopped part-way: day files are cached under
+  `.cache/dukascopy/` (311 NZDUSD, 298 USDCAD), and no Dukascopy month was
+  written. The data was never registered.
+- A dry run of spread modeling and the quality report on a scratch copy worked
+  for the five new pairs. Nothing from it was kept in the repo.
+
+The restart conditions in the stop recommendation are unchanged. Lower costs
+(a raw-spread account at about 0.5–0.6 pip all-in) remain the one change that
+could make the only effect found, USDJPY gotobi, worth testing again.
