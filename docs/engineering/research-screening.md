@@ -568,3 +568,61 @@ State left behind, for anyone reopening it:
 The restart conditions in the stop recommendation are unchanged. Lower costs
 (a raw-spread account at about 0.5–0.6 pip all-in) remain the one change that
 could make the only effect found, USDJPY gotobi, worth testing again.
+
+## Desk check: can a raw-spread account meet the cost restart condition? (2026-12-08)
+
+This checks the "lower costs" restart condition against published pricing. It
+needs no new data and creates no candidate.
+
+**The effect in pips.** The C15 USDJPY trades on R-04 development data (2018–2023,
+n = 422) were replayed at mid from entry to the window end, ignoring stops (a
+scratch diagnostic, development only, like `mid_drift_r04.py`). Mean +2.30 pips
+per window, standard deviation 16.2, standard error 0.79, t 2.9. The FOREX.com
+Standard spread at those minutes averaged 1.23 pips (mostly modeled hourly
+medians). With the base 0.1-pip slippage per side, today's round trip costs
+about 1.43 pips, which leaves +0.87 pips (t 1.1). For the net to reach t 2 even
+in sample, the all-in round trip must be at most about 0.7 pips. The 0.5–0.6
+pip condition sits just below that. The +2.30 is the best of eight mid tests,
+so the true effect is probably smaller.
+
+**Published pricing, read 2026-12-08.** Commission is converted to pips at
+USD/JPY 159.55, where one pip is 0.63 basis points:
+
+| Account (Canada) | Commission, round trip | In pips | Spread | All-in with 0.2 slip |
+| --- | --- | ---: | --- | ---: |
+| FOREX.com Standard (today) | none | 0 | 1.23 measured | ~1.4 |
+| FOREX.com RAW Pricing | $7 per $100k USD per side | 2.23 | 0.1 typical | ~2.5 |
+| OANDA Canada core | USD 0.70 per 10k units per leg (CAD 1.00 for CAD accounts) | 2.23 | from 0.0, no typical | ~2.4+ |
+| IBKR Canada, IDEALPRO | 0.20 bp per side, USD 2 minimum per order | 0.64 (0.71 if 12% sales tax applies) | 0.1–0.3, assumed | ~0.9–1.2 |
+
+Sources:
+- FOREX.com: the Canadian RAW Pricing FAQ ($14 round trip on 100,000 USD/JPY)
+  and the trade-prices page. On that page RAW USD/JPY is typical 0.1, as low as
+  0.0, for the month ending 2026-05-31.
+- OANDA: the Canadian core-pricing FAQ, which needs a CAD 10,000 balance.
+- IBKR: the Canadian spot-currency commission page, which says GST and PST
+  apply where applicable.
+
+The IDEALPRO spread in the Tokyo morning is an assumption; it is not measured
+here.
+
+Findings:
+
+- **FOREX.com RAW and OANDA core cost more than Standard for USDJPY.** A $14 round
+  trip per $100k is 2.2 pips at today's yen. That is more than the whole
+  Standard spread, so these accounts suit EURUSD-heavy trading, not this effect.
+- **IBKR is the only cheaper venue, at about 0.9–1.2 pips all-in.** That is
+  about 0.3–0.5 pip better than today, not half. The gotobi net would be about
+  +1.1 to +1.4 pips per window (t about 1.4–1.7 in sample, before any
+  multiple-testing discount). The $2 minimum binds below $100k per order. At
+  $25k, the IDEALPRO minimum size, the commission alone is 2.6 pips round trip.
+- **The value is small even if it held.** About 70 windows a year at +1.25 pips
+  is about 90 pips a year. That is about $550 a year per $100k notional, against
+  a standard deviation of about 135 pips a year.
+
+**Result: the cost restart condition is not met.** No account open to a
+Canadian client reaches 0.5–0.6 pip all-in on USDJPY at retail size, and the
+best one (IBKR) does not lift the gotobi net to significance even in sample.
+The stop recommendation stands. The R-04 validation and holdout periods are still
+unseen by C15 and C16. If costs fall later, they remain usable for one
+preregistered re-test.
