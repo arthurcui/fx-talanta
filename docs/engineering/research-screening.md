@@ -641,3 +641,8 @@ R-05 code, each reproducible from its commit. The seven-pair MT5 history in
 Dukascopy gap-fill cache was deleted. Both holdouts are still sealed. A future
 restart still needs a fresh preregistration and data its candidates have not
 seen.
+
+**Follow-up (2026-12-09).** A desk check of self-run futures trend-following,
+as a possible replacement direction, is in
+[futures-trend-desk-check.md](futures-trend-desk-check.md). Nothing was bought
+or built; it ends in decision gates for the owner.
