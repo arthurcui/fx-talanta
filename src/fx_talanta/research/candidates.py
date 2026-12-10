@@ -1,10 +1,11 @@
-"""Research batches R-01 to R-04: candidate strategies for the M1 screener.
+"""Research batches R-01 to R-04 and R-06: candidate strategies for the M1 screener.
 
 Authored in a Claude Code session (model claude-opus-5-5) as research hypotheses,
 not by the R1 product's authenticated generation flow. Each candidate is frozen by
 the SHA-256 of its rule source and parameters (``freeze``). Rules read only bars
 that have closed (``Bars.close_at <= available_at``) and BID prices; the screener
-fills at ASK/BID on a later minute. One pip is 10 points on both pairs.
+fills at ASK/BID on a later minute. One pip is 10 points on both pairs; XAUUSD
+prices are in 0.001 points.
 
 None of these candidates has trading authority.
 """
@@ -692,6 +693,67 @@ def c18_after_london_fix(series, atr_n=20, stop_atr=1.0):
     return _window_signals(series, windows, -1, atr_n, stop_atr, "C18")
 
 
+# --- R-06: gold session split ----------------------------------------------------------
+# XAUUSD only. Gold has tended to fall during the New York day session and rise
+# overnight (Blose and Gondhalekar 2014; Blose, Gondhalekar and Kort 2018). Both
+# windows close before the 17:00 New York rollover, so no swap is ever paid.
+
+
+def _gold_window_signals(series, windows, side, atr_n, stop_atr, tag):
+    """As ``_window_signals`` with a fixed side, for XAUUSD (no USD-side mapping)."""
+    if not len(series) or series.symbol != "XAUUSD":
+        return []
+    at, high, low, close = _daily(series)
+    atr = _wilder_atr(high, low, close, atr_n)
+    first, last = series.minute[0], series.minute[-1]
+    out = []
+    for start, end in windows:
+        if start < first or start > last:
+            continue
+        k = bisect(at, start + 1) - 1  # last D1 bar closed at or before the start
+        if k < 0 or atr[k] is None:
+            continue
+        bid = _bid_at(series, start)
+        if bid is None:
+            continue
+        out.append(
+            Signal(
+                available_at=start,
+                side=side,
+                stop_points=ceil(stop_atr * atr[k]),
+                target_points=None,
+                exit_at=end,
+                expires_at=start + 600,
+                reference_bid=bid,
+                tag=tag,
+            )
+        )
+    return out
+
+
+def c22_gold_short_ny_day(series, atr_n=20, stop_atr=1.0):
+    if not len(series):
+        return []
+    windows = [  # COMEX day session, 08:20 to 13:30 New York, every weekday
+        (macro.new_york(d.isoformat(), 8, 20), macro.new_york(d.isoformat(), 13, 30))
+        for d in _weekdays(*_span(series))
+    ]
+    return _gold_window_signals(series, windows, -1, atr_n, stop_atr, "C22")
+
+
+def c23_gold_long_overnight(series, atr_n=20, stop_atr=1.0):
+    if not len(series):
+        return []
+    windows = [  # 19:00 New York the evening before to 08:15 New York, weekday mornings
+        (
+            macro.new_york((d - timedelta(1)).isoformat(), 19, 0),
+            macro.new_york(d.isoformat(), 8, 15),
+        )
+        for d in _weekdays(*_span(series))
+    ]
+    return _gold_window_signals(series, windows, 1, atr_n, stop_atr, "C23")
+
+
 RULES = {
     "C01": c01_donchian_d1,
     "C02": c02_london_breakout,
@@ -711,6 +773,8 @@ RULES = {
     "C16": c16_gotobi_after_fix,
     "C17": c17_london_fix_runup,
     "C18": c18_after_london_fix,
+    "C22": c22_gold_short_ny_day,
+    "C23": c23_gold_long_overnight,
 }
 
 # Sources frozen with a candidate beyond the shared helpers (R-01 candidates have none).
@@ -724,6 +788,8 @@ HELPERS = {
     "C16": (*_R04_HELPERS, _gotobi_days),
     "C17": (*_R04_HELPERS, _weekdays, _london_offset),
     "C18": (*_R04_HELPERS, _weekdays, _london_offset, macro.new_york, macro._us_dst),
+    "C22": (_gold_window_signals, _bid_at, _span, _weekdays, macro.new_york, macro._us_dst),
+    "C23": (_gold_window_signals, _bid_at, _span, _weekdays, macro.new_york, macro._us_dst),
 }
 
 BATCH_R01 = (
@@ -837,5 +903,22 @@ BATCH_R04 = (
         "After the London fix USD depreciates through the New York afternoon (fix unwind, "
         "home-hours depreciation; Breedon and Ranaldo 2013); sell USD every weekday from "
         "16:05 London to 16:30 New York, before the rollover, time exit, 1.0 D1 ATR stop.",
+    ),
+)
+
+BATCH_R06 = (
+    Candidate(
+        "C22",
+        "Gold falls during the New York day session (Blose and Gondhalekar 2014: COMEX "
+        "day returns negative, overnight positive, 1985-2012): sell XAUUSD every weekday "
+        "from 08:20 to 13:30 New York, time exit, 1.0 D1 ATR protective stop; flat "
+        "before the 17:00 rollover, so no swap.",
+    ),
+    Candidate(
+        "C23",
+        "The other half of the same split: gold rises overnight; buy XAUUSD from 19:00 "
+        "New York the evening before to 08:15 New York on weekday mornings, time exit, "
+        "1.0 D1 ATR protective stop; opened after and closed before the 17:00 rollover, "
+        "so no swap.",
     ),
 )

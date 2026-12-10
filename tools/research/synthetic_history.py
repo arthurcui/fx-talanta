@@ -22,9 +22,10 @@ START_POINTS = {
     "NZDUSD": 61_000,
     "USDCAD": 135_000,
     "USDCHF": 90_000,
+    "XAUUSD": 2_000_000,
 }
-BASE_SPREAD = {"EURUSD": 6, "USDJPY": 8, "GBPUSD": 9, "AUDUSD": 8}
-STEP = {"EURUSD": 4.0, "USDJPY": 5.0}  # points per minute, standard deviation
+BASE_SPREAD = {"EURUSD": 6, "USDJPY": 8, "GBPUSD": 9, "AUDUSD": 8, "XAUUSD": 300}
+STEP = {"EURUSD": 4.0, "USDJPY": 5.0, "XAUUSD": 150.0}  # points per minute, standard deviation
 
 
 def trading(moment):

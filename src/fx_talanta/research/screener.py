@@ -69,10 +69,17 @@ class Costs:
 BASE = {
     "EURUSD": Costs("base", 0.0, 1, 10.6, 0.0, 20, 50, "FOREX.com CA standard, 0.1 pip slip"),
     "USDJPY": Costs("base", 0.0, 1, 0.0, 23.8, 25, 50, "FOREX.com CA standard, 0.1 pip slip"),
+    # Gold (R-06): vendor quotes plus $0.10/oz slippage a side. Swap per night is CMC
+    # Canada's published 5.53%/yr long, 3.02%/yr short at $3,800/oz; R-06 windows close
+    # before the rollover, so it is never charged. Max spread and adverse move $2.00.
+    "XAUUSD": Costs("base", 0.0, 100, 576.0, 314.0, 2000, 2000, "vendor quotes, $0.10/oz slip"),
 }
 STRESS = {
     "EURUSD": Costs("stress", 0.0, 5, 15.9, 1.6, 20, 50, "1.5x swap, credits charged, 0.5 pip"),
     "USDJPY": Costs("stress", 0.0, 5, 11.2, 35.7, 25, 50, "1.5x swap, credits charged, 0.5 pip"),
+    # $0.35/oz a side, so a round trip adds about $0.70 to the vendor spread: about the
+    # FOREX.com CA gold spread seen in a thin hour ($0.90-1.13 on 2026-12-10).
+    "XAUUSD": Costs("stress", 0.0, 350, 864.0, 471.0, 2000, 2000, "1.5x swap, $0.35/oz slip"),
 }
 
 
@@ -113,6 +120,8 @@ class Screen:
 def usd_per_point_per_lot(symbol, price_points):
     if symbol == "EURUSD":
         return 1.0  # 100,000 EUR x 0.00001 USD
+    if symbol == "XAUUSD":
+        return 0.1  # 100 oz x 0.001 USD
     return 100_000 / price_points  # 100 JPY per point, converted at USDJPY
 
 

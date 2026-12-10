@@ -115,6 +115,9 @@ development passes. The holdout is never part of a batch run.
 - **R-04** (scheduled fixing flows, C15–C18): see the plan below.
 - **R-05** (concentrated carry, C19–C21): dropped before preregistration on
   2026-12-08; see "R-05 dropped" at the end. It never ran.
+- **R-06** (gold session split, C22–C23, XAUUSD only): approved by the owner on
+  2026-12-10 after the [gold desk check](gold-desk-check.md); see "R-06 plan" at
+  the end.
 
 The engine hash covers the screener, candidates and macro modules. Changing any
 of them retires earlier batches; their commit reproduces them.
@@ -651,3 +654,60 @@ or built; it ends in decision gates for the owner.
 gold, so the futures desk check is out of scope. A gold desk check is in
 [gold-desk-check.md](gold-desk-check.md): one session-split hypothesis is worth
 a preregistered test; nothing was fetched or registered.
+
+## R-06 plan: gold session split (written 2026-12-10, before any gold data was fetched)
+
+**Why it is allowed after the close.** Rule research on EURUSD and USDJPY stays
+closed. The owner trades only EUR/USD, USD/JPY and gold, and on 2026-12-10
+approved one preregistered test on gold, which no batch has ever seen. The
+[gold desk check](gold-desk-check.md) found one effect large enough against
+gold's costs: a session split, in which gold falls in New York day hours and
+rises overnight.
+
+**Candidates.** Both are frozen in `candidates.py`. The batch has two tests: two
+candidates on one symbol.
+
+| Id | Side | Window (New York time, every weekday) | Stop |
+| --- | --- | --- | --- |
+| C22 | sell XAUUSD | 08:20 to 13:30 (COMEX day session) | 1.0 D1 ATR |
+| C23 | buy XAUUSD | 19:00 the evening before to 08:15 | 1.0 D1 ATR |
+
+- **Source of the windows.** Both come from the published 1985–2012 finding
+  (Blose and Gondhalekar 2014): COMEX day returns negative, overnight returns
+  positive. They were not chosen from any data.
+- **No swap.** Each window opens after and closes before the 17:00 New York
+  rollover, so no swap is paid. A test checks this.
+- **No tuning.** No parameter was chosen by looking at gold prices, and none
+  will be changed after a result.
+
+**Data and periods.**
+- **Data:** Dukascopy M1 bid/ask quotes for XAUUSD, fetched from 2007-10-01 so
+  that the 60-day warm-up is covered.
+- **Development:** 2008-01-01 to 2017-12-31.
+- **Validation:** 2018-01-01 to 2021-12-31.
+- **Holdout:** 2022-01-01 to 2025-12-31, sealed.
+- **2026 is excluded from the registration.** 2026 market commentary (StoneX,
+  World Gold Council) suggested the idea, so 2026 data cannot count as evidence
+  for it.
+
+**Costs.**
+- **Base:** the vendor spread (Dukascopy, about $0.36–0.46 a sample day) plus
+  $0.10/oz slippage a side.
+- **Stress:** the vendor spread plus $0.35/oz a side. That is about FOREX.com
+  Canada's gold spread seen in a thin hour ($0.90–1.13 on 2026-12-10).
+- **Entry guards:** entries are skipped while the spread is above $2.00, or
+  when price has already moved $2.00 against the signal within the 10-minute
+  entry window.
+- **Swap:** not charged, because no window crosses the rollover.
+
+**Criteria.** The standard loop rules, unchanged:
+- **Development:** at least 100 trades, base mean net R 95% bootstrap interval
+  above 0, and stress mean above 0.
+- **Validation:** looked at once, and only for development passes. It needs at
+  least 30 trades, with base and stress means above 0.
+- **Holdout:** not opened by this batch.
+- **If neither candidate passes, gold closes the same way FX did.**
+
+**Engine change.** Adding XAUUSD changes `m1.py`, `screener.py`, `candidates.py`
+and `loop.py`, so the engine hash changes. R-01 to R-04 are retired as usual;
+their commits still reproduce them. The C15–C18 rule sources are unchanged.

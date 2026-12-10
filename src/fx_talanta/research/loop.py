@@ -41,6 +41,9 @@ BATCHES = {
     "R-02": (cand.BATCH_R02, macro.FINANCING),
     "R-03": (cand.BATCH_R03, macro.FINANCING),
     "R-04": (cand.BATCH_R04, macro.FINANCING),
+    # Gold session split on an XAUUSD-only registration; fixed swap (never charged,
+    # every window closes before the rollover).
+    "R-06": (cand.BATCH_R06, None),
     # The same frozen candidates re-tested on the 2006-2017 registration (run these
     # batch names only against that registration).
     "R-01E": (cand.BATCH_R01, None),
@@ -52,6 +55,8 @@ CARRY_BATCHES = {"R-05": carry.BATCH_R05}
 # a 252-day volatility median over 20-day windows).
 WARMUP_BY_BATCH = {"R-03": 150, "R-03E": 150, "R-05": 400}
 NOTES = {
+    "R-06": "XAUUSD only (owner trades EUR/USD, USD/JPY and gold); Dukascopy M1 quotes; "
+    "2026 excluded from the registration because 2026 commentary suggested the idea",
     "R-01E": "R-01 candidates unchanged (same hashes), re-tested on 2006-2017 history that "
     "none of them has seen; broker M1 with spreads modeled from the 2022-10 to 2025-07 profile",
     "R-03E": "R-03 candidates unchanged (same hashes), re-tested on 2006-2017 history that "

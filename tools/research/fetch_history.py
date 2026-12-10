@@ -14,7 +14,7 @@ Layout written under --out:
   <source>/<SYMBOL>/<YYYY-MM>.csv.gz   one file per pair-month (deterministic gzip)
   manifest.json                         per-file rows, coverage and SHA-256
 
-Prices are stored as integer points (EURUSD 0.00001, USDJPY 0.001), exactly as
+Prices are stored as integer points (EURUSD 0.00001, USDJPY 0.001, XAUUSD 0.001), as
 Dukascopy publishes them, so no floating-point rounding is introduced.
 
 Examples
@@ -57,6 +57,9 @@ SYMBOLS = {  # points per price unit
     "NZDUSD": 100_000,
     "USDCAD": 100_000,
     "USDCHF": 100_000,
+    # Added for research batch R-06 (gold session split); opt-in. Dukascopy quotes
+    # XAUUSD with three decimals.
+    "XAUUSD": 1_000,
 }
 DEFAULT_SYMBOLS = ("EURUSD", "USDJPY")
 COLUMNS = (

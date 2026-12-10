@@ -248,3 +248,81 @@ def test_excursion_check_scores_direction_symmetrically():
     assert own == {1: True, 2: True, 3: True} and other == {1: False, 2: False, 3: False}
     short_edge, short_own, _ = excursion_check.path_scores(series, 0, 40, -1, 100)
     assert short_edge == -edge and short_own == other
+
+
+@pytest.fixture(scope="module")
+def gold_root(tmp_path_factory):
+    root = tmp_path_factory.mktemp("gold")
+    synthetic_history.write(root, date(2023, 12, 1), date(2024, 5, 31), symbols=("XAUUSD",))
+    return root
+
+
+@pytest.fixture(scope="module")
+def xauusd(gold_root):
+    manifest = json.loads((gold_root / "manifest.json").read_text())
+    return m1.load(gold_root, "XAUUSD", manifest["files"])
+
+
+def _new_york_clock(epoch):
+    moment = datetime.fromtimestamp(epoch, UTC)
+    offset = 4 if macro._us_dst(moment.year, moment.month, moment.day) else 5
+    local = datetime.fromtimestamp(epoch - offset * 3600, UTC)
+    return local.weekday(), local.hour, local.minute
+
+
+def test_r06_gold_windows_sides_and_new_york_times(xauusd):
+    signals = {c.id: c.signals(xauusd) for c in cand.BATCH_R06}
+    assert all(len(v) > 50 for v in signals.values()), {k: len(v) for k, v in signals.items()}
+    assert {s.side for s in signals["C22"]} == {-1}
+    assert {s.side for s in signals["C23"]} == {1}
+    for s in signals["C22"]:
+        weekday, hour, minute = _new_york_clock(s.available_at)
+        assert weekday < 5 and (hour, minute) == (8, 20)
+        assert _new_york_clock(s.exit_at)[1:] == (13, 30)
+    for s in signals["C23"]:
+        weekday, hour, minute = _new_york_clock(s.available_at)
+        assert weekday in (6, 0, 1, 2, 3) and (hour, minute) == (19, 0)
+        assert _new_york_clock(s.exit_at)[1:] == (8, 15)
+
+
+def test_r06_signals_use_only_closed_bars_and_only_gold(xauusd, eurusd):
+    for c in cand.BATCH_R06:
+        assert c.signals(eurusd) == []  # XAUUSD only
+        full = c.signals(xauusd)
+        cut = xauusd.minute[len(xauusd) * 2 // 3]
+        prefix = c.signals(xauusd.slice(xauusd.minute[0], cut))
+        early = [s for s in full if s.available_at <= cut - 86_400]
+        assert [s for s in prefix if s.available_at <= cut - 86_400] == early
+        assert all(s.stop_points > 0 and s.expires_at == s.available_at + 600 for s in full)
+
+
+def test_r06_windows_never_cross_the_rollover(xauusd):
+    for c in cand.BATCH_R06:
+        for costs in (screener.BASE["XAUUSD"], screener.STRESS["XAUUSD"]):
+            result = screener.simulate(xauusd, c.signals(xauusd), costs)
+            assert len(result.trades) > 50
+            assert all(t.nights == 0 and t.financing_r == 0 for t in result.trades)
+            assert all(t.commission_r == 0 for t in result.trades)
+
+
+def test_r06_batch_preregisters_on_a_gold_registration(gold_root, tmp_path):
+    _, folder = registry.register(gold_root, tmp_path, BOUNDS)
+    reg = registry.Registered(folder, gold_root)
+    items, financing = loop.BATCHES["R-06"]
+    body = loop.preregistration(reg, "R-06", items, financing)
+    assert body["symbols"] == ["XAUUSD"] and body["tests"] == 2
+    assert body["costs"]["XAUUSD"]["stress"]["slippage_points_per_side"] == 350
+    assert "2026 excluded" in body["note"] and "financing" not in body
+    assert len({c.freeze() for c in items}) == 2
+    original = cand.HELPERS["C22"]
+    try:
+        cand.HELPERS["C22"] = original[1:]
+        changed = items[0].freeze()
+    finally:
+        cand.HELPERS["C22"] = original
+    assert changed != items[0].freeze()
+
+
+def test_gold_point_value_and_scale():
+    assert m1.SCALES["XAUUSD"] == 1_000
+    assert screener.usd_per_point_per_lot("XAUUSD", 2_000_000) == 0.1
