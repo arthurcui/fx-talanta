@@ -25,6 +25,7 @@ Return to the [documentation index](../README.md).
 - [Multi-year data foundation and M1 screening (R2)](research-screening.md)
 - [Demo plumbing for multi-day trades (plan)](demo-plumbing-plan.md)
 - [Desk check: self-run futures trend-following](futures-trend-desk-check.md)
+- [Desk check: gold (XAUUSD) against retail costs](gold-desk-check.md)
 - [M4 advisor evidence foundation and acceptance](m4-advisor.md)
 - [M4 bounded provider adapter and actual API smoke](m4-provider.md)
 

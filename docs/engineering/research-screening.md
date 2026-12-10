@@ -646,3 +646,8 @@ seen.
 as a possible replacement direction, is in
 [futures-trend-desk-check.md](futures-trend-desk-check.md). Nothing was bought
 or built; it ends in decision gates for the owner.
+
+**Follow-up (2026-12-09, later).** The owner trades only EUR/USD, USD/JPY and
+gold, so the futures desk check is out of scope. A gold desk check is in
+[gold-desk-check.md](gold-desk-check.md): one session-split hypothesis is worth
+a preregistered test; nothing was fetched or registered.

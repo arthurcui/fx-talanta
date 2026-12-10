@@ -1,5 +1,9 @@
 # Desk check: self-run futures trend-following (2026-12-09)
 
+> **Out of scope (owner, 2026-12-09):** the owner trades only EUR/USD, USD/JPY
+> and gold, and does not trade futures. Kept as a record only; see
+> [gold-desk-check.md](gold-desk-check.md).
+
 **Question.** After FX rule research closed (see the status section of
 [research-screening.md](research-screening.md)), could a self-run, diversified
 futures trend-following system at IBKR Canada earn enough after costs to be
