@@ -17,7 +17,6 @@ import argparse
 import itertools
 import json
 from dataclasses import replace
-from math import ceil
 from pathlib import Path
 
 from fx_talanta.research import candidates as cand
@@ -58,18 +57,7 @@ def weekly(daily, symbol, *, min_diff=1.0, lookback=20, stop_atr=3.0, weekday=1,
         # Friday 20 UTC of the same week (as C09) for Tuesday availability; otherwise
         # the same 3 days 20 hours holding window.
         exit_at = at[i] + 3 * DAY + 20 * 3600
-        out.append(
-            screener.Signal(
-                available_at=at[i],
-                side=side,
-                stop_points=ceil(stop_atr * atr[i]),
-                target_points=None,
-                exit_at=exit_at,
-                expires_at=at[i] + 60,
-                reference_bid=close[i],
-                tag="C09x",
-            )
-        )
+        out.append(cand._weekly_signal(at[i], side, atr[i], stop_atr, exit_at, close[i], "C09x"))
     return out
 
 

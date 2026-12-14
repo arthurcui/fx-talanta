@@ -93,11 +93,6 @@ class Journal:
         taken = sizing.lots if lots is None else lots
         if taken <= 0:
             raise ValueError("lots must be positive")
-        per_lot = (
-            sizing.risk / sizing.lots
-            if sizing.lots
-            else ((sizing.stop_pips + sizing.spread_pips) * sizing.pip_value)
-        )
         trade = Trade(
             id=max((t.id for t in trades), default=0) + 1,
             opened_at=(at or datetime.now(UTC)).astimezone(UTC).isoformat(timespec="seconds"),
@@ -107,7 +102,7 @@ class Journal:
             entry=sizing.entry,
             stop=sizing.stop,
             target="" if sizing.target is None else repr(sizing.target),
-            risk=round(per_lot * taken, 2),
+            risk=round(sizing.per_lot * taken, 2),
             pip_value=sizing.pip_value,
             account_currency=sizing.account_currency,
             setup=setup.strip(),

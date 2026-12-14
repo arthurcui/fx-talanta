@@ -179,13 +179,7 @@ def test_entry_signal_matches_b01_at_the_window_close(history):
 
 
 def replace_window(a, shift_ms):
-    return Authorization(
-        **{
-            **a.__dict__,
-            "entry_from_ms": a.entry_from_ms + shift_ms,
-            "issued_ms": a.issued_ms + shift_ms,
-        }
-    )
+    return replace(a, entry_from_ms=a.entry_from_ms + shift_ms, issued_ms=a.issued_ms + shift_ms)
 
 
 def test_entry_prices_are_what_the_driver_expects(tmp_path):

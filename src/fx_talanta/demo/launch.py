@@ -16,8 +16,9 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-EXPERT = re.compile(r"FXTalantaHold_[0-9a-f]{8}\\BoundedDemoEA")
-PRESET = re.compile(r"FXTalantaHold_[0-9a-f]{8}\.set")
+FOLDER = r"FXTalantaHold_[0-9a-f]{8}"  # one run's EA folder and preset name
+EXPERT = re.compile(FOLDER + r"\\BoundedDemoEA")
+PRESET = re.compile(FOLDER + r"\.set")
 SYMBOL = re.compile(r"(EURUSD|USDJPY)[A-Za-z0-9._-]{0,8}")
 
 
@@ -48,13 +49,17 @@ def _chart_text(path):
     return raw.decode("utf-8", errors="replace")
 
 
+def _expert_blocks(data_dir):
+    """Each saved chart of the last profile, with the <expert> blocks it holds."""
+    for chart in sorted((Path(data_dir) / "MQL5/Profiles/Charts").glob("*/*.chr")):
+        yield chart, re.findall(r"<expert>(.*?)</expert>", _chart_text(chart), re.S)
+
+
 def foreign_experts(data_dir, own_folder=None):
     """Experts saved on any chart of the last profile, except the run's own."""
     found = []
-    charts = Path(data_dir) / "MQL5/Profiles/Charts"
-    for chart in sorted(charts.glob("*/*.chr")):
-        text = _chart_text(chart)
-        for block in re.findall(r"<expert>(.*?)</expert>", text, re.S):
+    for chart, blocks in _expert_blocks(data_dir):
+        for block in blocks:
             path = re.search(r"^path=(.*)$", block, re.M)
             name = re.search(r"^name=(.*)$", block, re.M)
             label = (path or name).group(1).strip() if (path or name) else "?"
@@ -69,29 +74,29 @@ def remove_run_charts(data_dir, own_folder):
 
     Without this, the next start would reopen the chart and the EA with it.
     """
-    if not re.fullmatch(r"FXTalantaHold_[0-9a-f]{8}", own_folder):
+    if not re.fullmatch(FOLDER, own_folder):
         raise ValueError("LAUNCH_EXPERT_INVALID")
     removed = []
-    for chart in sorted((Path(data_dir) / "MQL5/Profiles/Charts").glob("*/*.chr")):
-        blocks = re.findall(r"<expert>(.*?)</expert>", _chart_text(chart), re.S)
+    for chart, blocks in _expert_blocks(data_dir):
         if blocks and all(own_folder in block for block in blocks):
             chart.unlink()
             removed.append(f"{chart.parent.name}/{chart.name}")
     return removed
 
 
-LOADED = re.compile(r"expert (\S+) \((\S+),(\S+)\) loaded successfully")
-FAILED = re.compile(r"initializing of (\S+) \((\S+),(\S+)\) failed")
+LOADED = re.compile(r"expert (\S+) \((\S+),\S+\) loaded successfully")
+FAILED = re.compile(r"initializing of (\S+) \((\S+),\S+\) failed")
 
 
 def attach_seen(log_lines, symbol):
     """After a restart: EA loaded on the symbol, and no later initialization failure."""
     state = None
     for line in log_lines:
-        if (m := LOADED.search(line)) and m.group(1) == "BoundedDemoEA" and m.group(2) == symbol:
-            state = "LOADED"
-        elif (m := FAILED.search(line)) and m.group(1) == "BoundedDemoEA" and m.group(2) == symbol:
-            state = "FAILED"
+        for name, pattern in (("LOADED", LOADED), ("FAILED", FAILED)):
+            m = pattern.search(line)
+            if m and m.groups() == ("BoundedDemoEA", symbol):
+                state = name
+                break
     return state
 
 

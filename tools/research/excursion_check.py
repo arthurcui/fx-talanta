@@ -37,7 +37,6 @@ def path_scores(series, j, end, side, stop):
     up = down = 0
     first_up = dict.fromkeys(TARGETS)  # minute index where up >= k * stop
     first_down = dict.fromkeys(TARGETS)
-    up_stop = down_stop = None  # minute index where the move reaches 1R
     for k in range(j, end):
         u = series.bid_high[k] + series.ask_high[k] - entry2
         d = entry2 - series.bid_low[k] - series.ask_low[k]
@@ -47,10 +46,6 @@ def path_scores(series, j, end, side, stop):
                 first_up[t] = k
             if first_down[t] is None and down >= 2 * t * stop:
                 first_down[t] = k
-        if up_stop is None and up >= 2 * stop:
-            up_stop = k
-        if down_stop is None and down >= 2 * stop:
-            down_stop = k
     edge = side * (up - down) / (2 * stop)
 
     def wins(fav_first, adv_stop):
@@ -59,7 +54,8 @@ def path_scores(series, j, end, side, stop):
             for t in TARGETS
         }
 
-    long_wins, short_wins = wins(first_up, down_stop), wins(first_down, up_stop)
+    # A move of 1R against the side is its stop; TARGETS starts at 1R.
+    long_wins, short_wins = wins(first_up, first_down[1]), wins(first_down, first_up[1])
     own, other = (long_wins, short_wins) if side > 0 else (short_wins, long_wins)
     return edge, own, other
 

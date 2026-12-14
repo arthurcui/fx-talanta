@@ -23,12 +23,10 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from fx_talanta.toolkit.market import pair
+from fx_talanta.toolkit.market import NEW_YORK, pair
 
-NEW_YORK = ZoneInfo("America/New_York")
 FRANKFURT = ZoneInfo("Europe/Berlin")
 TOKYO = ZoneInfo("Asia/Tokyo")
-READ_ON = "2026-12-10"
 CALENDAR_THROUGH = date(2027, 12, 17)
 
 
@@ -57,7 +55,9 @@ NFP = (
     "2027-01-08 2027-02-05 2027-03-05 2027-04-02 2027-05-07 2027-06-04 2027-07-02 "
     "2027-08-06 2027-09-03 2027-10-08 2027-11-05 2027-12-03"
 ).split()
-FOMC = "2027-01-27 2027-03-17 2027-04-28 2027-06-09 2027-07-28 2027-09-15 2027-10-27 2027-11-17"
+FOMC = (
+    "2027-01-27 2027-03-17 2027-04-28 2027-06-09 2027-07-28 2027-09-15 2027-10-27 2027-11-17"
+).split()
 ECB = (
     "2026-12-17 2027-02-04 2027-03-18 2027-04-29 2027-06-10 2027-07-22 2027-09-09 "
     "2027-10-28 2027-12-16"
@@ -68,42 +68,34 @@ BOJ = (
 ).split()
 
 
-def _build():
-    out = []
-    for day in CPI:
-        out.append(Event("US CPI", "USD", *_at(day, "08:30", "08:30", NEW_YORK)))
-    for day in NFP:
-        out.append(Event("US jobs report (NFP)", "USD", *_at(day, "08:30", "08:30", NEW_YORK)))
-    for day in FOMC.split():
-        out.append(
-            Event(
-                "FOMC decision and press conference",
-                "USD",
-                *_at(day, "14:00", "15:30", NEW_YORK),
-                "date tentative until confirmed at the previous meeting",
-            )
-        )
-    for day in ECB:
-        out.append(
-            Event(
-                "ECB decision and press conference",
-                "EUR",
-                *_at(day, "14:15", "15:45", FRANKFURT),
-            )
-        )
-    for day in BOJ:
-        out.append(
-            Event(
-                "BoJ decision (no fixed time) and press conference",
-                "JPY",
-                *_at(day, "10:30", "16:30", TOKYO),
-                "announcement time is not fixed; window covers the usual range",
-            )
-        )
-    return tuple(sorted(out, key=lambda e: e.start))
-
-
-EVENTS = _build()
+TENTATIVE = "date tentative until confirmed at the previous meeting"
+UNFIXED = "announcement time is not fixed; window covers the usual range"
+SCHEDULE = (
+    # name, currency, days, local start, local end, zone, note
+    ("US CPI", "USD", CPI, "08:30", "08:30", NEW_YORK, ""),
+    ("US jobs report (NFP)", "USD", NFP, "08:30", "08:30", NEW_YORK, ""),
+    ("FOMC decision and press conference", "USD", FOMC, "14:00", "15:30", NEW_YORK, TENTATIVE),
+    ("ECB decision and press conference", "EUR", ECB, "14:15", "15:45", FRANKFURT, ""),
+    (
+        "BoJ decision (no fixed time) and press conference",
+        "JPY",
+        BOJ,
+        "10:30",
+        "16:30",
+        TOKYO,
+        UNFIXED,
+    ),
+)
+EVENTS = tuple(
+    sorted(
+        (
+            Event(name, ccy, *_at(day, start, end, zone), note)
+            for name, ccy, days, start, end, zone, note in SCHEDULE
+            for day in days
+        ),
+        key=lambda e: e.start,
+    )
+)
 
 
 def load_extra(path):

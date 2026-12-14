@@ -11,7 +11,7 @@ import math
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
-from fx_talanta.toolkit.market import near_rollover, pair
+from fx_talanta.toolkit.market import SWAP_AS_OF, near_rollover, pair
 
 MIN_LOT = 0.01
 LOT_STEP = 0.01
@@ -39,6 +39,11 @@ class Sizing:
     reward_r: float | None = None  # net of spread, in units of the loss at the stop
     breakeven_win_rate: float | None = None
     warnings: list = field(default_factory=list)
+
+    @property
+    def per_lot(self):
+        """Loss at the stop for one lot, spread included, in account currency."""
+        return (self.stop_pips + self.spread_pips) * self.pip_value
 
 
 def size(
@@ -134,7 +139,7 @@ def lines(s: Sizing):
         f"{s.risk_pct_actual:.2f}% of {s.balance:,.2f}; budget {s.risk_pct:g}%)",
         f"  spread cost {s.spread_cost:,.2f} {ccy} = {s.spread_r:.2f}R of the loss at the stop",
         f"  swap per night held {s.swap_per_night:+,.2f} {ccy} "
-        "(Wednesday counts 3; FOREX.com table of 2026-11-30)",
+        f"(Wednesday counts 3; FOREX.com table of {SWAP_AS_OF})",
     ]
     if s.reward_r is not None:
         line = f"  reward {s.reward_r:.2f}R after spread"

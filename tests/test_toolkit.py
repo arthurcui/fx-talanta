@@ -4,7 +4,7 @@ import pytest
 
 from fx_talanta.toolkit import cli, events, limits, sizing, stats
 from fx_talanta.toolkit.journal import Journal
-from fx_talanta.toolkit.market import NEW_YORK, pair, swap_nights, trading_day
+from fx_talanta.toolkit.market import NEW_YORK, pair, trading_day
 
 NOON = datetime(2027, 1, 12, 15, 0, tzinfo=UTC)  # 10:00 New York, no event, no rollover
 
@@ -68,11 +68,7 @@ def test_size_warnings_and_rejections():
         sizing.size("XAUUSD", balance=1, risk_pct=1, entry=2, stop=1)
 
 
-def test_swap_nights_and_trading_day():
-    assert swap_nights(ny(2027, 1, 11, 12), ny(2027, 1, 12, 12)) == 1  # Monday to Tuesday
-    assert swap_nights(ny(2027, 1, 13, 12), ny(2027, 1, 14, 12)) == 3  # Wednesday roll
-    assert swap_nights(ny(2027, 1, 15, 12), ny(2027, 1, 18, 12)) == 1  # over a weekend
-    assert swap_nights(ny(2027, 1, 12, 9), ny(2027, 1, 12, 16)) == 0
+def test_trading_day_starts_at_the_new_york_rollover():
     assert trading_day(ny(2027, 1, 11, 18)).isoformat() == "2027-01-12"
     assert trading_day(ny(2027, 1, 11, 16, 59)).isoformat() == "2027-01-11"
 

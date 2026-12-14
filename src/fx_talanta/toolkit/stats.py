@@ -27,7 +27,7 @@ def _summary(rs, *, seed=20261210, resamples=4000):
             out["t_stat"] = mean / math.sqrt(var / n)
         rng = random.Random(seed)
         means = sorted(sum(rng.choice(rs) for _ in range(n)) / n for _ in range(resamples))
-        out["ci95"] = (means[int(0.025 * resamples)], means[int(0.975 * resamples) - 1])
+        out["ci95"] = (means[int(0.025 * resamples)], means[int(0.975 * resamples)])
     return out
 
 

@@ -26,6 +26,14 @@ def us_dst(epoch_ms):
     return _us_dst(datetime.fromtimestamp(epoch_ms / 1000, UTC))
 
 
+def hold_within_limits(starts_ms, until_ms):
+    """At most MAX_HOLD_MS, and inside one US DST state through the exit grace:
+    the pinned quote-clock offset holds only within one DST state."""
+    return until_ms - starts_ms <= MAX_HOLD_MS and us_dst(starts_ms) == us_dst(
+        until_ms + EXIT_GRACE_MS
+    )
+
+
 @dataclass(frozen=True)
 class QuoteTimePolicy:
     scope: str
@@ -151,10 +159,7 @@ class DemoActivation:
         if type(hold) is not int or hold < 0:
             raise ValueError("DEMO_ACTIVATION_HOLD_INVALID")
         if hold and (
-            hold < self.expires_ms + 60_000
-            or hold - self.starts_ms > MAX_HOLD_MS
-            # The pinned quote-clock offset holds only inside one DST state.
-            or us_dst(self.starts_ms) != us_dst(hold + EXIT_GRACE_MS)
+            hold < self.expires_ms + 60_000 or not hold_within_limits(self.starts_ms, hold)
         ):
             raise ValueError("DEMO_ACTIVATION_HOLD_INVALID")
         record = asdict(self)

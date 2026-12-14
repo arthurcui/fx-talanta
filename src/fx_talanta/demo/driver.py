@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections import Counter
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -103,12 +104,15 @@ class RatchetDriver:
             return Decision("DONE", "POSITION_CLOSED")
         if state.state != "PROTECTED" or state.open_volume <= 0:
             return Decision("WAIT", "ENTRY_NOT_PROTECTED")
-        mine = [
-            w
-            for w in works
-            if w.payload.action in MANAGEMENT
-            and w.payload.message_id == self._id(w.payload.action, self._count(works, w))
-        ]
+        # This driver's own moves and closes: the n-th work of an action for a position
+        # carries the id derived from (action, n).
+        mine, seen = [], Counter()
+        for w in works:
+            p = w.payload
+            if p.action in MANAGEMENT:
+                seen[p.action, p.position_id] += 1
+                if p.message_id == self._id(p.action, seen[p.action, p.position_id]):
+                    mine.append(w)
 
         # Levels the broker holds: the last confirmed move, else the entry's.
         sent = ratchet.initial(self.plan)
@@ -131,10 +135,7 @@ class RatchetDriver:
             if rid not in states or self.points(state.accepted_stop) != self.points(p.stop):
                 return Decision("WAIT", "MOVE_UNCONFIRMED")
             target = self.points(p.target) if p.target is not None else None
-            trigger = target
-            if target is not None and self.plan.ratchet_points is not None:
-                trigger = target - self.plan.side * self.plan.ratchet_points
-            sent = ratchet.Levels(self.points(p.stop), trigger)
+            sent = ratchet.Levels(self.points(p.stop), ratchet.trigger(self.plan, target))
         if self.points(state.accepted_stop) != sent.stop:
             return Decision("HALT", "BROKER_STOP_MISMATCH")
 
@@ -175,16 +176,6 @@ class RatchetDriver:
     @staticmethod
     def _minute(epoch):
         return epoch - epoch % 60
-
-    def _count(self, works, w):
-        """1-based index of ``w`` among earlier works with the same action and entry."""
-        same = [
-            x
-            for x in works
-            if x.payload.action == w.payload.action
-            and x.payload.position_id == w.payload.position_id
-        ]
-        return same.index(w) + 1
 
     def _request(self, move, works, state, snapshot, now_ms, levels):
         p = self.entry.payload

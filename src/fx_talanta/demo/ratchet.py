@@ -74,6 +74,13 @@ def server_target(plan: Plan, levels: Levels) -> int | None:
     return levels.target + plan.side * plan.ratchet_points
 
 
+def trigger(plan: Plan, server: int | None) -> int | None:
+    """The ratchet trigger behind a broker take-profit: the inverse of ``server_target``."""
+    if plan.ratchet_points is None or server is None:
+        return server
+    return server - plan.side * plan.ratchet_points
+
+
 def after_minute(plan: Plan, levels: Levels, best: int) -> Levels:
     """Apply one completed minute. ``best`` is the BID high (long) or ASK low (short)."""
     side, stop, target, steps = plan.side, levels.stop, levels.target, levels.steps

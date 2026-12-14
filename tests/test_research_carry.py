@@ -7,13 +7,8 @@ from datetime import UTC, date, datetime
 import pytest
 
 from fx_talanta.research import carry, loop, m1, registry
+from tests.test_research_loop import BOUNDS, _epoch
 from tools.research import synthetic_history
-
-BOUNDS = {"start": "2024-02-01", "development_end": "2024-04-01", "validation_end": "2024-05-01"}
-
-
-def _epoch(text):
-    return int(datetime.fromisoformat(text).replace(tzinfo=UTC).timestamp())
 
 
 @pytest.fixture(scope="module")

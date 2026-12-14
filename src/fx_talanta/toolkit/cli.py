@@ -107,7 +107,9 @@ def _checks(args, journal, now, out):
     cautions = list(s.warnings)
     hits = events.check(args.pair, now, extra=extra)
     if events.expired(now):
-        cautions.append("event calendar ends 2027-12-17: refresh it before trusting the check")
+        cautions.append(
+            f"event calendar ends {events.CALENDAR_THROUGH}: refresh it before trusting the check"
+        )
     out.append("Scheduled events (30 minutes either side):")
     if not hits:
         out.append("  none")
@@ -166,7 +168,7 @@ def main(argv=None):
                 f"no scheduled events in the next {args.days} days"
             ]
             if events.expired(now):
-                out.append("WARNING: event calendar ends 2027-12-17; refresh it")
+                out.append(f"WARNING: event calendar ends {events.CALENDAR_THROUGH}; refresh it")
         elif args.command == "list":
             trades = [t for t in journal.load() if t.is_open or not args.open]
             for t in trades:

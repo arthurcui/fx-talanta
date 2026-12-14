@@ -17,7 +17,6 @@ from zoneinfo import ZoneInfo
 NEW_YORK = ZoneInfo("America/New_York")
 LOT = 100_000
 SWAP_AS_OF = "2026-11-30"
-SPREAD_WINDOW = "2024-07-01 to 2025-06-30"
 
 
 @dataclass(frozen=True)
@@ -70,21 +69,6 @@ def near_rollover(moment, minutes=60):
     local = moment.astimezone(NEW_YORK)
     rollover = local.replace(hour=17, minute=0, second=0, microsecond=0)
     return abs(local - rollover) <= timedelta(minutes=minutes)
-
-
-def swap_nights(opened, closed):
-    """FOREX-style swap nights between two moments: each 17:00 New York crossed on a
-    weekday counts once, Wednesday counts three times (weekend roll)."""
-    start, end = opened.astimezone(NEW_YORK), closed.astimezone(NEW_YORK)
-    roll = start.replace(hour=17, minute=0, second=0, microsecond=0)
-    if roll <= start:
-        roll += timedelta(days=1)
-    nights = 0
-    while roll <= end:
-        if roll.weekday() < 5:
-            nights += 3 if roll.weekday() == 2 else 1
-        roll += timedelta(days=1)
-    return nights
 
 
 def trading_day(moment: datetime):

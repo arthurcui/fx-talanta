@@ -22,20 +22,19 @@ bounded coordinator with a full capture and risk evaluation.
 
 from __future__ import annotations
 
-import hashlib
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
 
 from fx_talanta.demo import ratchet
-from fx_talanta.demo.activation import EXIT_GRACE_MS, MAX_HOLD_MS, us_dst
+from fx_talanta.demo.activation import EXIT_GRACE_MS, hold_within_limits
 from fx_talanta.demo.driver import Bar, Decision, RatchetDriver
 from fx_talanta.research import b01_screen
 from fx_talanta.research.baseline import VERSION
 from fx_talanta.research.m1 import SCALES, Series
 from fx_talanta.research.screener import Signal
 from fx_talanta.safety.risk import SafetyInput
-from fx_talanta.shadow.wire import hex64
+from fx_talanta.shadow.wire import digest, hex64
 from fx_talanta.shadow.work import parse_work
 
 DAY_MS = 86_400_000
@@ -110,9 +109,7 @@ class Authorization:
         until = self.management_until_ms
         if not managed_hours(self.hold_until_ms) or not managed_hours(until + EXIT_GRACE_MS):
             raise ValueError("AUTHORIZATION_HOLD_ENDS_OUTSIDE_MARKET_HOURS")
-        if until - self.entry_from_ms > MAX_HOLD_MS or us_dst(self.entry_from_ms) != us_dst(
-            until + EXIT_GRACE_MS
-        ):
+        if not hold_within_limits(self.entry_from_ms, until):
             raise ValueError("AUTHORIZATION_HOLD_CROSSES_DST_OR_LIMIT")
 
     @property
@@ -285,7 +282,7 @@ class DayRoll:
             or not 0 <= now_ms - midnight <= self.window_ms
         ):
             return "ROLL_EVIDENCE_MISSING"
-        evidence = hashlib.sha256((previous[2] + evidence_hash).encode()).hexdigest()
+        evidence = digest(previous[2] + evidence_hash)
         self.coordinator.reconcile(
             f"day-roll/{moment.date().isoformat()}",
             evidence_hash=evidence,

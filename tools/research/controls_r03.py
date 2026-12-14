@@ -50,21 +50,15 @@ def run(reg):
                     financing=macro.FINANCING["base"],
                 )
                 m = screener.metrics(result.trades)
+                n = max(len(result.trades), 1)
                 row[label] = {
                     "trades": m["trades"],
                     "mean_net_r": round(m.get("mean_net_r", 0.0), 4),
                     "ci95": [round(x, 4) for x in m.get("mean_net_r_ci95", (0.0, 0.0))],
-                    "mean_gross_r": round(
-                        sum(t.gross_r for t in result.trades) / max(len(result.trades), 1), 4
-                    ),
-                    "mean_financing_r": round(
-                        sum(t.financing_r for t in result.trades) / max(len(result.trades), 1), 4
-                    ),
+                    "mean_gross_r": round(m.get("mean_gross_r", 0.0), 4),
+                    "mean_financing_r": round(sum(t.financing_r for t in result.trades) / n, 4),
                     "mean_hold_days": round(
-                        sum(t.exit_at - t.entry_at for t in result.trades)
-                        / max(len(result.trades), 1)
-                        / 86_400,
-                        2,
+                        sum(t.exit_at - t.entry_at for t in result.trades) / n / 86_400, 2
                     ),
                 }
             rows.append(row)
