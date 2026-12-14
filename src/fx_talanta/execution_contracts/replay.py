@@ -3,6 +3,7 @@
 from decimal import Decimal
 
 from fx_talanta.domain.ea_protocol import Envelope, ExecutionRequest
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 
 
 class ReferenceInbox:
@@ -75,7 +76,7 @@ class ReferenceInbox:
         if (
             not isinstance(clock_uncertainty_ms, Decimal)
             or not clock_uncertainty_ms.is_finite()
-            or not 0 <= clock_uncertainty_ms <= 100
+            or not 0 <= clock_uncertainty_ms <= MAX_CLOCK_ERROR_MS
         ):
             return self._record(envelope, "CLOCK_UNCERTAIN")
         uncertainty = clock_uncertainty_ms / 1000

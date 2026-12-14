@@ -107,7 +107,7 @@ public:
       if(reason!="OK" || !port.Immediate(w,risk,c) || !port.Enabled())
       { string why=reason!="OK" ? reason : "FINAL_BARRIER_REFUSED"; gateway.AbortBeforeCall(index,why); if(!port.NoMutation(w))return "PROTECTION_JOURNAL_UNAVAILABLE";return why; }
       request.volume=(double)lots/1e8;
-      if(w.action=="TIGHTEN_STOP") request.tp=c.accepted_target;
+      if(w.action=="TIGHTEN_STOP") request.tp=FxManagedTarget(w,c);
       MqlTradeResult result={}; bool sent=port.Send(request,result);
       bool accepted=sent && (result.retcode==TRADE_RETCODE_DONE || result.retcode==TRADE_RETCODE_DONE_PARTIAL || result.retcode==TRADE_RETCODE_PLACED);
       if(!gateway.Result(index,accepted,result.order,"RETCODE_"+IntegerToString(result.retcode))) return "JOURNAL_UNAVAILABLE";

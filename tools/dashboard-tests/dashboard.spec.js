@@ -78,7 +78,7 @@ test("desktop: channels, cited advisor, filters, safe calendar failure", async (
     "NEWS_COVERAGE_INCOMPLETE",
   );
   const ics =
-    "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:ui-test\r\nDTSTART:20261206T133000Z\r\nSUMMARY:Employment Situation\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
+    "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nUID:ui-test\r\nDTSTART:20361205T133000Z\r\nSUMMARY:Employment Situation\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n";
   await page.locator("#ics").setInputFiles({
     name: "bls.ics",
     mimeType: "text/calendar",

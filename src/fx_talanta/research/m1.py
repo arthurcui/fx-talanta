@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 SCHEMA = "fx-talanta-m1-history/1"
-SCALES = {"EURUSD": 100_000, "USDJPY": 1_000}
+SCALES = {"EURUSD": 100_000, "USDJPY": 1_000, "XAUUSD": 1_000}
 PRICE_FIELDS = (
     "bid_open",
     "bid_high",

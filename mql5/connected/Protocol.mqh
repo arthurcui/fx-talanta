@@ -1,5 +1,6 @@
 #ifndef FX_CONNECTED_PROTOCOL
 #define FX_CONNECTED_PROTOCOL
+#include "../safety/ClockLimit.mqh"
 #include "../shadow/Protocol.mqh"
 #include "Clock.mqh"
 bool CoSigned(string value)
@@ -37,12 +38,12 @@ bool CoObservation(string raw,string scope,string binding,string &f[])
       !CoCodes(f[11]) || f[12]!=binding || !CoSigned(f[13])) return false;
    long measured=StringToInteger(f[5]),expires=StringToInteger(f[6]);
    return measured>0 && expires>measured && expires-measured<=60000 &&
-      StringToInteger(f[7])<=100 && StringToInteger(f[10])>0 && MathAbs(StringToInteger(f[13]))<=50400000;
+      StringToInteger(f[7])<=FX_MAX_CLOCK_ERROR_MS && StringToInteger(f[10])>0 && MathAbs(StringToInteger(f[13]))<=50400000;
 }
 string CoReceipt(string observation,string scope,string binding,long now,int error,long native_tick)
 {
    string f[];
-   if(!CoObservation(observation,scope,binding,f) || now<StringToInteger(f[5]) || error<0 || error>100 || native_tick<0) return "";
+   if(!CoObservation(observation,scope,binding,f) || now<StringToInteger(f[5]) || error<0 || error>FX_MAX_CLOCK_ERROR_MS || native_tick<0) return "";
    long source_error=(long)MathMax(error,StringToInteger(f[7]));
    long source_age=now-StringToInteger(f[10])+source_error;
    long native_age=native_tick==0 ? -1 : now-native_tick+error;

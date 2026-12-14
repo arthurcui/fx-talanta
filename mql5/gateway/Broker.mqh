@@ -108,7 +108,7 @@ string FxPrepare(const FxWork &w,const FxContext &c,const long lots,MqlTradeRequ
    else if(w.action=="TIGHTEN_STOP")
    {
       request.action=TRADE_ACTION_SLTP; request.position=w.position; request.sl=(double)w.stop/100000000;
-      request.tp=c.accepted_target; // Tightening cannot remove or silently change the existing target.
+      request.tp=FxManagedTarget(w,c); // Never removed; only an explicit target moves it.
    }
    else if(w.action=="CANCEL") { request.action=TRADE_ACTION_REMOVE; request.order=w.order; }
    else return "UNSUPPORTED_ACTION";
@@ -156,7 +156,8 @@ bool FxReconcile(FxGateway &gateway)
       if(e.work.action=="TIGHTEN_STOP")
       {
          if(PositionSelectByTicket(e.work.position) && PositionGetInteger(POSITION_MAGIC)==(long)FX_MAGIC &&
-            MathAbs(PositionGetDouble(POSITION_SL)-(double)e.work.stop/100000000)<0.000000005)
+            MathAbs(PositionGetDouble(POSITION_SL)-(double)e.work.stop/100000000)<0.000000005 &&
+            (e.work.target==0 || MathAbs(PositionGetDouble(POSITION_TP)-(double)e.work.target/100000000)<0.000000005))
             if(!gateway.Reconcile(n,true,0,0,0,0,e.work.position,0,true)) return false;
          continue;
       }

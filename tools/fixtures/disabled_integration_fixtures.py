@@ -5,6 +5,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+from fx_talanta.safety.clock_limit import LEGACY_CLOCK_ERROR_MS
 from fx_talanta.shadow.work import assess, parse_receipt, parse_work, scope_for
 from tools.fixtures.shadow_fixtures import ACCOUNT, CLIENT, KEY, POLICY, RELEASE, cases
 
@@ -51,11 +52,12 @@ def compare(folder):
         if row[:2] != [name, "1"]:
             raise ValueError("NATIVE_RECEIVE_FAILED:" + name)
         native = bytes.fromhex(row[2]).decode()
-        parse_receipt(native, work)
-        if native != assess(work, now, error):
+        parse_receipt(native, work, clock_limit_ms=LEGACY_CLOCK_ERROR_MS)
+        if native != assess(work, now, error, clock_limit_ms=LEGACY_CLOCK_ERROR_MS):
             # Numeric equality was already checked independently; native decimal
             # formatting may omit trailing zeros. Compare all non-volume fields.
-            a, b = native.split("\t"), assess(work, now, error).split("\t")
+            a = native.split("\t")
+            b = assess(work, now, error, clock_limit_ms=LEGACY_CLOCK_ERROR_MS).split("\t")
             if a[:7] + a[8:] != b[:7] + b[8:]:
                 raise ValueError("NATIVE_PARITY:" + name)
     checks = [r.split("\t") for r in (folder / "disabled-checks.tsv").read_text().splitlines()]

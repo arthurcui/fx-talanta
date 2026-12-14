@@ -14,6 +14,7 @@ from pathlib import Path
 from uuid import UUID
 
 from fx_talanta.connected_shadow.authority import PeerCheckpoint
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.wire import digest, hex64, integer
 
 MAX_JOURNAL = 8_000_000
@@ -76,7 +77,7 @@ def _observation(work, scope, binding_hash):
         sequence < 1
         or measured < 1
         or not 0 < expires - measured <= 60000
-        or error > 100
+        or error > MAX_CLOCK_ERROR_MS
         or tick < 1
         or f[8] not in {"EURUSD", "USDJPY"}
         or not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}", f[9])
@@ -95,7 +96,7 @@ def _receipt(receipt, work, scope, binding_hash):
     if len(r) != 12 or r[0] != "connected-hold/1" or r[11] != "0":
         raise ValueError("NATIVE_RECEIPT_SCHEMA")
     now, error, tick = (integer(r[i]) for i in (4, 5, 7))
-    if now < int(f[5]) or error > 100:
+    if now < int(f[5]) or error > MAX_CLOCK_ERROR_MS:
         raise ValueError("NATIVE_RECEIPT_CLOCK")
     source_error = max(error, int(f[7]))
     source_age = now - int(f[10]) + source_error

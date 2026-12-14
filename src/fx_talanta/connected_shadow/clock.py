@@ -6,8 +6,10 @@ clock. GetTickCount64 has OS timer granularity, so the fixed 32 ms guard is an
 explicit conservative counter assumption; fixture parity does not qualify a host.
 """
 
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
+
 MAX_VALUE = 9_000_000_000_000_000
-MAX_ERROR_MS = 100
+MAX_ERROR_MS = MAX_CLOCK_ERROR_MS
 LIFETIME_MS = 5000
 TIMER_GUARD_MS = 32
 DRIFT_PPM = 100

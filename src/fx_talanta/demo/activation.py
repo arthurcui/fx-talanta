@@ -8,11 +8,30 @@ There is no HTTP activation endpoint or provider-qualification override.
 
 from copy import deepcopy
 from dataclasses import asdict, dataclass
+from datetime import UTC, datetime
 
 from fx_talanta.connected_shadow.inputs import canonical_hash
 from fx_talanta.demo.acceptance_budget import AcceptanceBudget, hex64
+from fx_talanta.research.screener import _us_dst
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.store import canonical
 from fx_talanta.shadow.wire import digest
+
+# Multi-day hold (holding policy 2026-11-30): management after the entry window.
+MAX_HOLD_MS = 14 * 86_400_000
+EXIT_GRACE_MS = 600_000  # management stays valid this long after the hold ends
+
+
+def us_dst(epoch_ms):
+    return _us_dst(datetime.fromtimestamp(epoch_ms / 1000, UTC))
+
+
+def hold_within_limits(starts_ms, until_ms):
+    """At most MAX_HOLD_MS, and inside one US DST state through the exit grace:
+    the pinned quote-clock offset holds only within one DST state."""
+    return until_ms - starts_ms <= MAX_HOLD_MS and us_dst(starts_ms) == us_dst(
+        until_ms + EXIT_GRACE_MS
+    )
 
 
 @dataclass(frozen=True)
@@ -41,7 +60,7 @@ class QuoteTimePolicy:
     def age_upper(self, raw_tick_ms, now_ms, error_ms):
         if (
             any(type(x) is not int for x in (raw_tick_ms, now_ms, error_ms))
-            or not 0 <= error_ms <= 100
+            or not 0 <= error_ms <= MAX_CLOCK_ERROR_MS
             or now_ms - error_ms < self.starts_ms
             or now_ms + error_ms >= self.expires_ms
             or raw_tick_ms - self.offset_ms > now_ms - error_ms
@@ -105,6 +124,9 @@ class DemoActivation:
     operating_evidence: str
     starts_ms: int
     expires_ms: int
+    # 0: the original campaign-end close. Otherwise the EA keeps managing (stop
+    # moves and closes, no entries) until this time, then closes.
+    management_until_ms: int = 0
 
     def validate(self, budget, release, policy):
         if (
@@ -133,24 +155,35 @@ class DemoActivation:
             or self.time_policy.expires_ms < self.expires_ms + 60_000
         ):
             raise ValueError("DEMO_ACTIVATION_BINDING_INVALID")
-        return digest(canonical(asdict(self)))
+        hold = self.management_until_ms
+        if type(hold) is not int or hold < 0:
+            raise ValueError("DEMO_ACTIVATION_HOLD_INVALID")
+        if hold and (
+            hold < self.expires_ms + 60_000 or not hold_within_limits(self.starts_ms, hold)
+        ):
+            raise ValueError("DEMO_ACTIVATION_HOLD_INVALID")
+        record = asdict(self)
+        if not hold:
+            record.pop("management_until_ms")  # unchanged digest for v1 activations
+        return digest(canonical(record))
 
     def entry_open(self, now, error=0):
         return (
             type(now) is int
             and type(error) is int
-            and 0 <= error <= 100
+            and 0 <= error <= MAX_CLOCK_ERROR_MS
             and self.starts_ms <= now - error
             and now + error < self.expires_ms
         )
 
     def native_manifest(self):
         # Trusted deployment file; never accepted from the HTTP work channel.
+        hold = (self.management_until_ms,) if self.management_until_ms else ()
         return "\t".join(
             map(
                 str,
                 (
-                    "BOUNDED_DEMO_ACTIVATION_1",
+                    "BOUNDED_DEMO_ACTIVATION_2" if hold else "BOUNDED_DEMO_ACTIVATION_1",
                     self.scope,
                     self.release,
                     self.policy,
@@ -161,6 +194,7 @@ class DemoActivation:
                     self.expires_ms,
                     self.time_policy.offset_ms,
                     self.time_policy.expires_ms,
+                    *hold,
                 ),
             )
         )

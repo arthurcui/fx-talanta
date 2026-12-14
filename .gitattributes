@@ -13,3 +13,5 @@ tests/fixtures/demo-closeout/*.txt -text
 tests/fixtures/demo-closeout/required-checks.json -text whitespace=cr-at-eol
 
 tests/fixtures/demo-closeout-clock-loss/* -text whitespace=cr-at-eol
+tests/fixtures/demo-ratchet/* -text whitespace=cr-at-eol
+tests/fixtures/demo-hold/* -text whitespace=cr-at-eol

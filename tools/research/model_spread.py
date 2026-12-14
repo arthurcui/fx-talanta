@@ -93,12 +93,24 @@ def model_rows(rows, spreads):
     return out, modeled
 
 
-def derive(src, out, source="mt5", cutoff="2022-10-01", start="2022-10-01", end="2025-07-01"):
+def derive(
+    src,
+    out,
+    source="mt5",
+    cutoff="2022-10-01",
+    start="2022-10-01",
+    end="2025-07-01",
+    profile_src=None,
+):
+    """``profile_src`` (default ``src``) is the folder whose spreads form the profile,
+    for histories such as 2005-2017 broker bars that carry no spreads at all."""
     src, out = Path(src), Path(out)
+    profile_src = src if profile_src is None else Path(profile_src)
     if out.exists() and any(out.iterdir()):
         raise SystemExit(f"{out} is not empty; choose a new folder")
     manifest = json.loads((src / "manifest.json").read_text())
-    spreads = profile(src, manifest, source, start, end)
+    profile_manifest = json.loads((profile_src / "manifest.json").read_text())
+    spreads = profile(profile_src, profile_manifest, source, start, end)
     files = {}
     for key, entry in sorted(manifest["files"].items()):
         target = out / key
@@ -126,6 +138,9 @@ def derive(src, out, source="mt5", cutoff="2022-10-01", start="2022-10-01", end=
             "modeled_source": source,
             "modeled_before": cutoff,
             "profile_window": [start, end],
+            "profile_manifest_sha256": hashlib.sha256(
+                (profile_src / "manifest.json").read_bytes()
+            ).hexdigest(),
             "profile_points": spreads,
             "rule": "ask = bid + median(spread | symbol, UTC hour) where ask_close <= bid_close",
         },
@@ -144,9 +159,16 @@ def main(argv=None):
     p.add_argument("--cutoff", default="2022-10-01", help="model files starting before this")
     p.add_argument("--profile-start", default="2022-10-01")
     p.add_argument("--profile-end", default="2025-07-01", help="keep at or before the holdout")
+    p.add_argument("--profile-src", help="folder whose spreads form the profile (default --src)")
     args = p.parse_args(argv)
     derived = derive(
-        args.src, args.out, args.source, args.cutoff, args.profile_start, args.profile_end
+        args.src,
+        args.out,
+        args.source,
+        args.cutoff,
+        args.profile_start,
+        args.profile_end,
+        args.profile_src,
     )
     modeled = sum(e.get("modeled_rows", 0) for e in derived["files"].values())
     print(f"Modeled {modeled:,} rows; profile points by UTC hour:")

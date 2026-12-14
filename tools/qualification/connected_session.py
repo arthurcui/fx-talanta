@@ -31,6 +31,7 @@ from fx_talanta.connected_shadow.listener import listener
 from fx_talanta.connected_shadow.service import PATH, ConnectedApplication, Service
 from fx_talanta.observer.contracts import Binding
 from fx_talanta.observer.mt5 import SDKClock
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.store import PostgresStore
 from fx_talanta.shadow.work import scope_for
 from tools.qualification.connected_capture import safe_reason
@@ -156,7 +157,7 @@ class ClockSlot:
         now, error = self.clock.read()
         if now < self.last_now:
             raise ValueError("HOST_CLOCK_REGRESSION")
-        if not 0 <= error <= 100:
+        if not 0 <= error <= MAX_CLOCK_ERROR_MS:
             raise ValueError("HOST_CLOCK_UNVERIFIED")
         self.last_now = now
         return now, error

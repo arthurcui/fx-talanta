@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 import pytest
 
 from fx_talanta.connected_shadow.host_clock import HostClock
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 
 NOW = 1_767_614_400_000
 MS = 1_000_000
@@ -30,7 +31,7 @@ def test_bracketed_scheduling_delay_increases_error_without_false_clock_step():
 
 def test_oversized_sample_is_delayed_not_evidence_of_clock_change():
     wall = iter((NOW * MS, (NOW + 100) * MS))
-    mono = iter((0, 0, 100 * MS, 300 * MS))
+    mono = iter((0, 0, 100 * MS, (100 + 2 * MAX_CLOCK_ERROR_MS) * MS))
     clock = HostClock(report(), wall=lambda: next(wall), monotonic=lambda: next(mono))
     with pytest.raises(ValueError, match="SAMPLE_DELAYED"):
         clock.read()

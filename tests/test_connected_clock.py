@@ -1,6 +1,7 @@
 import pytest
 
-from fx_talanta.connected_shadow.clock import ShadowClock
+from fx_talanta.connected_shadow.clock import TIMER_GUARD_MS, ShadowClock
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS as LIMIT
 
 STAMP = 1_800_000_000_000
 
@@ -19,9 +20,9 @@ def test_authenticated_time_interval_includes_rtt_and_counter_granularity():
 
 def test_exact_error_and_lifetime_boundaries_do_not_extend():
     c = ShadowClock()
-    assert c.sync(STAMP, 68, 100, 100)
-    assert c.now(100) == (STAMP, 100)
-    assert c.now(101) is None  # Drift allowance breaches 100 ms.
+    assert c.sync(STAMP, LIMIT - TIMER_GUARD_MS, 100, 100)
+    assert c.now(100) == (STAMP, LIMIT)
+    assert c.now(101) is None  # Drift allowance breaches the clock limit.
     assert c.reason == "CLOCK_EXPIRED"
     assert c.sync(STAMP + 1, 10, 101, 101)
     assert c.now(5100) == (STAMP + 5000, 43)
@@ -32,8 +33,8 @@ def test_exact_error_and_lifetime_boundaries_do_not_extend():
 @pytest.mark.parametrize(
     "values",
     [
-        (STAMP, 69, 1, 1),
-        (STAMP, 0, 1, 138),
+        (STAMP, LIMIT - TIMER_GUARD_MS + 1, 1, 1),
+        (STAMP, LIMIT // 2, 1, LIMIT - 60),
         (STAMP, 0, 1, 2002),
         (STAMP, -1, 1, 1),
         (STAMP, 0, 2, 1),

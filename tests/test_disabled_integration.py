@@ -9,6 +9,7 @@ from fx_talanta.connected_shadow.authority import Authority
 from fx_talanta.connected_shadow.inputs import GROUPS, canonical_hash
 from fx_talanta.integration.coordinator import Coordinator
 from fx_talanta.integration.inputs import assemble, load_context
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.safety.control import LossState, Protection
 from fx_talanta.shadow.store import SQLiteStore
 from fx_talanta.shadow.wire import Frame, digest
@@ -180,7 +181,7 @@ def test_clock_sync_requires_evidence_and_is_nonce_bound(tmp_path):
     response = call(c, payload="disabled-sync/1")
     assert response.payload == f"disabled-clock/1\t{NOW}\t10"
     assert call(c, payload="disabled-sync/1") == response
-    c.clock_error_ms = 1000
+    c.clock_error_ms = MAX_CLOCK_ERROR_MS + 1
     with pytest.raises(ValueError, match="CLOCK_EVIDENCE_REQUIRED"):
         call(c, payload="disabled-sync/1", nonce="b" * 64)
 

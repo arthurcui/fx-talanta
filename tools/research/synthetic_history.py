@@ -14,9 +14,18 @@ from pathlib import Path
 
 from tools.research import fetch_history as fh
 
-START_POINTS = {"EURUSD": 110_000, "USDJPY": 140_000}
-BASE_SPREAD = {"EURUSD": 6, "USDJPY": 8}
-STEP = {"EURUSD": 4.0, "USDJPY": 5.0}  # points per minute, standard deviation
+START_POINTS = {
+    "EURUSD": 110_000,
+    "USDJPY": 140_000,
+    "GBPUSD": 127_000,
+    "AUDUSD": 67_000,
+    "NZDUSD": 61_000,
+    "USDCAD": 135_000,
+    "USDCHF": 90_000,
+    "XAUUSD": 2_000_000,
+}
+BASE_SPREAD = {"EURUSD": 6, "USDJPY": 8, "GBPUSD": 9, "AUDUSD": 8, "XAUUSD": 300}
+STEP = {"EURUSD": 4.0, "USDJPY": 5.0, "XAUUSD": 150.0}  # points per minute, standard deviation
 
 
 def trading(moment):
@@ -46,10 +55,10 @@ def generate(symbol, start, end, seed, persistence=0.999):
             drift = persistence * drift + (rng.gauss(0, 0.02) if persistence else 0.0)
             path = [price]
             for _ in range(4):
-                path.append(path[-1] + rng.gauss(drift, STEP[symbol] / 2))
+                path.append(path[-1] + rng.gauss(drift, STEP.get(symbol, 4.0) / 2))
             o, c = round(path[0]), round(path[-1])
             h, lo = round(max(path)), round(min(path))
-            spread = BASE_SPREAD[symbol] + rng.randint(0, 3)
+            spread = BASE_SPREAD.get(symbol, 10) + rng.randint(0, 3)
             if 21 <= moment.hour < 23:
                 spread *= 4
             minute = int(moment.timestamp())

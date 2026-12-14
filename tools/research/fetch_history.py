@@ -14,7 +14,7 @@ Layout written under --out:
   <source>/<SYMBOL>/<YYYY-MM>.csv.gz   one file per pair-month (deterministic gzip)
   manifest.json                         per-file rows, coverage and SHA-256
 
-Prices are stored as integer points (EURUSD 0.00001, USDJPY 0.001), exactly as
+Prices are stored as integer points (EURUSD 0.00001, USDJPY 0.001, XAUUSD 0.001), as
 Dukascopy publishes them, so no floating-point rounding is introduced.
 
 Examples
@@ -48,7 +48,20 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 SCHEMA = "fx-talanta-m1-history/1"
-SYMBOLS = {"EURUSD": 100_000, "USDJPY": 1_000}  # points per price unit
+SYMBOLS = {  # points per price unit
+    "EURUSD": 100_000,
+    "USDJPY": 1_000,
+    # Added for research batch R-05 (carry across eight currencies); opt-in.
+    "GBPUSD": 100_000,
+    "AUDUSD": 100_000,
+    "NZDUSD": 100_000,
+    "USDCAD": 100_000,
+    "USDCHF": 100_000,
+    # Added for research batch R-06 (gold session split); opt-in. Dukascopy quotes
+    # XAUUSD with three decimals.
+    "XAUUSD": 1_000,
+}
+DEFAULT_SYMBOLS = ("EURUSD", "USDJPY")
 COLUMNS = (
     "minute_utc",
     "bid_open",
@@ -292,13 +305,19 @@ class MetaTrader5Source:
 
 
 def us_dst(moment):
-    """US daylight saving: second Sunday of March 07:00 UTC to first Sunday of November."""
+    """US daylight saving, 02:00 local: from 2007 the second Sunday of March to the
+    first Sunday of November; before 2007 the first Sunday of April to the last
+    Sunday of October."""
     year = moment.year
-    march = datetime(year, 3, 8, 7, tzinfo=UTC)
-    march += timedelta((6 - march.weekday()) % 7)
-    november = datetime(year, 11, 1, 6, tzinfo=UTC)
-    november += timedelta((6 - november.weekday()) % 7)
-    return march <= moment < november
+    if year >= 2007:
+        start = datetime(year, 3, 8, 7, tzinfo=UTC)
+        end = datetime(year, 11, 1, 6, tzinfo=UTC)
+    else:
+        start = datetime(year, 4, 1, 7, tzinfo=UTC)
+        end = datetime(year, 10, 25, 6, tzinfo=UTC)
+    start += timedelta((6 - start.weekday()) % 7)
+    end += timedelta((6 - end.weekday()) % 7)
+    return start <= moment < end
 
 
 def configure_network(ipv4, proxy):
@@ -464,9 +483,9 @@ def run(args, source):
     return True
 
 
-def self_check(source):
+def self_check(source, symbols=DEFAULT_SYMBOLS):
     day = date(2024, 1, 3)
-    for symbol in SYMBOLS:
+    for symbol in symbols:
         rows = source.month(symbol, day, day)
         if rows is None:
             raise SystemExit(f"self-check: could not download {symbol} {day}; try again later")
@@ -488,7 +507,7 @@ def parse_args(argv):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     p.add_argument("--out", required=True, help="output folder (created if missing)")
     p.add_argument("--source", choices=("dukascopy", "mt5"), default="dukascopy")
-    p.add_argument("--symbols", nargs="+", choices=sorted(SYMBOLS), default=sorted(SYMBOLS))
+    p.add_argument("--symbols", nargs="+", choices=sorted(SYMBOLS), default=list(DEFAULT_SYMBOLS))
     p.add_argument("--start", type=date.fromisoformat, default=date(2018, 1, 1))
     p.add_argument("--end", type=date.fromisoformat, default=yesterday)
     p.add_argument("--workers", type=int, default=1, help="parallel requests (dukascopy)")
@@ -524,7 +543,7 @@ def main(argv=None):
         mapping = dict(item.split("=", 1) for item in args.mt5_symbol)
         source = MetaTrader5Source(args.server_tz, args.server_utc_offset, mapping, args.mt5_path)
     if args.self_check:
-        self_check(source)
+        self_check(source, args.symbols)
     else:
         if not run(args, source):
             sys.exit(2)

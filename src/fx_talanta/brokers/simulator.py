@@ -190,7 +190,22 @@ class Simulator:
                 or (position.side == "SELL" and stop > position.stop)
             ):
                 return reject("stop widening forbidden")
-            updated = position.model_copy(update={"stop": stop, "version": position.version + 1})
+            target = position.target
+            if request.target is not None:
+                # A ratchet may move the take-profit further in the trade's favour,
+                # never nearer and never off the position.
+                room = request.target - q.bid if position.side == "BUY" else q.ask - request.target
+                if room < spec.minimum_stop:
+                    return reject("invalid target distance")
+                if position.target is not None and (
+                    (position.side == "BUY" and request.target < position.target)
+                    or (position.side == "SELL" and request.target > position.target)
+                ):
+                    return reject("target may only move in the trade's favour")
+                target = request.target
+            updated = position.model_copy(
+                update={"stop": stop, "target": target, "version": position.version + 1}
+            )
         else:
             if (
                 request.volume <= 0

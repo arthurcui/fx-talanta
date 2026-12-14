@@ -2,6 +2,7 @@
 #property version "1.00"
 #include "DisabledKernel.mqh"
 #include "../connected/HighResolutionClock.mqh"
+#include "../safety/ClockLimit.mqh"
 input bool EnableDisabledGateway=false;
 input bool BootstrapNewJournal=false;
 input string RetainedJournalTip="";
@@ -71,7 +72,7 @@ void OnTimer()
    {
       string f[];
       ok=response_op=="WORK" && StringSplit(response,'\t',f)==3 && f[0]=="disabled-clock/1" &&
-         FxInteger(f[1]) && FxInteger(f[2]) && StringToInteger(f[2])<=100 &&
+         FxInteger(f[1]) && FxInteger(f[2]) && StringToInteger(f[2])<=FX_MAX_CLOCK_ERROR_MS &&
          bounded_clock.SyncUs(StringToInteger(f[1]),(int)StringToInteger(f[2]),sent,received);
       if(ok) synced=GetTickCount64();
    }

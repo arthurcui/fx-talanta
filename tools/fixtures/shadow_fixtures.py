@@ -8,6 +8,7 @@ from uuid import UUID
 
 from fx_talanta.domain.ea_protocol import Envelope, ExecutionRequest
 from fx_talanta.domain.models import Environment
+from fx_talanta.safety.clock_limit import LEGACY_CLOCK_ERROR_MS
 from fx_talanta.safety.risk import SafetyInput
 from fx_talanta.shadow.wire import Frame
 from fx_talanta.shadow.work import assess, parse_receipt, project, scope_for, snapshot_hash
@@ -83,8 +84,8 @@ def compare(folder):
     results = []
     for row, (name, value, now, error) in zip(rows, expected, strict=True):
         receipt = bytes.fromhex(row[1]).decode("ascii")
-        native = parse_receipt(receipt, value)
-        python = assess(value, now, error).split("\t")
+        native = parse_receipt(receipt, value, clock_limit_ms=LEGACY_CLOCK_ERROR_MS)
+        python = assess(value, now, error, clock_limit_ms=LEGACY_CLOCK_ERROR_MS).split("\t")
         if row[0] != name or native[:7] != python[:7]:
             raise ValueError("native case mismatch")
         results.append(dict(id=name, reason=native[4], volume=native[7], passed=True))

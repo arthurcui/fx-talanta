@@ -1,5 +1,6 @@
 #ifndef FX_DEMO_STATE_OUTBOX
 #define FX_DEMO_STATE_OUTBOX
+#include "../safety/ClockLimit.mqh"
 #include "../integration/DisabledKernel.mqh"
 // Positive broker observations only. Durable outbox is independent of work ACKs.
 class DemoStateOutbox
@@ -47,7 +48,7 @@ public:
    }
    bool Publish(const FxEntry &e,long at,int error,string proof,bool positive)
    {
-      if(!loaded || !positive || FxScope(e.work)!=scope || error<0 || error>100 || !FxHex(proof,64))return false;
+      if(!loaded || !positive || FxScope(e.work)!=scope || error<0 || error>FX_MAX_CLOCK_ERROR_MS || !FxHex(proof,64))return false;
       if(e.state!="PROTECTED" && e.state!="PROTECTION_PENDING" && e.state!="CLOSED")return false;
       for(int i=ArraySize(reports)-1;i>=0;i--)
       {string f[];StringSplit(reports[i],'\t',f);if(f[1]==e.work.id){if(StringToInteger(f[3])>=e.version)return StringToInteger(f[3])==e.version;break;}}

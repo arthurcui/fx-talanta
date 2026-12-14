@@ -6,6 +6,7 @@
 #include "Drain.mqh"
 #include "ProtectiveDispatch.mqh"
 #include "../connected/HighResolutionClock.mqh"
+#include "../safety/ClockLimit.mqh"
 input bool EnableDisabledGateway=false;
 input bool EnableBoundedExecution=false;
 input string ActivationFile="",ActivationHash="";
@@ -32,6 +33,8 @@ input string RetainedExecutionTip="",RetainedOutcomeTip="",RetainedBrokerStateTi
 input string Broker="",EURUSDSymbol="EURUSD",USDJPYSymbol="USDJPY";
 input bool QualifiedQuoteMapping=false,QualifiedSessionOpen=false;
 input long QuoteOffsetMs=0,OperatingEvidenceUntilMs=0;
+// Multi-day hold (activation manifest v2): 0 keeps the original campaign-end close.
+input long ManagementUntilMs=0;
 bool reconciling=false,host_fault=false;
 void Hold(string reason){if(!host_fault)Print("DEMO_HOLD_NO_SHUTDOWN:",reason);host_fault=true;}
 DemoProtectionStore protection;
@@ -66,7 +69,7 @@ int OnInit()
       if(permit_file==INVALID_HANDLE)return INIT_FAILED;
       string text=FileReadString(permit_file);bool complete=FileIsEnding(permit_file);FileClose(permit_file);
       if(!complete || !activation_permit.Load(text,ActivationHash,Scope,Release,Policy,BudgetPlanHash,
-          BudgetStartsMs,BudgetExpiresMs,QuoteOffsetMs,OperatingEvidenceUntilMs))return INIT_FAILED;
+          BudgetStartsMs,BudgetExpiresMs,QuoteOffsetMs,OperatingEvidenceUntilMs,ManagementUntilMs))return INIT_FAILED;
       native_port.BindActivation(GetPointer(activation_permit));
    }
    int h=FileOpen(KeyFile,FILE_READ|FILE_TXT|FILE_ANSI,0,CP_UTF8);
@@ -110,6 +113,9 @@ void OnTimer()
    if(reconciling) { string verdict=reconciler.Step(kernel.State(),history); if(verdict!="INCOMPLETE"){ reconciling=false;completed=true;full_scan=verdict=="RECONCILED"; } }
    else if(history.Begin(IntegerToString(ExpectedLogin),ExpectedServer,0,TimeTradeServer())) { reconciler.Begin(); reconciling=true; }
    FxGateway *gateway=kernel.State();
+   long hold_until=FX_DEMO_SUBMISSION_AUTHORIZED ? activation_permit.ManagementUntil() : 0;
+   bool holding=hold_until>0;
+   bool exit_due=DemoCampaignExitDue(native_budget.Draining(),hold_until,clock_ok,observed,observed_error);
    for(int i=0;i<gateway.Count();i++)
    {
       FxEntry entry=gateway.At(i);
@@ -122,9 +128,18 @@ void OnTimer()
       SProtection saved;
       if(!protection.Read(entry.work.id,saved))continue;
       if(reconciling && (saved.phase=="PROTECTED" || saved.phase=="CLOSED"))continue;
+      if(holding && saved.boot!=native_incarnation)
+      {
+         // Restart while holding: no protection step until a positive scan re-binds it.
+         string resumed=DemoResume(gateway,i,protection,(long)GetTickCount64(),native_incarnation,positive,true);
+         if(resumed=="RESUMED") Print("DEMO_HOLD_RESUMED:",entry.work.id);
+         else if(resumed=="RESUME_REFUSED") {Hold("RESUME_REFUSED");return;}
+         else continue;
+         if(!protection.Read(entry.work.id,saved))continue;
+      }
       bool attempted=false;
       string action=DemoProtect(gateway,i,protection,native_port,(long)GetTickCount64(),native_incarnation,
-         (bool)TerminalInfoInteger(TERMINAL_CONNECTED),positive,attempted,native_budget.Draining());
+         (bool)TerminalInfoInteger(TERMINAL_CONNECTED),positive,attempted,exit_due);
       if(action=="PROTECTION_JOURNAL_UNAVAILABLE") {Hold("PROTECTION_PERSISTENCE");return;}
       if(attempted){ history.Invalidate();reconciler.Invalidate();reconciling=false; }
    }
@@ -162,7 +177,7 @@ void OnTimer()
    {
       string f[];
       ok=response_op=="WORK" && StringSplit(response,'\t',f)==3 && f[0]=="disabled-clock/1" &&
-         FxInteger(f[1]) && FxInteger(f[2]) && StringToInteger(f[2])<=100 &&
+         FxInteger(f[1]) && FxInteger(f[2]) && StringToInteger(f[2])<=FX_MAX_CLOCK_ERROR_MS &&
          bounded_clock.SyncUs(StringToInteger(f[1]),(int)StringToInteger(f[2]),sent,received);
       if(ok) synced=GetTickCount64();
    }

@@ -8,6 +8,7 @@ from threading import Lock
 from uuid import UUID, uuid4
 
 from fx_talanta.connected_shadow.inputs import normalize
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.backend import Application
 from fx_talanta.shadow.wire import Frame, digest, hex64, integer
 from fx_talanta.shadow.work import scope_for
@@ -30,7 +31,7 @@ def observation_fields(work):
         raise ValueError("INVALID_SYMBOL")
     for i in (2, 5, 6, 7, 10):
         integer(f[i])
-    if not 0 < int(f[6]) - int(f[5]) <= 60000 or int(f[2]) < 1 or int(f[7]) > 100:
+    if not 0 < int(f[6]) - int(f[5]) <= 60000 or int(f[2]) < 1 or int(f[7]) > MAX_CLOCK_ERROR_MS:
         raise ValueError("INVALID_OBSERVATION")
     if not f[11] or any(c not in "ABCDEFGHIJKLMNOPQRSTUVWXYZ_," for c in f[11]):
         raise ValueError("MISSING_EVIDENCE_CODES_REQUIRED")
@@ -41,7 +42,11 @@ def observation_fields(work):
 
 def hold_receipt(work, now, local_error, native_tick_ms):
     f = observation_fields(work)
-    if type(local_error) is not int or not 0 <= local_error <= 100 or now < int(f[5]):
+    if (
+        type(local_error) is not int
+        or not 0 <= local_error <= MAX_CLOCK_ERROR_MS
+        or now < int(f[5])
+    ):
         raise ValueError("NATIVE_CLOCK_UNVERIFIED")
     error = max(local_error, int(f[7]))
     source_age = now - int(f[10])
@@ -85,7 +90,7 @@ def validate_receipt(receipt, work, now, server_error=0):
     if len(r) != 12 or r[0] != "connected-hold/1":
         raise ValueError("INVALID_RECEIPT")
     at, error, native_tick = (integer(r[i]) for i in (4, 5, 7))
-    if type(server_error) is not int or not 0 <= server_error <= 100:
+    if type(server_error) is not int or not 0 <= server_error <= MAX_CLOCK_ERROR_MS:
         raise ValueError("SERVER_CLOCK_UNVERIFIED")
     if at - error > now + server_error or receipt != hold_receipt(work, at, error, native_tick):
         raise ValueError("NATIVE_RECEIPT_MISMATCH")

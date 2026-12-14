@@ -1,5 +1,6 @@
 #ifndef FX_CONNECTED_HIGH_RESOLUTION_CLOCK
 #define FX_CONNECTED_HIGH_RESOLUTION_CLOCK
+#include "../safety/ClockLimit.mqh"
 // Authenticated response/nonce/server clock validation belongs to the caller.
 // Use raw GetMicrosecondCount(), never GetTickCount64(), for both clock inputs.
 // https://www.mql5.com/en/book/common/timing/timing_count
@@ -26,7 +27,7 @@ private:
       long elapsed=microseconds-anchor_us;
       if(elapsed<0 || elapsed>=5000000) return false;
       error=anchor_error+Drift(elapsed);
-      if(error>100) return false;
+      if(error>FX_MAX_CLOCK_ERROR_MS) return false;
       utc=anchor_utc+elapsed/1000; return true;
    }
 public:
@@ -43,7 +44,7 @@ public:
       last_sync_bound=-1;
       // Bounds leave room for midpoint, projection and interval arithmetic.
       // Check before subtraction; GetMicrosecondCount's ulong must fit long.
-      if(server_ms<1 || server_ms>8999999999990000 || error_ms<0 || error_ms>100 ||
+      if(server_ms<1 || server_ms>8999999999990000 || error_ms<0 || error_ms>FX_MAX_CLOCK_ERROR_MS ||
          sent_us<0 || recv_us<0 || sent_us>9000000000000000 || recv_us>9000000000000000)
          return Reject("CLOCK_UNVERIFIED");
       if(sent_us<last_us || recv_us<sent_us) return Reject("CLOCK_REGRESSION");
@@ -52,7 +53,7 @@ public:
       long midpoint=server_ms+rtt/2000;
       int uncertainty=error_ms+(int)((rtt+1999)/2000)+2+Drift(rtt);
       last_sync_bound=uncertainty;
-      if(uncertainty>100) return Reject("CLOCK_UNVERIFIED");
+      if(uncertainty>FX_MAX_CLOCK_ERROR_MS) return Reject("CLOCK_UNVERIFIED");
       long previous=0; int previous_error=0;
       if(valid && Estimate(recv_us,previous,previous_error) &&
          (midpoint+uncertainty<previous-previous_error || midpoint-uncertainty>previous+previous_error))

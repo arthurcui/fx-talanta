@@ -15,6 +15,7 @@ import psycopg
 import pytest
 
 from fx_talanta.domain.models import Environment
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.backend import Application, Backend
 from fx_talanta.shadow.client import HTTPS, Client
 from fx_talanta.shadow.store import PostgresStore, SQLiteStore
@@ -94,7 +95,7 @@ def test_unchanged_two_second_boundary_and_expiry(pair, elapsed, reason):
 
 def test_native_clock_uncertainty_is_a_veto_not_a_renewal():
     w = project(*work())
-    receipt = assess(w, NOW, 1000)
+    receipt = assess(w, NOW, MAX_CLOCK_ERROR_MS + 1)
     assert receipt.split("\t")[4] == "CLOCK_UNVERIFIED"
     parse_receipt(receipt, w)
 

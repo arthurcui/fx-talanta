@@ -10,6 +10,13 @@ private:
    SProtection states[];
    bool loaded;
    bool repairs[],exits[];
+   // Also used while replaying, before the store is marked loaded.
+   bool ResumeAllowed(int i)
+   {
+      if(states[i].phase!="PROTECTED" || repairs[i] || exits[i]) return false;
+      for(int j=0;j<ArraySize(states);j++) if(states[j].hard) return false;
+      return true;
+   }
    int Find(string id){ for(int i=0;i<ArraySize(ids);i++) if(ids[i]==id) return i; return -1; }
    bool Save(string id,const SProtection &s)
    {
@@ -34,6 +41,13 @@ public:
          string f[]; int fields=StringSplit(rows[n],'\t',f);
          if(fields==2 && f[0]=="NO_CALL")
          {int i=Find(f[1]);if(i<0 || states[i].phase!="PENDING" || repairs[i] || exits[i]){Close();return false;}states[i].phase="CLOSED";continue;}
+         if(fields==4 && f[0]=="RESUME")
+         {
+            int i=Find(f[1]);
+            if(i<0 || !FxHex(f[2],64) || f[2]==states[i].boot || !ResumeAllowed(i) || !FxInteger(f[3]) || StringToInteger(f[3])<2) { Close(); return false; }
+            states[i].boot=f[2];states[i].submitted=0;states[i].repair=1;states[i].exit=2;states[i].last=StringToInteger(f[3]);
+            continue;
+         }
          if(fields==5 && (f[0]=="ATTEMPT" || f[0]=="RESULT"))
          {
             int i=Find(f[1]); if(i<0 || (f[2]!="ATTACH_STOP_ONCE" && f[2]!="CONTROLLED_EXIT_ONCE")) { Close(); return false; }
@@ -95,6 +109,18 @@ public:
    {
       int i=Find(id);if(!loaded || i<0 || states[i].phase!="PENDING" || repairs[i] || exits[i])return false;
       if(!journal.Append("NO_CALL\t"+id)){loaded=false;return false;}states[i].phase="CLOSED";return true;
+   }
+   // Holding policy (2026-11-30): after an EA restart, a position that was
+   // PROTECTED, never halted and has no mutation in flight may be re-bound to the
+   // new incarnation. Its monotonic clock may have restarted, so the deadlines
+   // move to fixed past values: any later unprotected moment halts at once, as
+   // it would for a long-held position. The caller requires a positive scan.
+   bool Resume(string id,long now,string boot)
+   {
+      int i=Find(id);
+      if(!loaded || i<0 || !FxHex(boot,64) || boot==states[i].boot || !ResumeAllowed(i) || now<2) return false;
+      if(!journal.Append("RESUME\t"+id+"\t"+boot+"\t"+IntegerToString(now))) { loaded=false;return false; }
+      states[i].boot=boot;states[i].submitted=0;states[i].repair=1;states[i].exit=2;states[i].last=now;return true;
    }
    bool Read(string id,SProtection &value){int i=Find(id);if(!loaded || i<0)return false;value=states[i];return true;}
    bool MutationPending(string id)

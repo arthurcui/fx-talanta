@@ -10,6 +10,7 @@ from threading import RLock
 
 from fx_talanta.connected_shadow.inputs import canonical_hash
 from fx_talanta.domain.ea_protocol import Envelope
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.safety.control import LossState, Protection, losses, protection_step
 from fx_talanta.shadow.backend import Backend
 from fx_talanta.shadow.wire import Frame, digest
@@ -262,7 +263,7 @@ class Coordinator:
         from fx_talanta.shadow.wire import digest
 
         now, uncertainty = self.clock_read() if self.clock_read else (now, self.clock_error_ms)
-        if type(uncertainty) is not int or not 0 <= uncertainty <= 100:
+        if type(uncertainty) is not int or not 0 <= uncertainty <= MAX_CLOCK_ERROR_MS:
             raise ValueError("CLOCK_EVIDENCE_REQUIRED")
         with self.lock, self._guard(receipt=True):
             with self.store.transaction() as events:

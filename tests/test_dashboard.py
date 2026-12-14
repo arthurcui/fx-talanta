@@ -14,6 +14,7 @@ from fx_talanta.dashboard.demo import AT, demo
 from fx_talanta.dashboard.import_records import convert
 from fx_talanta.dashboard.models import Channel, Snapshot
 from fx_talanta.dashboard.server import make_server
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 
 TOKEN = "dashboard-test-only-" + "x" * 40
 
@@ -66,7 +67,7 @@ def test_channels_do_not_conflate_connection_age_or_delay(app):
     [
         (0, 2, "FRESH"),
         (1, 2, "STALE"),
-        (101, 0.1, "CLOCK_UNVERIFIED"),
+        (MAX_CLOCK_ERROR_MS + 1, 0.1, "CLOCK_UNVERIFIED"),
         (None, 0.1, "CLOCK_UNVERIFIED"),
         (0, -0.1, "CLOCK_UNVERIFIED"),
     ],

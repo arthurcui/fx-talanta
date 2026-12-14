@@ -8,6 +8,7 @@ from typing import Annotated, Literal
 from pydantic import Field, model_validator
 
 from fx_talanta.domain.models import FrozenModel, Hash, Identifier, Timestamp
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 
 
 def host_identity():
@@ -22,7 +23,7 @@ class QuoteClock(FrozenModel):
     verified_monotonic: Annotated[float, Field(ge=0, allow_inf_nan=False)]
     valid_until: Timestamp
     server_offset_seconds: Annotated[int, Field(ge=-50400, le=50400)]
-    initial_error_ms: Annotated[float, Field(ge=0, le=100, allow_inf_nan=False)]
+    initial_error_ms: Annotated[float, Field(ge=0, le=MAX_CLOCK_ERROR_MS, allow_inf_nan=False)]
     evidence_hash: Hash
     symbols: Annotated[tuple[Identifier, ...], Field(min_length=1, max_length=100)]
 
@@ -48,7 +49,7 @@ class QuoteClock(FrozenModel):
             return "CLOCK_EXPIRED", None
         # 100 ppm drift allowance plus 1 ms timestamp quantization; no age subtraction.
         uncertainty = self.initial_error_ms + elapsed * 0.1 + 1
-        if uncertainty > 100:
+        if uncertainty > MAX_CLOCK_ERROR_MS:
             return "CLOCK_UNCERTAIN", None
         return "VERIFIED_BOUNDED", uncertainty
 

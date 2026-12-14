@@ -1,6 +1,7 @@
 #ifndef FX_NATIVE_TESTS_MQH
 #define FX_NATIVE_TESTS_MQH
 #include "../../../mql5/gateway/Core.mqh"
+#include "../../../mql5/safety/ClockLimit.mqh"
 
 int fx_checks=0,fx_failures=0;
 void FxCheck(const string name,const bool pass)
@@ -41,7 +42,7 @@ bool FxRunNativeTests()
    bad=c; bad.policy="b"; FxCheck("wrong_policy",FxValidate(w,bad,volume)=="RELEASE_POLICY_MISMATCH");
    bad=c; bad.symbol="FXT_USDJPY"; FxCheck("wrong_symbol",FxValidate(w,bad,volume)=="SYMBOL_MISMATCH");
    bad=c; bad.now_ms=w.expires_ms; FxCheck("expiry",FxValidate(w,bad,volume)=="EXPIRED");
-   bad=c; bad.clock_error_ms=101; FxCheck("clock_uncertainty",FxValidate(w,bad,volume)=="CLOCK_UNCERTAIN");
+   bad=c; bad.clock_error_ms=FX_MAX_CLOCK_ERROR_MS+1; FxCheck("clock_uncertainty",FxValidate(w,bad,volume)=="CLOCK_UNCERTAIN");
    bad=c; bad.lot_step=4000000; bad.min_lot=4000000; FxCheck("volume_rounds_down",FxValidate(w,bad,volume)=="OK" && volume==8000000);
    bad=c; bad.min_lot=10000000; FxCheck("minimum_lot",FxValidate(w,bad,volume)=="MINIMUM_LOT");
    bad=c; bad.unknown_exposure=true; FxCheck("unknown_exposure",FxValidate(w,bad,volume)=="ENTRY_BLOCKED");

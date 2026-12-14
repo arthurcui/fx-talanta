@@ -3,6 +3,7 @@
 import pytest
 
 from fx_talanta.domain.ea_protocol import Envelope
+from fx_talanta.safety.clock_limit import MAX_CLOCK_ERROR_MS
 from fx_talanta.shadow.wire import digest
 from tests.test_demo_execution import call, make, restart
 from tools.fixtures.demo_execution_fixtures import example
@@ -96,7 +97,7 @@ def test_partial_fill_repair_close_chain_and_lost_ack(tmp_path):
         (10, "1.097"),
         (10, "1e999999"),
         (11, str(NOW + 1000)),
-        (12, "101"),
+        (12, str(MAX_CLOCK_ERROR_MS + 1)),
         (13, "not-a-proof"),
     ],
 )

@@ -8,6 +8,7 @@ import json
 from decimal import Decimal
 from pathlib import Path
 
+from fx_talanta.safety.clock_limit import LEGACY_CLOCK_ERROR_MS
 from fx_talanta.safety.risk import SafetyInput, evaluate
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -44,7 +45,7 @@ def compare(native, auth):
         raise ValueError("missing/reordered/duplicated native cases")
     results = []
     for row, (case, value) in zip(rows, vectors, strict=True):
-        py = evaluate(value)
+        py = evaluate(value, clock_limit_ms=LEGACY_CLOCK_ERROR_MS)  # vectors recorded at 100 ms
         expected = case["expected"]
         ok = py["reason"] == row["reason"] == expected["reason"]
         if py["reason"] == "ACCEPTED":

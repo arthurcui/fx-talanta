@@ -1,5 +1,6 @@
 #ifndef FX_DEMO_ACCEPTANCE_BUDGET
 #define FX_DEMO_ACCEPTANCE_BUDGET
+#include "../safety/ClockLimit.mqh"
 #include "../integration/DisabledKernel.mqh"
 // Independent native cap. This journal is not an execution activation token.
 class DemoAcceptanceBudget
@@ -60,7 +61,7 @@ public:
    bool Drain(){return healthy && (expired || Save("DRAIN"));}
    bool Draining(){return healthy && expired;}
    bool EntriesOpen(long now,long uncertainty)
-   {return healthy && !expired && uncertainty>=0 && uncertainty<=100 && now-uncertainty>=begins && now+uncertainty<expires;}
+   {return healthy && !expired && uncertainty>=0 && uncertainty<=FX_MAX_CLOCK_ERROR_MS && now-uncertainty>=begins && now+uncertainty<expires;}
    bool Open(string path,string account_scope,string release_hash,string policy_hash,string plan_hash,
              long start_ms,long expiry_ms,long reference_cents,int per_entry_rate,int total_rate,string account_currency,string equity_evidence,
              bool bootstrap,string retained_tip)

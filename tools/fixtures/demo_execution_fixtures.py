@@ -13,7 +13,7 @@ from tools.fixtures.shadow_fixtures import CLIENT, KEY, POLICY, RELEASE, work
 ACCOUNT = work()[0].payload.account.model_copy(update={"venue": "BROKER_DEMO"})
 
 
-def example(action="ENTER", sequence=1):
+def example(action="ENTER", sequence=1, target=None):
     e, s = work(sequence)
     data = e.payload.model_dump() | {"account": ACCOUNT, "action": action}
     if action != "ENTER":
@@ -21,7 +21,7 @@ def example(action="ENTER", sequence=1):
             max_risk="0",
             side=None,
             stop="1.099" if action == "TIGHTEN_STOP" else None,
-            target=None,
+            target=target if action == "TIGHTEN_STOP" else None,
             position_id=None if action == "CANCEL" else "700",
             order_id="500" if action == "CANCEL" else None,
             expected_state_version=4 if sequence == 2 else 3,
@@ -33,7 +33,7 @@ def export(folder):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
     rows = []
-    for action, sequence in [
+    for action, sequence, *rest in [
         ("ENTER", 1),
         ("CLOSE", 1),
         ("TIGHTEN_STOP", 1),
@@ -42,8 +42,13 @@ def export(folder):
         ("CLOSE", 2),
         ("TIGHTEN_STOP", 2),
         ("CANCEL", 2),
+        # Ratchet moves (holding policy 2026-11-30): stop and a further target,
+        # then a target too near the price.
+        ("TIGHTEN_STOP", 2, "1.105"),
+        ("TIGHTEN_STOP", 2, "1.1"),
     ]:
-        e, s = example(action, sequence)
+        target = rest[0] if rest else None
+        e, s = example(action, sequence, target)
         frame = encode_request(e)
         risk = project(e, s)
         disabled = packet(risk)
