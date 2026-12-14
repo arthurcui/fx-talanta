@@ -711,3 +711,19 @@ candidates on one symbol.
 **Engine change.** Adding XAUUSD changes `m1.py`, `screener.py`, `candidates.py`
 and `loop.py`, so the engine hash changes. R-01 to R-04 are retired as usual;
 their commits still reproduce them. The C15–C18 rule sources are unchanged.
+
+## Project closed as failed (2026-12-14)
+
+**The owner (arthurcui) marked the project as failed on 2026-12-14 and will start
+over.**
+
+- **EUR/USD and USD/JPY:** no rule-based strategy cleared costs in R-01 to R-04 or
+  the 2006–2017 re-test (54 development tests). Rule research was closed on
+  2026-12-08.
+- **Gold (R-06):** abandoned. It was never registered, preregistered or run. The
+  XAUUSD download had reached early 2013 and was stopped. The C22 and C23 code
+  stays as written in 237d0be.
+- **Demo:** paused since 2026-12-08 with the account flat. No further run is
+  authorized.
+- **Kept as a record:** the code, docs, registrations and batch records, each
+  reproducible from its commit. Both holdouts were never opened.

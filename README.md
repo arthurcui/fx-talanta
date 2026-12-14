@@ -1,5 +1,12 @@
 # FX-Talanta
 
+> **Status: failed and closed (owner, 2026-12-14).** No trading strategy held up
+> after costs on EUR/USD or USD/JPY (R-01 to R-04, the 2006–2017 re-test), and the
+> gold test R-06 was abandoned before its data finished downloading. Demo runs are
+> paused and nothing trades. The owner will start over; the work so far stays
+> here as a record. See
+> [research-screening.md](docs/engineering/research-screening.md#project-closed-as-failed-2026-12-14).
+
 **A forex trading system designed to make every decision explainable, risk-bounded and auditable.**
 
 FX-Talanta is being built to analyze markets and news, execute trades within defined
